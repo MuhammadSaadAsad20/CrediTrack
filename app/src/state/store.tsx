@@ -1,89 +1,131 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { createContext, ReactNode, useContext, useEffect, useRef, useState } from 'react';
 import { AppState, Platform, View } from 'react-native';
-import { Day, dayOf } from '../logic/dates';
-import { Loan, markPaid } from '../logic/loans';
-import type { CreditReport } from '../logic/report';
-import { EXPIRE_AFTER_MS, MAX_PIN_TRIES, sessionPhase } from '../logic/session';
+import { errorKey, errorText, Key, Lang, setLanguage } from '../i18n';
+import type { Overview } from '../logic/loans';
+import { cancelReminders, pushToken, scheduleReminders } from '../platform/notify';
+import { api, ApiError, hasToken, setToken, sinceHeard } from './api';
+import { EXPIRE_AFTER_MS, MAX_PIN_TRIES, sessionPhase } from './session';
 
-type ReportInfo = Omit<CreditReport, 'loans'>;
-/** What is kept on the device for one phone number. The CNIC is never stored. */
-type Saved = { pin: string | null; loans: Loan[]; report: ReportInfo | null };
-const EMPTY: Saved = { pin: null, loans: [], report: null };
-
-type Store = Saved & {
-  signedIn: boolean; locked: boolean; phone: string; today: Day;
+type Store = {
+  lang: Lang; setLang(l: Lang): void;
+  /** Everything about the signed-in Borrower, as the server last sent it. */
+  data: Overview | null; locked: boolean;
   /** Shown on the sign-in screen after the session ended by itself. */
-  notice: string | null; pinTriesLeft: number; secondsToExpiry: number;
-  /** After a correct code. True when this number already has a PIN and is now signed in. */
-  openAccount(phone: string): Promise<boolean>;
-  signIn(pin: string): void; signOut(notice?: string): void; unlock(pin: string): void;
-  addLoan(l: Loan): void; useReport(r: CreditReport): void; pay(loanId: string, index: number): void; clearData(): void;
+  notice: Key | null;
+  /** The last thing that went wrong, shown at the bottom of the screen until dismissed. */
+  problem: string | null; dismiss(): void;
+  pinTriesLeft: number; secondsToExpiry: number;
+  sendCode(phone: string, cnic: string): Promise<{ demoCode?: string }>;
+  /** True when a PIN still has to be chosen, because there is none or it was forgotten. */
+  verify(phone: string, code: string): Promise<boolean>;
+  setPin(pin: string): Promise<boolean>;
+  /** Loads the Borrower's data and opens the app. */
+  enter(): Promise<void>;
+  /** Removes the account from the server. */
+  deleteAccount(): Promise<void>;
+  unlock(pin: string): Promise<void>; unlockByFinger(): void; forgotPin(): void;
+  signOut(): Promise<void>;
+  /** Changes something on the server. True when it worked; otherwise `problem` says why. */
+  act(method: string, path: string, body?: object | Blob): Promise<boolean>;
   /** Opening the system file picker sends a phone app to the background; that must not lock it. */
   whilePicking<R>(f: () => Promise<R>): Promise<R>;
 };
 const Ctx = createContext<Store | null>(null);
 export const useStore = () => useContext(Ctx)!;
+/** For screens that only exist while signed in. */
+export function useData(): Overview {
+  const { data } = useStore();
+  // Signing out empties the store a moment before the screens close, so they keep showing the last data.
+  const [kept, keep] = useState(data);
+  if (data && data !== kept) keep(data);
+  return (data ?? kept)!;
+}
 
 export function StoreProvider({ children }: { children: ReactNode }) {
-  const [saved, setSaved] = useState<Saved>(EMPTY);
-  const [phone, setPhone] = useState('');
-  const [signedIn, setSignedIn] = useState(false);
+  const [lang, setLangState] = useState<Lang>('en');
+  const [data, setData] = useState<Overview | null>(null);
   const [locked, setLocked] = useState(false);
-  const [notice, setNotice] = useState<string | null>(null);
+  const [notice, setNotice] = useState<Key | null>(null);
+  const [problem, setProblem] = useState<string | null>(null);
   const [tries, setTries] = useState(MAX_PIN_TRIES);
-  const [now, setNow] = useState(() => Date.now());
   const [secondsToExpiry, setSecondsToExpiry] = useState(EXPIRE_AFTER_MS / 1000);
-  const lastUsed = useRef(0);
-  const picking = useRef(false);
+  const lastUsed = useRef(0), picking = useRef(false), forgot = useRef(false);
+  const signedIn = data !== null;
 
-  const save = (next: Saved) => { setSaved(next); if (phone) AsyncStorage.setItem(`creditrack:${phone}`, JSON.stringify(next)); };
+  const applyLang = (l: Lang) => { setLanguage(l); setLangState(l); AsyncStorage.setItem('creditrack:lang', l); };
+  useEffect(() => { AsyncStorage.getItem('creditrack:lang').then((l) => { if (l === 'ur') { setLanguage('ur'); setLangState('ur'); } }); }, []);
 
-  const begin = () => { lastUsed.current = Date.now(); setNow(Date.now()); setLocked(false); setNotice(null); setTries(MAX_PIN_TRIES); setSignedIn(true); };
-  const signOut = (why?: string) => { setSignedIn(false); setLocked(false); setTries(MAX_PIN_TRIES); setSaved(EMPTY); setPhone(''); setNotice(why ?? null); };
+  /** Ends the session on this phone. The server ends its side by itself, and reminders keep coming. */
+  const leave = (why: Key | null = null) => { setToken(null); setData(null); setLocked(false); setTries(MAX_PIN_TRIES); setProblem(null); setNotice(why); };
+  const unlocked = () => { lastUsed.current = Date.now(); setLocked(false); setTries(MAX_PIN_TRIES); };
+  const failed = (e: unknown) => {
+    const key = e instanceof ApiError ? e.key : 'server';
+    if (key === 'pin_ended') forgot.current = true;
+    if (key === 'session_ended' || key === 'pin_ended') leave(errorKey(key)); else setProblem(errorText(key, e instanceof ApiError ? e.with_ : {}));
+  };
+  const show = (d: Overview) => { setData(d); if (!d.borrower.push) scheduleReminders(d); };
 
   useEffect(() => {
     if (!signedIn) return;
     const check = () => {
       const idle = Date.now() - lastUsed.current;
-      setNow(Date.now());
       setSecondsToExpiry(Math.max(0, Math.ceil((EXPIRE_AFTER_MS - idle) / 1000)));
       const phase = sessionPhase(idle, locked);
-      if (phase === 'expired') signOut('You were away for 5 minutes, so we signed you out. Sign in with a new code.');
-      else if (phase === 'locked') setLocked(true);
+      if (phase === 'expired') return leave('You were away for 5 minutes, so we signed you out. Sign in with a new code.');
+      if (phase === 'locked') setLocked(true);
+      // Tell the server the app is in use even when nothing needs loading.
+      else if (sinceHeard() > 60_000 && idle < 60_000 && hasToken()) api('POST', '/me/seen').catch((e) => { if (e.key === 'session_ended') failed(e); });
     };
     const timer = setInterval(check, 1000);
-    const leave = () => { if (!picking.current) setLocked(true); };
-    const app = AppState.addEventListener('change', (s) => { if (s === 'background') leave(); else if (s === 'active') check(); });
+    const app = AppState.addEventListener('change', (s) => { if (s === 'background' && !picking.current) setLocked(true); else if (s === 'active') check(); });
     // Typing the PIN is not "using the app", so a locked session still expires on time.
     const used = () => { if (!locked && Date.now() - lastUsed.current < EXPIRE_AFTER_MS) lastUsed.current = Date.now(); };
     const events = ['pointerdown', 'keydown', 'wheel'] as const;
     if (Platform.OS === 'web') events.forEach((e) => document.addEventListener(e, used, { passive: true }));
     return () => { clearInterval(timer); app.remove(); if (Platform.OS === 'web') events.forEach((e) => document.removeEventListener(e, used)); };
+    // `failed` only calls setters, so the first one stays right.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [signedIn, locked]);
 
+  const act: Store['act'] = async (method, path, body) => {
+    setProblem(null);
+    try {
+      const d = await api<Overview | null>(method, path, body);
+      if (d?.loans && d.borrower) show(d);
+      return true;
+    } catch (e) { failed(e); return false; }
+  };
+
   const store: Store = {
-    ...saved, signedIn, locked, phone, notice, pinTriesLeft: tries, today: dayOf(new Date(now)),
-    secondsToExpiry,
-    async openAccount(p) {
-      const raw = await AsyncStorage.getItem(`creditrack:${p}`);
-      let account = EMPTY;
-      try { if (raw) account = { ...EMPTY, ...JSON.parse(raw) }; } catch { /* unreadable data: start fresh */ }
-      setPhone(p); setSaved(account);
-      if (account.pin) begin();
-      return !!account.pin;
+    lang, data, locked, notice, problem, pinTriesLeft: tries, secondsToExpiry, act,
+    dismiss: () => setProblem(null),
+    setLang(l) { applyLang(l); if (signedIn) act('PATCH', '/me', { lang: l }); },
+    sendCode: (phone, cnic) => api('POST', '/auth/code', { phone, cnic, consent: true }),
+    async verify(phone, code) {
+      const r = await api<{ token: string; hasPin: boolean }>('POST', '/auth/verify', { phone, code });
+      setToken(r.token);
+      return !r.hasPin || forgot.current;
     },
-    signIn(pin) { save({ ...saved, pin }); begin(); },
-    signOut,
-    unlock(pin) {
-      if (pin === saved.pin) { lastUsed.current = Date.now(); setNow(Date.now()); setLocked(false); setTries(MAX_PIN_TRIES); }
-      else if (tries <= 1) signOut('Three wrong PINs. Sign in with a new code.');
-      else setTries(tries - 1);
+    setPin: async (pin) => { const ok = await act('POST', '/me/pin', { pin }); if (ok) forgot.current = false; return ok; },
+    async enter() {
+      try {
+        const d = await api<Overview>('GET', '/me');
+        if (d.borrower.lang !== lang) await api('PATCH', '/me', { lang });
+        unlocked(); setNotice(null); setProblem(null); setSecondsToExpiry(EXPIRE_AFTER_MS / 1000); show(d);
+        const push = await pushToken();
+        if (push) { await api('PUT', '/me/push-token', { token: push }); await cancelReminders(); }
+      } catch (e) { failed(e); }
     },
-    addLoan: (l) => save({ ...saved, loans: [...saved.loans, l] }),
-    useReport: ({ loans, ...report }) => save({ ...saved, report, loans: [...loans, ...saved.loans.filter((l) => l.source === 'self')] }),
-    pay: (id, i) => save({ ...saved, loans: markPaid(saved.loans, id, i, dayOf(new Date())) }),
-    clearData: () => save({ ...EMPTY, pin: saved.pin }),
+    async unlock(pin) {
+      try { await api('POST', '/me/unlock', { pin }); unlocked(); } catch (e) {
+        if (e instanceof ApiError && e.key === 'pin_wrong') setTries(+e.with_.left); else failed(e);
+      }
+    },
+    unlockByFinger: unlocked,
+    forgotPin() { forgot.current = true; leave(); },
+    async deleteAccount() { if (await act('DELETE', '/me')) { await cancelReminders(); leave('Your account and all its data were deleted.'); } },
+    async signOut() { await api('POST', '/me/signout').catch(() => {}); await cancelReminders(); leave(); },
     async whilePicking(f) { picking.current = true; try { return await f(); } finally { picking.current = false; lastUsed.current = Date.now(); } },
   };
 

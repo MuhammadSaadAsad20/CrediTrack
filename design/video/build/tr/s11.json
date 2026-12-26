@@ -1,0 +1,170 @@
+[
+  {
+    "id": "w0",
+    "text": "Reminders",
+    "start": 0,
+    "end": 0.8
+  },
+  {
+    "id": "w1",
+    "text": "arrive",
+    "start": 0.8,
+    "end": 1.28
+  },
+  {
+    "id": "w2",
+    "text": "three,",
+    "start": 1.28,
+    "end": 1.84
+  },
+  {
+    "id": "w3",
+    "text": "two,",
+    "start": 1.84,
+    "end": 2.16
+  },
+  {
+    "id": "w4",
+    "text": "and",
+    "start": 2.16,
+    "end": 2.32
+  },
+  {
+    "id": "w5",
+    "text": "one",
+    "start": 2.32,
+    "end": 2.56
+  },
+  {
+    "id": "w6",
+    "text": "days",
+    "start": 2.56,
+    "end": 2.88
+  },
+  {
+    "id": "w7",
+    "text": "before",
+    "start": 2.88,
+    "end": 3.2
+  },
+  {
+    "id": "w8",
+    "text": "each",
+    "start": 3.2,
+    "end": 3.52
+  },
+  {
+    "id": "w9",
+    "text": "due",
+    "start": 3.52,
+    "end": 3.84
+  },
+  {
+    "id": "w10",
+    "text": "date",
+    "start": 3.84,
+    "end": 4.16
+  },
+  {
+    "id": "w11",
+    "text": "on",
+    "start": 4.16,
+    "end": 4.32
+  },
+  {
+    "id": "w12",
+    "text": "the",
+    "start": 4.32,
+    "end": 4.56
+  },
+  {
+    "id": "w13",
+    "text": "day,",
+    "start": 4.56,
+    "end": 4.96
+  },
+  {
+    "id": "w14",
+    "text": "and",
+    "start": 4.96,
+    "end": 5.2
+  },
+  {
+    "id": "w15",
+    "text": "when",
+    "start": 5.2,
+    "end": 5.44
+  },
+  {
+    "id": "w16",
+    "text": "a",
+    "start": 5.44,
+    "end": 5.52
+  },
+  {
+    "id": "w17",
+    "text": "payment",
+    "start": 5.52,
+    "end": 6
+  },
+  {
+    "id": "w18",
+    "text": "is",
+    "start": 6,
+    "end": 6.24
+  },
+  {
+    "id": "w19",
+    "text": "late,",
+    "start": 6.24,
+    "end": 6.88
+  },
+  {
+    "id": "w20",
+    "text": "they",
+    "start": 6.88,
+    "end": 7.04
+  },
+  {
+    "id": "w21",
+    "text": "stop",
+    "start": 7.2,
+    "end": 7.44
+  },
+  {
+    "id": "w22",
+    "text": "the",
+    "start": 7.6,
+    "end": 7.76
+  },
+  {
+    "id": "w23",
+    "text": "moment",
+    "start": 7.76,
+    "end": 8
+  },
+  {
+    "id": "w24",
+    "text": "he",
+    "start": 8,
+    "end": 8.24
+  },
+  {
+    "id": "w25",
+    "text": "marks",
+    "start": 8.24,
+    "end": 8.56
+  },
+  {
+    "id": "w26",
+    "text": "it",
+    "start": 8.56,
+    "end": 8.8
+  },
+  {
+    "id": "w27",
+    "text": "paid.",
+    "start": 8.8,
+    "end": 9.2
+  }
+]

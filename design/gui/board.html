@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>CrediTrack — GUI overview board</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=block" rel="stylesheet">
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{width:3300px;background:#EEF2F6;font-family:Inter,sans-serif;color:#0B1B33;padding:80px}
+  .hd{display:flex;align-items:flex-end;gap:40px;margin-bottom:50px}
+  .mk{width:96px;height:96px;border-radius:28px;background:linear-gradient(140deg,#14D392,#00A66E 55%,#007A4D);display:grid;place-items:center;box-shadow:0 12px 30px rgba(0,182,122,.35)}
+  h1{font-size:72px;font-weight:900;letter-spacing:-.03em;line-height:1}
+  .sub{font-size:28px;color:#47566E;margin-top:14px;font-weight:500}
+  .meta{margin-left:auto;text-align:right;font-size:22px;color:#47566E;line-height:1.6}
+  .meta b{color:#0B1B33}
+  .panel{background:#fff;border-radius:36px;padding:44px 50px;box-shadow:0 4px 30px rgba(11,27,51,.06);margin-bottom:56px}
+  .ptitle{font-size:30px;font-weight:800;letter-spacing:-.01em;margin-bottom:28px;display:flex;align-items:center;gap:16px}
+  .ptitle span{font-size:20px;font-weight:600;color:#8593A8}
+  .sec{font-size:30px;font-weight:800;margin:0 0 26px;display:flex;align-items:baseline;gap:16px}
+  .sec span{font-size:20px;font-weight:600;color:#8593A8}
+  .grid{display:grid;grid-template-columns:repeat(8,340px);gap:60px 52px;align-items:start;margin-bottom:70px}
+  .sc{display:flex;flex-direction:column;gap:14px}
+  .sc img{width:340px;border-radius:30px;box-shadow:0 0 0 8px #0B1B33,0 24px 50px rgba(11,27,51,.25);display:block;margin-top:8px}
+  .lab{display:flex;gap:12px;align-items:flex-start}
+  .n{flex:none;min-width:48px;height:40px;padding:0 10px;border-radius:12px;background:#0B1B33;color:#fff;font-weight:800;font-size:19px;display:grid;place-items:center}
+  .n.u{background:#00975F}
+  .lt{font-size:22px;font-weight:750;line-height:1.2}
+  .ld{font-size:17px;color:#47566E;line-height:1.4;margin-top:4px;font-weight:500}
+  .admin{display:grid;grid-template-columns:1fr 1fr;gap:52px}
+  .admin img{width:100%;border-radius:20px;box-shadow:0 24px 50px rgba(11,27,51,.18);display:block}
+  .foot{font-size:19px;color:#8593A8;margin-top:10px}
+</style>
+</head>
+<body>
+  <div class="hd">
+    <div class="mk"><svg width="58" height="58" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6.5A8 8 0 1 0 18 17.5"/><path d="m9 12 2.5 2.5L16 10"/></svg></div>
+    <div><h1>CrediTrack · GUI for approval</h1><div class="sub">10 main mobile screens · 2 of them also shown in Urdu · 2 admin panel screens</div></div>
+    <div class="meta">FYP · Department of Computer Science · Batch 2023<br>Supervisor: <b>Mr. Raheel Sarwar</b><br>Demo user and lender names are fictional</div>
+  </div>
+
+  <div class="panel">
+    <div class="ptitle">How the screens connect <span>Numbers match the screens below</span></div>
+    <svg width="3040" height="430" viewBox="0 0 3040 430" font-family="Inter">
+      <defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto"><path d="M0 0 10 5 0 10z" fill="#47566E"/></marker>
+            <marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto"><path d="M0 0 10 5 0 10z" fill="#D97706"/></marker></defs>
+      <g font-size="22" font-weight="700">
+        <!-- access -->
+        <rect x="0" y="40" width="330" height="76" rx="20" fill="#F3F6F9" stroke="#D5DDE6" stroke-width="2"/><text x="24" y="86">1 · Welcome &amp; Sign in</text>
+        <rect x="420" y="40" width="330" height="76" rx="20" fill="#F3F6F9" stroke="#D5DDE6" stroke-width="2"/><text x="444" y="86">2 · Code entry (OTP)</text>
+        <rect x="840" y="40" width="330" height="76" rx="20" fill="#F3F6F9" stroke="#D5DDE6" stroke-width="2"/><text x="864" y="86">2 · Create PIN</text>
+        <rect x="840" y="150" width="330" height="76" rx="20" fill="#F3F6F9" stroke="#D5DDE6" stroke-width="2"/><text x="864" y="196">2 · Add your credit</text>
+        <rect x="840" y="280" width="330" height="76" rx="20" fill="#FFF3D6" stroke="#F5C76A" stroke-width="2"/><text x="864" y="326">2 · PIN Lock</text>
+        <!-- home -->
+        <rect x="1290" y="150" width="300" height="96" rx="24" fill="#00B67A"/><text x="1340" y="207" fill="#fff" font-size="28" font-weight="800">3 · Home</text>
+        <!-- from home -->
+        <rect x="1760" y="0" width="420" height="70" rx="20" fill="#E3F8EF" stroke="#A7E9CC" stroke-width="2"/><text x="1784" y="43">4 · Credit Health</text>
+        <rect x="1760" y="100" width="420" height="70" rx="20" fill="#E3F8EF" stroke="#A7E9CC" stroke-width="2"/><text x="1784" y="143">5 · Add Loan</text>
+        <rect x="1760" y="200" width="420" height="70" rx="20" fill="#E3F8EF" stroke="#A7E9CC" stroke-width="2"/><text x="1784" y="243">6 · Loan Calculator</text>
+        <rect x="1760" y="300" width="420" height="70" rx="20" fill="#E3F8EF" stroke="#A7E9CC" stroke-width="2"/><text x="1784" y="343">7 · Analyse</text>
+        <rect x="2300" y="200" width="330" height="70" rx="20" fill="#E3F8EF" stroke="#A7E9CC" stroke-width="2"/><text x="2324" y="243">8 · Loan Details</text>
+        <rect x="2700" y="60" width="330" height="70" rx="20" fill="#E8EFFF" stroke="#B9CCFB" stroke-width="2"/><text x="2724" y="103">9 · Lender Check</text>
+        <rect x="2700" y="160" width="330" height="70" rx="20" fill="#E8EFFF" stroke="#B9CCFB" stroke-width="2"/><text x="2724" y="203">10 · Profile</text>
+      </g>
+      <g stroke="#47566E" stroke-width="3" fill="none" marker-end="url(#ah)">
+        <path d="M330 78H414"/><path d="M750 78H834"/>
+        <path d="M1005 116V144"/><path d="M1170 188H1284"/>
+        <path d="M1590 180H1660Q1680 180 1680 160V55Q1680 35 1700 35H1754"/>
+        <path d="M1680 135H1754"/>
+        <path d="M1590 205H1680V235H1754"/>
+        <path d="M1590 225H1660Q1680 225 1680 245V315Q1680 335 1700 335H1754"/>
+        <path d="M2180 335H2240Q2260 335 2260 315V255Q2260 235 2280 235H2294"/>
+        <path d="M2180 235H2294"/>
+      </g>
+      <g stroke="#D97706" stroke-width="3" fill="none" stroke-dasharray="10 8">
+        <path d="M1170 318H1250Q1270 318 1270 298V246" marker-end="url(#ahr)"/>
+        <path d="M840 318H605Q585 318 585 298V122" marker-end="url(#ahr)"/>
+      </g>
+      <g font-size="19" font-weight="600" fill="#9A5B00">
+        <text x="1185" y="400">PIN or fingerprint → back to the app</text>
+        <text x="380" y="400">5 min idle → session ends → OTP again</text>
+        <text x="860" y="256" fill="#47566E">first sign-in only</text>
+        <text x="1300" y="285" fill="#47566E" font-size="18">tap gauge · 3 buttons · dues strip</text>
+        <text x="2700" y="270" fill="#47566E">bottom tabs on Home</text>
+        <text x="1000" y="400" fill="#9A5B00"> </text>
+      </g>
+      <g font-size="19" font-weight="600" fill="#9A5B00"><text x="0" y="200">Any screen → PIN Lock</text><text x="0" y="228">after 2 min idle, or</text><text x="0" y="256">when you leave the app</text></g>
+    </svg>
+  </div>
+
+  <div class="sec">Mobile app <span>Android · React Native</span></div>
+  <div class="grid" id="g1"></div>
+
+  <div class="sec">Urdu <span>The same screens, right to left</span></div>
+  <div class="grid" id="g2"></div>
+
+  <div class="sec">Admin panel <span>Web · React</span></div>
+  <div class="admin" id="g3"></div>
+  <div class="foot">CrediTrack's Credit Health is its own measure and is never shown as an official credit score. Official Scores are read from the credit report the borrower uploads.</div>
+
+<script>
+const M = [
+ ["1","01-welcome-sign-in","Welcome & Sign in","Phone, CNIC and consent to read what you add. English or Urdu."],
+ ["2","02a-code-entry-otp","Code entry · OTP","A 6-digit SMS code on every sign-in, read automatically."],
+ ["2","02b-code-entry-create-pin","Code entry · Create PIN","First sign-in only. Fingerprint can be turned on."],
+ ["2","02d-add-credit-report","Add your credit","First sign-in only. Upload your own report, or enter loans yourself."],
+ ["2","02c-code-entry-pin-lock","Code entry · PIN Lock","After 2 min idle or leaving the app. OTP again after 5 min."],
+ ["3","03-home","Home","Dues first, then only the Credit Health gauge, then 3 buttons."],
+ ["4","04-credit-health","Credit Health","What's helping or hurting, the best next step, the Official Score."],
+ ["5","05-add-loan","Add Loan","For loans your report doesn't show. The lender is checked as you type."],
+ ["6","06-loan-calculator","Loan Calculator","True cost, yearly rate, SECP limits and the New-loan Check."],
+ ["7","07-analyse","Analyse","AI missed-payment risk with reasons, debt-cycle warning, history."],
+ ["8","08-loan-details","Loan Details","Schedule, Mark as paid, and which reminders went out."],
+ ["9","09-lender-check","Lender Check","Is this app approved by SECP, and which risky permissions it asks for."],
+ ["10","10-profile-settings","Profile & Settings","Language, PIN, fingerprint, reminders, consent, delete my data."],
+];
+const U = [["3","03u-home-urdu","Home · اردو","Home in Urdu."],["7","07u-analyse-urdu","Analyse · اردو","Analyse in Urdu."]];
+const card = ([n,f,t,d],u) => `<div class="sc"><div class="lab"><span class="n ${u?'u':''}">${n}</span><div><div class="lt">${t}</div><div class="ld">${d}</div></div></div><img src="png/${f}.png"></div>`;
+g1.innerHTML = M.map(m => card(m)).join('');
+g2.innerHTML = U.map(m => card(m,1)).join('');
+g3.innerHTML = [["11a-admin-secp-lender-list","SECP lender list","The list every Lender Check matches against; imported from SECP."],["11b-admin-overview","Overview","Borrower health, risk and whether reminders work. Borrowers are masked."]]
+  .map(([f,t,d]) => `<div class="sc"><div class="lab"><span class="n">A</span><div><div class="lt">${t}</div><div class="ld">${d}</div></div></div><img src="png/${f}.png"></div>`).join('');
+</script>
+</body>
+</html>

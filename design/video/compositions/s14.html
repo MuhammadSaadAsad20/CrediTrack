@@ -1,0 +1,71 @@
+<template>
+  <style>
+
+#root{position:absolute;inset:0;font-family:Inter,sans-serif;color:#0B1B33;background:#EEF3F1;overflow:hidden}
+.panel{position:absolute;left:1088px;top:40px;width:752px;height:860px;border-radius:56px;background:#D9F3E7}
+.panel i{position:absolute;right:-120px;bottom:-160px;width:520px;height:520px;border-radius:50%;background:#C3EBD8}
+.txt{position:absolute;left:150px;top:340px;width:880px}
+.hd{position:absolute;left:0;top:0;width:880px}
+.hd .h{font-size:84px;line-height:1.04;font-weight:900;letter-spacing:-.03em}
+.hd .h em{font-style:normal;color:#00975F}
+.hd .h b{color:#D92D20;font-weight:900}
+.hd .sub{font-size:36px;line-height:1.32;font-weight:500;color:#47566E;margin-top:28px;max-width:820px}
+.ph{position:absolute;left:1255px;top:47px;width:393px;height:819px}
+.bez{position:absolute;inset:0;border-radius:58px;background:#0B1B33;box-shadow:0 30px 60px rgba(11,27,51,.28)}
+.vp{position:absolute;left:13px;top:13px;width:367px;height:793px;border-radius:46px;overflow:hidden;background:#F3F6F9}
+.scr{position:absolute;left:0;top:0;width:367px}
+.scr img{display:block;width:367px}
+.scr{opacity:0}
+.scr.first{opacity:1}
+.hd{opacity:0}
+.hd.first{opacity:1}
+.ring{opacity:0;position:absolute;border:5px solid #00B67A;border-radius:22px;background:rgba(0,182,122,.07)}
+.ring.bad{border-color:#EF4444;background:rgba(239,68,68,.06)}
+
+.nd,.ml{opacity:0}
+.nd{position:absolute;border-radius:28px;background:#fff;box-shadow:0 14px 34px rgba(11,27,51,.12);padding:28px 32px}
+#s14-rust{background:#0B1B33;color:#fff}
+#s14-rust .t2{color:#AEBBCD}
+.nd .t1{font-size:38px;font-weight:800;letter-spacing:-.01em}
+.nd .t2{font-size:28px;font-weight:500;color:#47566E;margin-top:8px}
+.ml{position:absolute;border-radius:22px;background:#00B67A;color:#fff;padding:24px 28px}
+.ml .t1{font-size:32px;font-weight:800}.ml .t2{font-size:28px;font-weight:500;margin-top:6px;color:#E3F8EF}
+.ed{position:absolute;left:0;top:0}
+.ed path{opacity:0;fill:none;stroke:#00975F;stroke-width:6;stroke-linecap:round}
+  </style>
+  <div id="root" data-composition-id="s14" data-width="1920" data-height="1080">
+  <div class="nd" id="s14-app" style="left:150px;top:300px;width:430px;height:150px"><div class="t1">Android app</div><div class="t2">React Native (Expo)</div></div>
+  <div class="nd" id="s14-adm" style="left:150px;top:560px;width:430px;height:150px"><div class="t1">Admin panel</div><div class="t2">React</div></div>
+  <div class="nd" id="s14-rust" style="left:720px;top:260px;width:560px;height:490px"><div class="t1">Rust backend</div><div class="t2">API, auth, reminders, risk</div></div>
+  <div class="nd" id="s14-db" style="left:1420px;top:230px;width:400px;height:140px"><div class="t1">PostgreSQL</div><div class="t2">via SQLx</div></div>
+  <div class="nd" id="s14-tw" style="left:1420px;top:440px;width:400px;height:140px"><div class="t1">Twilio</div><div class="t2">OTP by SMS</div></div>
+  <div class="nd" id="s14-ex" style="left:1420px;top:650px;width:400px;height:140px"><div class="t1">Expo Push</div><div class="t2">Due Reminders</div></div>
+  <div class="ml" id="s14-ml" style="left:770px;top:470px;width:460px"><div class="t1">Risk model · ONNX</div><div class="t2">trained in Python, runs inside Rust</div></div>
+  <svg class="ed" width="1920" height="1080" viewBox="0 0 1920 1080">
+    <path id="s14-e1" d="M580 375 H720" /><path id="s14-e2" d="M580 635 H720" />
+    <path id="s14-e3" d="M1280 300 H1420" /><path id="s14-e4" d="M1280 510 H1420" /><path id="s14-e5" d="M1280 720 H1420" />
+  </svg>
+  <div class="txt" style="top:80px">
+    <div class="hd" id="s14-hd0"><div class="h" id="s14-h0">How it's <em>built.</em></div><div class="sub" id="s14-sb0"></div></div>
+  </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#s14-app", {opacity:0, scale:0.92}, {opacity:1, scale:1, duration:0.4, ease:"back.out(1.5)"}, 0.87);
+    tl.fromTo("#s14-adm", {opacity:0, scale:0.92}, {opacity:1, scale:1, duration:0.4, ease:"back.out(1.5)"}, 1.17);
+    tl.fromTo("#s14-rust", {opacity:0, scale:0.92}, {opacity:1, scale:1, duration:0.4, ease:"back.out(1.5)"}, 2.07);
+    tl.fromTo("#s14-db", {opacity:0, scale:0.92}, {opacity:1, scale:1, duration:0.4, ease:"back.out(1.5)"}, 3.35);
+    tl.fromTo("#s14-tw", {opacity:0, scale:0.92}, {opacity:1, scale:1, duration:0.4, ease:"back.out(1.5)"}, 4.39);
+    tl.fromTo("#s14-ex", {opacity:0, scale:0.92}, {opacity:1, scale:1, duration:0.4, ease:"back.out(1.5)"}, 6.23);
+    tl.fromTo("#s14-ml", {opacity:0, scale:0.92}, {opacity:1, scale:1, duration:0.4, ease:"back.out(1.5)"}, 8.71);
+    tl.fromTo("#s14-e1", {strokeDasharray:"0 200", opacity:0}, {strokeDasharray:"200 0", opacity:1, duration:0.4, ease:"power2.out"}, 2.2199999999999998);
+    tl.fromTo("#s14-e2", {strokeDasharray:"0 200", opacity:0}, {strokeDasharray:"200 0", opacity:1, duration:0.4, ease:"power2.out"}, 2.2199999999999998);
+    tl.fromTo("#s14-e3", {strokeDasharray:"0 200", opacity:0}, {strokeDasharray:"200 0", opacity:1, duration:0.4, ease:"power2.out"}, 3.5);
+    tl.fromTo("#s14-e4", {strokeDasharray:"0 200", opacity:0}, {strokeDasharray:"200 0", opacity:1, duration:0.4, ease:"power2.out"}, 4.54);
+    tl.fromTo("#s14-e5", {strokeDasharray:"0 200", opacity:0}, {strokeDasharray:"200 0", opacity:1, duration:0.4, ease:"power2.out"}, 6.380000000000001);
+    tl.fromTo("#s14-h0", {clipPath:"inset(0 100% 0 0)"}, {clipPath:"inset(0 0% 0 0)", duration:0.5, ease:"power3.out"}, 0.2);
+    tl.set("#s14-hd0", {opacity:1}, 0.2);
+    tl.fromTo("#s14-sb0", {opacity:0}, {opacity:1, duration:0.35, ease:"power2.out"}, 0.55);
+    window.__timelines["s14"] = tl;
+  </script>
+</template>

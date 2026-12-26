@@ -40,8 +40,5 @@ yarn-error.*
 /ios
 /android
 
-# Copied from node_modules by scripts/copy-pdfjs.mjs
-public/pdf/
-
 # Never commit a real credit report
 private/

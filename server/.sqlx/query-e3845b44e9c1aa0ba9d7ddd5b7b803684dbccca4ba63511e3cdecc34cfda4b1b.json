@@ -1,0 +1,14 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "UPDATE borrowers SET push_token = NULL WHERE id = $1",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Int8"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "e3845b44e9c1aa0ba9d7ddd5b7b803684dbccca4ba63511e3cdecc34cfda4b1b"
+}

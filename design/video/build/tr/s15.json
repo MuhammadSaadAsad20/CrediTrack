@@ -1,0 +1,122 @@
+[
+  {
+    "id": "w0",
+    "text": "CreditTrack",
+    "start": 0.08,
+    "end": 0.72
+  },
+  {
+    "id": "w1",
+    "text": "doesn't",
+    "start": 0.88,
+    "end": 1.12
+  },
+  {
+    "id": "w2",
+    "text": "lend",
+    "start": 1.12,
+    "end": 1.44
+  },
+  {
+    "id": "w3",
+    "text": "money",
+    "start": 1.44,
+    "end": 1.92
+  },
+  {
+    "id": "w4",
+    "text": "and",
+    "start": 1.92,
+    "end": 2.16
+  },
+  {
+    "id": "w5",
+    "text": "it",
+    "start": 2.16,
+    "end": 2.32
+  },
+  {
+    "id": "w6",
+    "text": "never",
+    "start": 2.32,
+    "end": 2.64
+  },
+  {
+    "id": "w7",
+    "text": "issues",
+    "start": 2.64,
+    "end": 3.2
+  },
+  {
+    "id": "w8",
+    "text": "official",
+    "start": 3.2,
+    "end": 3.76
+  },
+  {
+    "id": "w9",
+    "text": "scores.",
+    "start": 3.76,
+    "end": 4.64
+  },
+  {
+    "id": "w10",
+    "text": "It",
+    "start": 4.64,
+    "end": 4.88
+  },
+  {
+    "id": "w11",
+    "text": "helps",
+    "start": 4.88,
+    "end": 5.28
+  },
+  {
+    "id": "w12",
+    "text": "people",
+    "start": 5.28,
+    "end": 5.52
+  },
+  {
+    "id": "w13",
+    "text": "like",
+    "start": 5.52,
+    "end": 5.76
+  },
+  {
+    "id": "w14",
+    "text": "Ali",
+    "start": 5.76,
+    "end": 6
+  },
+  {
+    "id": "w15",
+    "text": "borrow",
+    "start": 6.4,
+    "end": 6.8
+  },
+  {
+    "id": "w16",
+    "text": "less",
+    "start": 6.8,
+    "end": 7.2
+  },
+  {
+    "id": "w17",
+    "text": "and",
+    "start": 7.2,
+    "end": 7.44
+  },
+  {
+    "id": "w18",
+    "text": "borrow",
+    "start": 7.44,
+    "end": 7.84
+  },
+  {
+    "id": "w19",
+    "text": "safely.",
+    "start": 7.84,
+    "end": 8.4
+  }
+]

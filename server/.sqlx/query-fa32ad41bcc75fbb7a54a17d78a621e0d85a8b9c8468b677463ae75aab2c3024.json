@@ -1,0 +1,15 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "UPDATE borrowers SET push_token = CASE WHEN id = $1 THEN $2 END WHERE id = $1 OR push_token = $2",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Int8",
+        "Text"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "fa32ad41bcc75fbb7a54a17d78a621e0d85a8b9c8468b677463ae75aab2c3024"
+}

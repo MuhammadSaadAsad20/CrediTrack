@@ -1,0 +1,1 @@
+Behind the app, an admin panel keeps the S-E-C-P lender list up to date, and shows whether reminders are working.

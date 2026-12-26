@@ -11,4 +11,4 @@ We cannot get direct access to State Bank or bureau data, so the **Borrower** do
 
 - Credit data is only as fresh as the last upload, so every figure from a report shows its report date.
 - Each report layout needs its own reader, and a layout change can break it.
-- The approved GUI images and the explainer video still say bureau loans arrive automatically and must be corrected.
+- Only the CrediTrack sample layout can be read so far. A reader for a real bureau report is still to be written.

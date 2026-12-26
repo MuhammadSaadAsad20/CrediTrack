@@ -1,0 +1,19 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "INSERT INTO otp_codes (phone, cnic_mac, code_mac, expires_at) VALUES ($1, $2, $3, now() + make_interval(mins => $4::float8::int))\n         ON CONFLICT (phone) DO UPDATE SET cnic_mac = EXCLUDED.cnic_mac, code_mac = EXCLUDED.code_mac, expires_at = EXCLUDED.expires_at, tries = 0, sent_at = now(),\n           hour_count = CASE WHEN otp_codes.hour_start < now() - interval '1 hour' THEN 1 ELSE otp_codes.hour_count + 1 END,\n           hour_start = CASE WHEN otp_codes.hour_start < now() - interval '1 hour' THEN now() ELSE otp_codes.hour_start END\n         WHERE otp_codes.sent_at < now() - make_interval(secs => $6) AND (otp_codes.hour_count < $5 OR otp_codes.hour_start < now() - interval '1 hour')",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Text",
+        "Bytea",
+        "Bytea",
+        "Float8",
+        "Int4",
+        "Float8"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "ad7881d831f105a831178a52ebb675085f5c8553157e64140b7429aed9df2720"
+}

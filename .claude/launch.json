@@ -11,9 +11,20 @@
         "app",
         "--",
         "--port",
-        "8090"
+        "3100"
       ],
-      "port": 8090
+      "port": 3100
+    },
+    {
+      "name": "creditrack-admin",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": [
+        "run",
+        "dev",
+        "--prefix",
+        "admin"
+      ],
+      "port": 5173
     }
   ]
 }

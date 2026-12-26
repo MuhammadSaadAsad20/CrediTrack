@@ -1,0 +1,170 @@
+[
+  {
+    "id": "w0",
+    "text": "Our",
+    "start": 0,
+    "end": 0.32
+  },
+  {
+    "id": "w1",
+    "text": "AI",
+    "start": 0.32,
+    "end": 0.88
+  },
+  {
+    "id": "w2",
+    "text": "model",
+    "start": 0.88,
+    "end": 1.12
+  },
+  {
+    "id": "w3",
+    "text": "predicts",
+    "start": 1.28,
+    "end": 1.76
+  },
+  {
+    "id": "w4",
+    "text": "the",
+    "start": 1.76,
+    "end": 1.92
+  },
+  {
+    "id": "w5",
+    "text": "chance",
+    "start": 1.92,
+    "end": 2.24
+  },
+  {
+    "id": "w6",
+    "text": "of",
+    "start": 2.24,
+    "end": 2.32
+  },
+  {
+    "id": "w7",
+    "text": "a",
+    "start": 2.32,
+    "end": 2.48
+  },
+  {
+    "id": "w8",
+    "text": "missed",
+    "start": 2.48,
+    "end": 2.88
+  },
+  {
+    "id": "w9",
+    "text": "payment,",
+    "start": 2.88,
+    "end": 3.68
+  },
+  {
+    "id": "w10",
+    "text": "sixty",
+    "start": 3.68,
+    "end": 4.16
+  },
+  {
+    "id": "w11",
+    "text": "eight",
+    "start": 4.16,
+    "end": 4.4
+  },
+  {
+    "id": "w12",
+    "text": "percent",
+    "start": 4.4,
+    "end": 4.72
+  },
+  {
+    "id": "w13",
+    "text": "for",
+    "start": 4.72,
+    "end": 4.96
+  },
+  {
+    "id": "w14",
+    "text": "OLI,",
+    "start": 4.96,
+    "end": 5.84
+  },
+  {
+    "id": "w15",
+    "text": "and",
+    "start": 5.84,
+    "end": 6.08
+  },
+  {
+    "id": "w16",
+    "text": "explains",
+    "start": 6.08,
+    "end": 6.72
+  },
+  {
+    "id": "w17",
+    "text": "every",
+    "start": 6.72,
+    "end": 7.04
+  },
+  {
+    "id": "w18",
+    "text": "reason",
+    "start": 7.04,
+    "end": 7.52
+  },
+  {
+    "id": "w19",
+    "text": "in",
+    "start": 7.52,
+    "end": 7.76
+  },
+  {
+    "id": "w20",
+    "text": "plain",
+    "start": 7.76,
+    "end": 8.24
+  },
+  {
+    "id": "w21",
+    "text": "words.",
+    "start": 8.24,
+    "end": 8.96
+  },
+  {
+    "id": "w22",
+    "text": "It",
+    "start": 8.96,
+    "end": 9.28
+  },
+  {
+    "id": "w23",
+    "text": "also",
+    "start": 9.28,
+    "end": 9.52
+  },
+  {
+    "id": "w24",
+    "text": "catches",
+    "start": 9.52,
+    "end": 10.08
+  },
+  {
+    "id": "w25",
+    "text": "the",
+    "start": 10.08,
+    "end": 10.24
+  },
+  {
+    "id": "w26",
+    "text": "debt",
+    "start": 10.24,
+    "end": 10.56
+  },
+  {
+    "id": "w27",
+    "text": "cycle.",
+    "start": 10.56,
+    "end": 10.96
+  }
+]

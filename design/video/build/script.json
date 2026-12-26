@@ -1,0 +1,77 @@
+[
+ {
+  "id": "s01",
+  "text": "Meet Ali. He's a delivery rider. Last month he owed money to three lenders, one of them unlicensed, and he took a new loan just to repay an old one.",
+  "say": "Meet Ahlee. He's a delivery rider. Last month he owed money to three lenders, one of them unlicensed, and he took a new loan just to repay an old one."
+ },
+ {
+  "id": "s02",
+  "text": "Ali is not alone. Some loan apps have charged up to eighteen hundred percent interest. More than two hundred and sixty illegal apps have been flagged or removed. And only twelve percent of adults appear in the State Bank's credit records.",
+  "say": "Ahlee is not alone. Some loan apps have charged up to eighteen hundred percent interest. More than two hundred and sixty illegal apps have been flagged or removed. And only twelve percent of adults appear in the State Bank's credit records."
+ },
+ {
+  "id": "s03",
+  "text": "CrediTrack helps borrowers like Ali see their credit, track every loan, and judge whether the next loan is safe.",
+  "say": "Credi-Track helps borrowers like Ahlee see their credit, track every loan, and judge whether the next loan is safe."
+ },
+ {
+  "id": "s04",
+  "text": "He signs in with his phone number, his CNIC, and a one-time code. If he leaves the app, or goes idle for two minutes, it locks behind his PIN. After five minutes, he needs a new code.",
+  "say": "He signs in with his phone number, his C-N-I-C, and a one-time code. If he leaves the app, or goes idle for two minutes, it locks behind his pin. After five minutes, he needs a new code."
+ },
+ {
+  "id": "s05",
+  "text": "The home screen shows what matters first. What Ali owes this week. Then one number, his Credit Health: fifty-eight out of a hundred. His official bureau score sits separately, underneath.",
+  "say": "The home screen shows what matters first. What Ahlee owes this week. Then one number, his Credit Health: fifty-eight out of a hundred. His official bureau score sits separately, underneath."
+ },
+ {
+  "id": "s06",
+  "text": "Tap it, and he sees why. A late payment. Borrowing to repay. Too many lenders. And the single best next step.",
+  "say": "Tap it, and he sees why. A late payment. Borrowing to repay. Too many lenders. And the single best next step."
+ },
+ {
+  "id": "s07",
+  "text": "Ali gets his credit report from the bureau and uploads it, and his loans appear. The ones it misses, he adds himself, and CrediTrack checks each lender against SECP's approved list as he types.",
+  "say": "Ahlee gets his credit report from the bureau and uploads it, and his loans appear. The ones it misses, he adds himself, and Credi-Track checks each lender against S-E-C-P's approved list as he types."
+ },
+ {
+  "id": "s08",
+  "text": "Qarzilla is not approved. And it asks for his contacts, his photos and his SMS.",
+  "say": "Karzilla is not approved. And it asks for his contacts, his photos and his S-M-S."
+ },
+ {
+  "id": "s09",
+  "text": "Before borrowing again, the calculator shows the true cost: a yearly rate of two hundred and nineteen percent. It flags SECP's twenty-five thousand rupee limit, and rates the new loan as high risk.",
+  "say": "Before borrowing again, the calculator shows the true cost: a yearly rate of two hundred and nineteen percent. It flags S-E-C-P's twenty-five thousand rupee limit, and rates the new loan as high risk."
+ },
+ {
+  "id": "s10",
+  "text": "Our AI model predicts the chance of a missed payment, sixty-eight percent for Ali, and explains every reason in plain words. It also catches the debt cycle.",
+  "say": "Our AI model predicts the chance of a missed payment, sixty-eight percent for Ahlee, and explains every reason in plain words. It also catches the debt cycle."
+ },
+ {
+  "id": "s11",
+  "text": "Reminders arrive three, two and one days before each due date, on the day, and when a payment is late. They stop the moment he marks it paid.",
+  "say": "Reminders arrive three, two and one days before each due date, on the day, and when a payment is late. They stop the moment he marks it paid."
+ },
+ {
+  "id": "s12",
+  "text": "Every screen works in English and in Urdu.",
+  "say": "Every screen works in English and in Oordoo."
+ },
+ {
+  "id": "s13",
+  "text": "Behind the app, an admin panel keeps the SECP lender list up to date, and shows whether reminders are working.",
+  "say": "Behind the app, an admin panel keeps the S-E-C-P lender list up to date, and shows whether reminders are working."
+ },
+ {
+  "id": "s14",
+  "text": "It's built with React Native, a Rust backend and PostgreSQL. Twilio sends the codes, Expo sends the reminders, and a model trained in Python runs inside Rust.",
+  "say": "It's built with React Native, a Rust backend and Postgres. Twilio sends the codes, Expo sends the reminders, and a model trained in Python runs inside Rust."
+ },
+ {
+  "id": "s15",
+  "text": "CrediTrack doesn't lend money, and it never issues official scores. It helps people like Ali borrow less, and borrow safely.",
+  "say": "Credi-Track doesn't lend money, and it never issues official scores. It helps people like Ahlee borrow less, and borrow safely."
+ }
+]

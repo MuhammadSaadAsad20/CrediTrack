@@ -1,0 +1,56 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT name_key, min(name) AS \"name!\", bool_or(approved) AS \"approved!\", count(*) FILTER (WHERE day > $1::date - 7) AS \"week!\", count(*) AS \"all!\" FROM lender_checks GROUP BY name_key",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "name_key",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "lender_checks",
+            "name": "name_key"
+          }
+        }
+      },
+      {
+        "ordinal": 1,
+        "name": "name!",
+        "type_info": "Text",
+        "origin": "Expression"
+      },
+      {
+        "ordinal": 2,
+        "name": "approved!",
+        "type_info": "Bool",
+        "origin": "Expression"
+      },
+      {
+        "ordinal": 3,
+        "name": "week!",
+        "type_info": "Int8",
+        "origin": "Expression"
+      },
+      {
+        "ordinal": 4,
+        "name": "all!",
+        "type_info": "Int8",
+        "origin": "Expression"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Date"
+      ]
+    },
+    "nullable": [
+      false,
+      null,
+      null,
+      null,
+      null
+    ]
+  },
+  "hash": "5e9e17f207d08db3ff55fb2cedc99294c19e8e5f0e09e1c7da3ceacbddd19a0d"
+}

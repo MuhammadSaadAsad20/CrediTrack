@@ -1,0 +1,15 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "DELETE FROM loans WHERE id = $1 AND borrower_id = $2 AND source = 'self'",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Int8",
+        "Int8"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "8e784092d0f14a53ed4f632693b4deedbe149de6ef9058a4b60a666c66d5f2cc"
+}

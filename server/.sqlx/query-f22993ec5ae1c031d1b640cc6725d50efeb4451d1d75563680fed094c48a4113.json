@@ -1,0 +1,20 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "UPDATE lenders SET app = $1, company = $2, category = $3, status = $4, permissions = $5, updated = $6 WHERE id = $7",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Text",
+        "Text",
+        "Text",
+        "Text",
+        "TextArray",
+        "Date",
+        "Int8"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "f22993ec5ae1c031d1b640cc6725d50efeb4451d1d75563680fed094c48a4113"
+}

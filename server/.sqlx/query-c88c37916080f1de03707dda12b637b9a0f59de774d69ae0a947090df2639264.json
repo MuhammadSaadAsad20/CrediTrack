@@ -1,0 +1,141 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT b.id, b.phone, b.name, b.blocked, b.demo, b.last_seen, s.health AS \"health?\", s.risk AS \"risk?\", s.overdue AS \"overdue?\", s.debt_cycle AS \"cycle?\",\n           (SELECT count(*) FROM loans l WHERE l.borrower_id = b.id) AS \"loans!\"\n         FROM borrowers b LEFT JOIN LATERAL (SELECT * FROM snapshots WHERE borrower_id = b.id ORDER BY day DESC LIMIT 1) s ON TRUE ORDER BY s.risk DESC NULLS LAST, b.id LIMIT 500",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "id",
+        "type_info": "Int8",
+        "origin": {
+          "Table": {
+            "table": "borrowers",
+            "name": "id"
+          }
+        }
+      },
+      {
+        "ordinal": 1,
+        "name": "phone",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "borrowers",
+            "name": "phone"
+          }
+        }
+      },
+      {
+        "ordinal": 2,
+        "name": "name",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "borrowers",
+            "name": "name"
+          }
+        }
+      },
+      {
+        "ordinal": 3,
+        "name": "blocked",
+        "type_info": "Bool",
+        "origin": {
+          "Table": {
+            "table": "borrowers",
+            "name": "blocked"
+          }
+        }
+      },
+      {
+        "ordinal": 4,
+        "name": "demo",
+        "type_info": "Bool",
+        "origin": {
+          "Table": {
+            "table": "borrowers",
+            "name": "demo"
+          }
+        }
+      },
+      {
+        "ordinal": 5,
+        "name": "last_seen",
+        "type_info": "Timestamptz",
+        "origin": {
+          "Table": {
+            "table": "borrowers",
+            "name": "last_seen"
+          }
+        }
+      },
+      {
+        "ordinal": 6,
+        "name": "health?",
+        "type_info": "Int4",
+        "origin": {
+          "Table": {
+            "table": "snapshots",
+            "name": "health"
+          }
+        }
+      },
+      {
+        "ordinal": 7,
+        "name": "risk?",
+        "type_info": "Int4",
+        "origin": {
+          "Table": {
+            "table": "snapshots",
+            "name": "risk"
+          }
+        }
+      },
+      {
+        "ordinal": 8,
+        "name": "overdue?",
+        "type_info": "Int8",
+        "origin": {
+          "Table": {
+            "table": "snapshots",
+            "name": "overdue"
+          }
+        }
+      },
+      {
+        "ordinal": 9,
+        "name": "cycle?",
+        "type_info": "Bool",
+        "origin": {
+          "Table": {
+            "table": "snapshots",
+            "name": "debt_cycle"
+          }
+        }
+      },
+      {
+        "ordinal": 10,
+        "name": "loans!",
+        "type_info": "Int8",
+        "origin": "Expression"
+      }
+    ],
+    "parameters": {
+      "Left": []
+    },
+    "nullable": [
+      false,
+      false,
+      true,
+      false,
+      false,
+      false,
+      false,
+      true,
+      false,
+      false,
+      null
+    ]
+  },
+  "hash": "c88c37916080f1de03707dda12b637b9a0f59de774d69ae0a947090df2639264"
+}

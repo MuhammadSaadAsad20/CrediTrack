@@ -1,0 +1,59 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT b.id, b.push_token, b.lang, max(s.day) AS \"last!\" FROM scores s JOIN borrowers b ON b.id = s.borrower_id WHERE s.from_report AND NOT b.blocked AND NOT b.demo\n         GROUP BY b.id HAVING max(s.day) < $1 AND ($1::date - max(s.day)) % 30 = 0",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "id",
+        "type_info": "Int8",
+        "origin": {
+          "Table": {
+            "table": "borrowers",
+            "name": "id"
+          }
+        }
+      },
+      {
+        "ordinal": 1,
+        "name": "push_token",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "borrowers",
+            "name": "push_token"
+          }
+        }
+      },
+      {
+        "ordinal": 2,
+        "name": "lang",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "borrowers",
+            "name": "lang"
+          }
+        }
+      },
+      {
+        "ordinal": 3,
+        "name": "last!",
+        "type_info": "Date",
+        "origin": "Expression"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Date"
+      ]
+    },
+    "nullable": [
+      false,
+      true,
+      false,
+      null
+    ]
+  },
+  "hash": "8d5474d6e7f5a8dd39e0b02a4f2ba6ed4faeebbaf6cca4ff4fa80798c0612aa8"
+}

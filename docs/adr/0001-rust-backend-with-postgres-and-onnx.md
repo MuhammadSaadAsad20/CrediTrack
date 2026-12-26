@@ -9,5 +9,5 @@ The proposal named Firebase (phone OTP, Firestore, Cloud Functions, FCM) plus a 
 
 ## Consequences
 
-- Python never runs on the server, so the per-prediction SHAP explanations the proposal promises must be produced another way (computed in Rust from the exported tree model, or from model contributions exported alongside it).
+- Python never runs on the server, so Rust computes each prediction's explanation itself: exact Shapley values against 24 typical **Borrowers**, checked against Python's `shap` library.
 - This changes the "Resources Involved" section of the approved proposal, so the supervisor must be told.

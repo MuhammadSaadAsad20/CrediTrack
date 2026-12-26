@@ -1,0 +1,14 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "UPDATE otp_codes SET expires_at = now() WHERE phone = $1",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Text"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "ee8e2b6566d0e73833209ae1ad7be1c70b39a73d09e22e14d537ea69c116924d"
+}

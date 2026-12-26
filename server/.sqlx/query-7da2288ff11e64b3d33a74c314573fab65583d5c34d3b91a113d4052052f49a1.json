@@ -1,0 +1,18 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "INSERT INTO lenders (app, company, category, status, permissions, demo, updated) VALUES ($1, 'Fictional lender for the demo', $2, $3, $4, TRUE, $5) ON CONFLICT DO NOTHING",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Text",
+        "Text",
+        "Text",
+        "TextArray",
+        "Date"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "7da2288ff11e64b3d33a74c314573fab65583d5c34d3b91a113d4052052f49a1"
+}

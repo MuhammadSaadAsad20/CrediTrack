@@ -1,0 +1,1 @@
+He signs in with his phone number, his C-N-I-C, and a one-time code. If he leaves the app, or goes idle for two minutes, it locks behind his pin. After five minutes, he needs a new code.

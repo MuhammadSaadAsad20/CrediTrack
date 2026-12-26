@@ -1,75 +1,39 @@
-import { addDays, addMonths, daysBetween, Day } from './dates';
+import { addDays, daysBetween, Day } from './dates';
 
-export type Repayment = { due: Day; amount: number; paidOn?: Day };
-export type Loan = {
-  id: string;
-  lender: string;
-  /** 'report' is a Bureau Loan read from the Credit Report; 'self' is a Self-added Loan. */
-  source: 'report' | 'self';
-  kind: 'app' | 'bnpl';
-  borrowed: number;
-  taken: Day;
-  repayments: Repayment[];
+/** What the server sends (server/src/borrower.rs). The server decides everything; the app only shows it. */
+export type Repayment = { id: number; due: Day; amount: number; paidOn: Day | null };
+export type Loan = { id: number; lender: string; source: 'report' | 'self'; kind: 'app' | 'bnpl'; borrowed: number; taken: Day; licensed: boolean; repayments: Repayment[] };
+export type Band = 'Weak' | 'Fair' | 'Good' | 'Strong';
+export type Level = 'Low' | 'Moderate' | 'High';
+/** `key` picks the sentence in i18n, `with` fills its blanks. */
+export type Reason = { key: string; points: number; with: Record<string, string | number> };
+export type Score = { day: Day; bureau: string; score: number; max: number; fromReport: boolean };
+export type Event = { day: Day; kind: 'taken' | 'paid' | 'paid_late' | 'missed'; lender: string; amount: number; days: number };
+export type Overview = {
+  today: Day; demo: boolean;
+  borrower: { phone: string; name: string | null; lang: 'en' | 'ur'; push: boolean };
+  loans: Loan[]; scores: Score[];
+  health: { score: number; band: Band; factors: Reason[] } | null;
+  nextStep: { loanId: number; lender: string; amount: number; score: number; band: Band } | null;
+  history: { day: Day; score: number | null }[]; timeline: Event[];
+  risk: { percent: number; level: Level; reasons: Reason[]; typical: number } | null;
+  cycle: { newer: string; older: string; taken: Day; due: Day } | null;
+  reminders: { lender: string; due: Day; day: Day; status: string }[];
+  list: { updated: Day; source: string; count: number };
 };
-export type Due = { loan: Loan; repayment: Repayment; index: number; days: number };
-
-/** SECP limits on digital nano loans. */
-export const LIMIT_PER_APP = 25_000;
-export const LIMIT_ALL_APPS = 75_000;
+export type Report = { date: Day; name: string; bureau: string; score: number; scoreMax: number; loans: Loan[] };
+export type Verdict = { licensed: boolean; known: { app: string; company: string; category: string; status: string; permissions: ('contacts' | 'photos' | 'sms')[]; demo: boolean } | null; similar: string | null; suggestions: string[] };
+type Limit = { after: number; max: number; ok: boolean };
+export type Check = { total: number; rate: number; perApp: Limit; allApps: Limit; safeAmount: number; level: Level; reasons: Reason[]; payFirst: string | null };
+export type Due = { loan: Loan; repayment: Repayment; days: number };
 
 const sum = (xs: number[]) => xs.reduce((a, b) => a + b, 0);
 export const rs = (n: number) => `Rs ${Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ',')}`;
-
-export const left = (l: Loan) => sum(l.repayments.filter((r) => !r.paidOn).map((r) => r.amount));
-export const isOpen = (l: Loan) => l.repayments.some((r) => !r.paidOn);
-export const openLoans = (ls: Loan[]) => ls.filter(isOpen);
-export const sameLender = (a: string, b: string) => a.trim().toLowerCase() === b.trim().toLowerCase();
+export const left = (l: Pick<Loan, 'repayments'>) => sum(l.repayments.filter((r) => !r.paidOn).map((r) => r.amount));
 
 /** Every unpaid Repayment, most urgent first. `days` is negative when overdue. */
-export function dues(ls: Loan[], today: Day): Due[] {
-  return ls
-    .flatMap((loan) => loan.repayments.map((repayment, index) => ({ loan, repayment, index, days: daysBetween(today, repayment.due) })))
-    .filter((d) => !d.repayment.paidOn)
-    .sort((a, b) => a.days - b.days);
-}
-export const overdue = (ls: Loan[], today: Day) => dues(ls, today).filter((d) => d.days < 0);
+export const dues = (ls: Loan[], today: Day): Due[] =>
+  ls.flatMap((loan) => loan.repayments.filter((r) => !r.paidOn).map((repayment) => ({ loan, repayment, days: daysBetween(today, repayment.due) }))).sort((a, b) => a.days - b.days);
 
-export function markPaid(ls: Loan[], loanId: string, index: number, on: Day): Loan[] {
-  return ls.map((l) => (l.id !== loanId ? l : { ...l, repayments: l.repayments.map((r, i) => (i === index ? { ...r, paidOn: on } : r)) }));
-}
-
-/** A new Loan taken up to this many days before another Loan's Repayment looks like borrowing to repay. */
-const CYCLE_WINDOW = 5;
-export type DebtCycle = { newer: Loan; older: Loan; repayment: Repayment; days: number };
-
-/**
- * Debt Cycle: a still-open Loan, big enough to cover it, taken just before a Repayment on an
- * older Loan. This is a timing pattern, not proof, so the app words it as "looks like".
- */
-export function findDebtCycle(ls: Loan[]): DebtCycle | null {
-  for (const newer of openLoans(ls)) {
-    for (const older of ls) {
-      if (older.id === newer.id || older.taken >= newer.taken) continue;
-      for (const repayment of older.repayments) {
-        const days = daysBetween(newer.taken, repayment.due);
-        if (days >= 0 && days <= CYCLE_WINDOW && newer.borrowed >= repayment.amount) return { newer, older, repayment, days };
-      }
-    }
-  }
-  return null;
-}
-
-export const makeSchedule = (firstDue: Day, count: number, each: number): Repayment[] =>
-  Array.from({ length: count }, (_, i) => ({ due: addMonths(firstDue, i), amount: each }));
-
-export type Reminder = { on: Day; label: string; sent: boolean };
-/** Due Reminders for one unpaid Repayment: 3, 2 and 1 days before, on the day, then daily while late. */
-export function reminders(r: Repayment, today: Day): Reminder[] {
-  if (r.paidOn) return [];
-  const list = [3, 2, 1, 0].map((n) => {
-    const on = addDays(r.due, -n);
-    return { on, label: n === 0 ? 'On the day' : `${n} day${n > 1 ? 's' : ''} before`, sent: on <= today };
-  });
-  if (r.due < today) list.push({ on: today, label: 'Late: every day until paid', sent: true });
-  return list;
-}
+/** The days a Due Reminder is planned for. Late Repayments get one every day until paid. */
+export const reminderDays = (due: Day): { on: Day; before: number }[] => [3, 2, 1, 0].map((n) => ({ on: addDays(due, -n), before: n }));

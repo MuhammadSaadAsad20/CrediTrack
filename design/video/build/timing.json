@@ -1,0 +1,529 @@
+{
+ "start": {
+  "s01": 0.0,
+  "s02": 11.289,
+  "s03": 27.528,
+  "s04": 35.767,
+  "s05": 49.531,
+  "s06": 62.484,
+  "s07": 72.252,
+  "s08": 86.763,
+  "s09": 93.231,
+  "s10": 109.068,
+  "s11": 122.725,
+  "s12": 132.969,
+  "s13": 136.77,
+  "s14": 146.678,
+  "s15": 159.183
+ },
+ "dur": {
+  "s01": 11.289,
+  "s02": 16.239,
+  "s03": 8.239,
+  "s04": 13.764,
+  "s05": 12.953,
+  "s06": 9.768,
+  "s07": 14.511,
+  "s08": 6.468,
+  "s09": 15.837,
+  "s10": 13.657,
+  "s11": 10.244,
+  "s12": 3.801,
+  "s13": 9.908,
+  "s14": 12.505,
+  "s15": 10.433
+ },
+ "total": 169.616,
+ "captions": [
+  [
+   0.3,
+   1.4,
+   "Meet Ali."
+  ],
+  [
+   1.42,
+   3.24,
+   "He's a delivery rider."
+  ],
+  [
+   3.26,
+   4.84,
+   "Last month he owed money"
+  ],
+  [
+   4.86,
+   6.04,
+   "to three lenders,"
+  ],
+  [
+   6.06,
+   7.8,
+   "one of them unlicensed,"
+  ],
+  [
+   7.82,
+   8.6,
+   "and he took a new"
+  ],
+  [
+   8.62,
+   10.04,
+   "loan just to repay an"
+  ],
+  [
+   10.06,
+   10.71,
+   "old one."
+  ],
+  [
+   11.589,
+   13.409,
+   "Ali is not alone."
+  ],
+  [
+   13.429,
+   15.249,
+   "Some loan apps have charged"
+  ],
+  [
+   15.269,
+   16.929,
+   "up to eighteen hundred percent"
+  ],
+  [
+   16.949,
+   18.929,
+   "interest. More than two hundred"
+  ],
+  [
+   18.949,
+   20.689,
+   "and sixty illegal apps have"
+  ],
+  [
+   20.709,
+   22.769,
+   "been flagged or removed."
+  ],
+  [
+   22.789,
+   24.129,
+   "And only twelve percent of"
+  ],
+  [
+   24.149,
+   25.489,
+   "adults appear in the State"
+  ],
+  [
+   25.509,
+   26.959,
+   "Bank's credit records."
+  ],
+  [
+   27.828,
+   29.998,
+   "CrediTrack helps borrowers like Ali"
+  ],
+  [
+   30.148,
+   31.248,
+   "see their credit,"
+  ],
+  [
+   31.268,
+   32.608,
+   "track every loan,"
+  ],
+  [
+   32.628,
+   34.048,
+   "and judge whether the next"
+  ],
+  [
+   34.068,
+   35.278,
+   "loan is safe."
+  ],
+  [
+   36.067,
+   37.247,
+   "He signs in with his"
+  ],
+  [
+   37.267,
+   38.127,
+   "phone number,"
+  ],
+  [
+   38.147,
+   39.407,
+   "his CNIC,"
+  ],
+  [
+   39.427,
+   41.167,
+   "and a one-time code."
+  ],
+  [
+   41.187,
+   42.447,
+   "If he leaves the app,"
+  ],
+  [
+   42.467,
+   43.887,
+   "or goes idle for two"
+  ],
+  [
+   43.907,
+   45.727,
+   "minutes, it locks behind his"
+  ],
+  [
+   45.747,
+   47.567,
+   "PIN. After five minutes,"
+  ],
+  [
+   47.587,
+   48.797,
+   "he needs a new code."
+  ],
+  [
+   49.831,
+   51.331,
+   "The home screen shows what"
+  ],
+  [
+   51.351,
+   52.371,
+   "matters first."
+  ],
+  [
+   52.391,
+   54.531,
+   "What Ali owes this week."
+  ],
+  [
+   54.551,
+   55.491,
+   "Then one number,"
+  ],
+  [
+   55.511,
+   56.851,
+   "his Credit Health:"
+  ],
+  [
+   56.871,
+   58.611,
+   "fifty-eight out of a hundred."
+  ],
+  [
+   58.631,
+   60.531,
+   "His official bureau score sits"
+  ],
+  [
+   60.551,
+   61.841,
+   "separately, underneath."
+  ],
+  [
+   62.864,
+   63.404,
+   "Tap it,"
+  ],
+  [
+   63.424,
+   64.604,
+   "and he sees why."
+  ],
+  [
+   64.624,
+   65.804,
+   "A late payment."
+  ],
+  [
+   65.824,
+   67.164,
+   "Borrowing to repay."
+  ],
+  [
+   67.184,
+   68.204,
+   "Too many lenders."
+  ],
+  [
+   68.224,
+   69.484,
+   "And the single best next"
+  ],
+  [
+   69.504,
+   69.994,
+   "step."
+  ],
+  [
+   72.552,
+   74.212,
+   "Ali gets his credit report"
+  ],
+  [
+   74.232,
+   75.812,
+   "from the bureau and uploads"
+  ],
+  [
+   75.832,
+   77.972,
+   "it, and his loans appear."
+  ],
+  [
+   77.992,
+   79.492,
+   "The ones it misses,"
+  ],
+  [
+   79.512,
+   80.692,
+   "he adds himself,"
+  ],
+  [
+   80.712,
+   82.932,
+   "and CrediTrack checks each lender"
+  ],
+  [
+   82.952,
+   85.412,
+   "against SECP's approved list as"
+  ],
+  [
+   85.432,
+   86.242,
+   "he types."
+  ],
+  [
+   87.063,
+   88.803,
+   "Qarzilla is not approved."
+  ],
+  [
+   88.823,
+   90.003,
+   "And it asks for his"
+  ],
+  [
+   90.023,
+   91.843,
+   "contacts, his photos and his"
+  ],
+  [
+   91.863,
+   92.673,
+   "SMS."
+  ],
+  [
+   93.531,
+   94.871,
+   "Before borrowing again,"
+  ],
+  [
+   94.891,
+   96.791,
+   "the calculator shows the true"
+  ],
+  [
+   96.811,
+   98.711,
+   "cost: a yearly rate of"
+  ],
+  [
+   98.731,
+   100.791,
+   "two hundred and nineteen percent."
+  ],
+  [
+   100.811,
+   103.991,
+   "It flags SECP's twenty-five thousand"
+  ],
+  [
+   104.011,
+   104.951,
+   "rupee limit,"
+  ],
+  [
+   104.971,
+   106.391,
+   "and rates the new loan"
+  ],
+  [
+   106.411,
+   107.621,
+   "as high risk."
+  ],
+  [
+   109.368,
+   111.268,
+   "Our AI model predicts the"
+  ],
+  [
+   111.288,
+   113.028,
+   "chance of a missed payment,"
+  ],
+  [
+   113.048,
+   115.188,
+   "sixty-eight percent for Ali,"
+  ],
+  [
+   115.208,
+   117.108,
+   "and explains every reason in"
+  ],
+  [
+   117.128,
+   118.308,
+   "plain words."
+  ],
+  [
+   118.328,
+   119.908,
+   "It also catches the debt"
+  ],
+  [
+   119.928,
+   120.498,
+   "cycle."
+  ],
+  [
+   123.025,
+   124.845,
+   "Reminders arrive three,"
+  ],
+  [
+   124.865,
+   126.205,
+   "two and one days before"
+  ],
+  [
+   126.225,
+   127.165,
+   "each due date,"
+  ],
+  [
+   127.185,
+   127.965,
+   "on the day,"
+  ],
+  [
+   127.985,
+   129.245,
+   "and when a payment is"
+  ],
+  [
+   129.265,
+   131.005,
+   "late. They stop the moment"
+  ],
+  [
+   131.025,
+   132.395,
+   "he marks it paid."
+  ],
+  [
+   133.269,
+   134.929,
+   "Every screen works in English"
+  ],
+  [
+   134.949,
+   136.34,
+   "and in Urdu."
+  ],
+  [
+   137.07,
+   138.17,
+   "Behind the app,"
+  ],
+  [
+   138.19,
+   139.93,
+   "an admin panel keeps the"
+  ],
+  [
+   139.95,
+   142.01,
+   "SECP lender list up to"
+  ],
+  [
+   142.03,
+   144.17,
+   "date, and shows whether reminders"
+  ],
+  [
+   144.19,
+   144.92,
+   "are working."
+  ],
+  [
+   146.978,
+   148.718,
+   "It's built with React Native,"
+  ],
+  [
+   148.738,
+   151.118,
+   "a Rust backend and PostgreSQL."
+  ],
+  [
+   151.138,
+   152.958,
+   "Twilio sends the codes,"
+  ],
+  [
+   152.978,
+   155.038,
+   "Expo sends the reminders,"
+  ],
+  [
+   155.058,
+   156.398,
+   "and a model trained in"
+  ],
+  [
+   156.418,
+   158.748,
+   "Python runs inside Rust."
+  ],
+  [
+   159.483,
+   161.383,
+   "CrediTrack doesn't lend money,"
+  ],
+  [
+   161.403,
+   163.223,
+   "and it never issues official"
+  ],
+  [
+   163.243,
+   165.223,
+   "scores. It helps people like"
+  ],
+  [
+   165.243,
+   166.663,
+   "Ali borrow less,"
+  ],
+  [
+   166.683,
+   168.053,
+   "and borrow safely."
+  ]
+ ]
+}

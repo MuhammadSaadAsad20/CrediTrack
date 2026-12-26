@@ -1,0 +1,206 @@
+[
+  {
+    "id": "w0",
+    "text": "Before",
+    "start": 0,
+    "end": 0.32
+  },
+  {
+    "id": "w1",
+    "text": "borrowing",
+    "start": 0.32,
+    "end": 0.88
+  },
+  {
+    "id": "w2",
+    "text": "again,",
+    "start": 0.88,
+    "end": 1.36
+  },
+  {
+    "id": "w3",
+    "text": "the",
+    "start": 1.36,
+    "end": 1.6
+  },
+  {
+    "id": "w4",
+    "text": "calculator",
+    "start": 1.6,
+    "end": 2.4
+  },
+  {
+    "id": "w5",
+    "text": "shows",
+    "start": 2.4,
+    "end": 2.72
+  },
+  {
+    "id": "w6",
+    "text": "the",
+    "start": 2.72,
+    "end": 2.88
+  },
+  {
+    "id": "w7",
+    "text": "true",
+    "start": 2.88,
+    "end": 3.28
+  },
+  {
+    "id": "w8",
+    "text": "cost,",
+    "start": 3.28,
+    "end": 4
+  },
+  {
+    "id": "w9",
+    "text": "a",
+    "start": 4,
+    "end": 4.16
+  },
+  {
+    "id": "w10",
+    "text": "yearly",
+    "start": 4.16,
+    "end": 4.64
+  },
+  {
+    "id": "w11",
+    "text": "rate",
+    "start": 4.64,
+    "end": 4.96
+  },
+  {
+    "id": "w12",
+    "text": "of",
+    "start": 4.96,
+    "end": 5.2
+  },
+  {
+    "id": "w13",
+    "text": "two",
+    "start": 5.2,
+    "end": 5.44
+  },
+  {
+    "id": "w14",
+    "text": "hundred",
+    "start": 5.6,
+    "end": 5.84
+  },
+  {
+    "id": "w15",
+    "text": "and",
+    "start": 5.84,
+    "end": 5.92
+  },
+  {
+    "id": "w16",
+    "text": "nineteen",
+    "start": 6,
+    "end": 6.48
+  },
+  {
+    "id": "w17",
+    "text": "percent.",
+    "start": 6.48,
+    "end": 7.12
+  },
+  {
+    "id": "w18",
+    "text": "It",
+    "start": 7.28,
+    "end": 7.52
+  },
+  {
+    "id": "w19",
+    "text": "flags",
+    "start": 7.52,
+    "end": 8.16
+  },
+  {
+    "id": "w20",
+    "text": "SCCP's",
+    "start": 8.16,
+    "end": 9.36
+  },
+  {
+    "id": "w21",
+    "text": "twenty",
+    "start": 9.36,
+    "end": 9.68
+  },
+  {
+    "id": "w22",
+    "text": "five",
+    "start": 9.68,
+    "end": 9.92
+  },
+  {
+    "id": "w23",
+    "text": "thousand",
+    "start": 9.92,
+    "end": 10.48
+  },
+  {
+    "id": "w24",
+    "text": "rupee",
+    "start": 10.48,
+    "end": 11.04
+  },
+  {
+    "id": "w25",
+    "text": "limit",
+    "start": 11.04,
+    "end": 11.36
+  },
+  {
+    "id": "w26",
+    "text": "and",
+    "start": 11.44,
+    "end": 11.68
+  },
+  {
+    "id": "w27",
+    "text": "rates",
+    "start": 11.68,
+    "end": 12.08
+  },
+  {
+    "id": "w28",
+    "text": "the",
+    "start": 12.08,
+    "end": 12.24
+  },
+  {
+    "id": "w29",
+    "text": "new",
+    "start": 12.24,
+    "end": 12.48
+  },
+  {
+    "id": "w30",
+    "text": "loan",
+    "start": 12.48,
+    "end": 12.88
+  },
+  {
+    "id": "w31",
+    "text": "as",
+    "start": 12.88,
+    "end": 13.12
+  },
+  {
+    "id": "w32",
+    "text": "high",
+    "start": 13.12,
+    "end": 13.44
+  },
+  {
+    "id": "w33",
+    "text": "risk.",
+    "start": 13.44,
+    "end": 13.92
+  }
+]

@@ -1,0 +1,29 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "UPDATE sessions s SET last_used = now() FROM borrowers b WHERE s.id = $1 AND b.id = s.borrower_id AND NOT b.blocked AND s.last_used > now() - make_interval(secs => $2) RETURNING b.id",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "id",
+        "type_info": "Int8",
+        "origin": {
+          "Table": {
+            "table": "borrowers",
+            "name": "id"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Float8"
+      ]
+    },
+    "nullable": [
+      false
+    ]
+  },
+  "hash": "b0338874cd7a6bd9d4768585f36c6067b44626e980424c80d5185475759435cc"
+}

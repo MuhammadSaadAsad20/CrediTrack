@@ -1,0 +1,174 @@
+[hyperframes] check: the report is saved to C:\Users\saada\OneDrive\Desktop\CrediTrack\design\promo\.hyperframes\artifacts\checks\3310184b-bc06-4238-82e3-f8ef8b20e03b.json when the check ends, unless a warning says it could not be saved
+[hyperframes] check: starting Chrome
+[hyperframes] check: loading the page
+[hyperframes] check: waiting for the page to be ready
+[hyperframes] check: checking samples
+[hyperframes] check: samples 3/10
+[hyperframes] check: samples 6/10
+[hyperframes] check: samples 9/10
+[hyperframes] check: samples 10/10
+[hyperframes] check: running the overlap pass
+[hyperframes] check: craft 120/480
+[hyperframes] check: craft 240/480
+[hyperframes] check: craft 360/480
+[hyperframes] check: craft 480/480
+[hyperframes] check: overlap 6/23
+[hyperframes] check: overlap 12/23
+[hyperframes] check: overlap 18/23
+[hyperframes] check: overlap 23/23
+[hyperframes] check: checking samples
+[hyperframes] check: analyze 0/3
+[hyperframes] check: analyzing the samples
+[hyperframes] check: analyze 1/3
+[hyperframes] check: analyze 2/3
+{
+  "ok": true,
+  "strict": false,
+  "browserSkipped": false,
+  "lint": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "filesScanned": 11
+  },
+  "runtime": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": []
+  },
+  "layout": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 1,
+    "findings": [
+      {
+        "code": "content_overlap",
+        "severity": "info",
+        "time": 8.045,
+        "selector": "#p02-v1",
+        "message": "Two text blocks overlap and may render unreadable.",
+        "rect": {
+          "left": 150,
+          "top": 117.34,
+          "right": 1788.32,
+          "bottom": 672.66,
+          "width": 1638.32,
+          "height": 555.32
+        },
+        "containerSelector": "#p02-n1 > div:nth-of-type(2)",
+        "text": "1,800%",
+        "fixHint": "Give each block its own zone, or put data-layout-allow-overlap on the text or on a container inside the scene. A marker on the scene root does not apply. Decoration nobody needs to read can take data-layout-ignore.",
+        "dataAttributes": {},
+        "sourceFile": "compositions/p02.html",
+        "bbox": {
+          "x": 150,
+          "y": 117.34,
+          "width": 1638.32,
+          "height": 555.32
+        },
+        "firstSeen": 8.045,
+        "lastSeen": 8.045,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          8.045
+        ]
+      }
+    ],
+    "duration": 60,
+    "samples": [
+      3.333,
+      10,
+      16.667,
+      23.333,
+      30,
+      36.667,
+      43.333,
+      50,
+      56.667,
+      59.967
+    ],
+    "transitionSamples": [],
+    "transitionSamplesDropped": 0,
+    "tolerance": 2,
+    "totalIssueCount": 1,
+    "truncated": false,
+    "faceCheck": {
+      "ran": true,
+      "candidates": 0,
+      "faces": 0
+    }
+  },
+  "motion": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "enabled": false,
+    "samples": 0
+  },
+  "contrast": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "enabled": true,
+    "samples": [
+      3.333,
+      16.667,
+      30,
+      43.333,
+      56.667
+    ],
+    "checked": 17,
+    "passed": 17
+  },
+  "craft": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "enabled": true,
+    "step": 0.125,
+    "samples": 480
+  },
+  "audio": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": []
+  },
+  "hdr": {
+    "autoPromotion": null,
+    "inspection": "available"
+  },
+  "snapshots": {
+    "enabled": false,
+    "files": [],
+    "times": [],
+    "findingFiles": []
+  },
+  "saved": {
+    "id": "3310184b-bc06-4238-82e3-f8ef8b20e03b",
+    "revision": "541d0395-aa1c-4576-a147-5fa6865080d8",
+    "report": "C:\\Users\\saada\\OneDrive\\Desktop\\CrediTrack\\design\\promo\\.hyperframes\\artifacts\\checks\\3310184b-bc06-4238-82e3-f8ef8b20e03b.json",
+    "attribution": "recorded-revision"
+  },
+  "_meta": {
+    "version": "0.10.43",
+    "latestVersion": "0.10.74",
+    "updateAvailable": true,
+    "checkedAt": "2026-12-26T11:29:50.239Z",
+    "updateNotice": "For the user: HyperFrames CLI 0.10.74 is available (this run is 0.10.43). To update, run: powershell.exe -NoProfile -Command \"Set-Location ~ -ErrorAction Stop; npx.cmd hyperframes@latest update\""
+  }
+}
+[hyperframes] check: report saved to C:\Users\saada\OneDrive\Desktop\CrediTrack\design\promo\.hyperframes\artifacts\checks\3310184b-bc06-4238-82e3-f8ef8b20e03b.json

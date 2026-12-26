@@ -1,0 +1,16 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "UPDATE repayments r SET paid_on = COALESCE(r.paid_on, $1) FROM loans l WHERE r.id = $2 AND l.id = r.loan_id AND l.borrower_id = $3",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Date",
+        "Int8",
+        "Int8"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "323aff4ccab8f3672bfebc1ec383b31e10119c5549494e3bb01fa7a54537a03f"
+}

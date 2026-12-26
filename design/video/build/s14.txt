@@ -1,0 +1,1 @@
+It's built with React Native, a Rust backend and Postgres. Twilio sends the codes, Expo sends the reminders, and a model trained in Python runs inside Rust.

@@ -1,0 +1,1 @@
+Our AI model predicts the chance of a missed payment, sixty-eight percent for Ahlee, and explains every reason in plain words. It also catches the debt cycle.

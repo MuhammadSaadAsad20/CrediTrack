@@ -1,0 +1,41 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "UPDATE sessions s SET pin_tries = pin_tries + 1 FROM borrowers b WHERE s.id = $1 AND b.id = s.borrower_id AND s.pin_tries < $2 RETURNING s.pin_tries, b.pin_hash",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "pin_tries",
+        "type_info": "Int4",
+        "origin": {
+          "Table": {
+            "table": "sessions",
+            "name": "pin_tries"
+          }
+        }
+      },
+      {
+        "ordinal": 1,
+        "name": "pin_hash",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "borrowers",
+            "name": "pin_hash"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Int4"
+      ]
+    },
+    "nullable": [
+      false,
+      true
+    ]
+  },
+  "hash": "eff3a36438379549687ef4e4d63188ed582ff3db595fd437932915090565c1c9"
+}

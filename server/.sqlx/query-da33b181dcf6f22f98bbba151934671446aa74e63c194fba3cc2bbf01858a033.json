@@ -1,0 +1,19 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "INSERT INTO scores (borrower_id, day, bureau, score, score_max, from_report) VALUES ($1, $2, $3, $4, $5, $6)\n         ON CONFLICT (borrower_id, day, bureau) DO UPDATE SET score = EXCLUDED.score, score_max = EXCLUDED.score_max, from_report = EXCLUDED.from_report",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Int8",
+        "Date",
+        "Text",
+        "Int4",
+        "Int4",
+        "Bool"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "da33b181dcf6f22f98bbba151934671446aa74e63c194fba3cc2bbf01858a033"
+}

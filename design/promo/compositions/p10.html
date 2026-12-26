@@ -1,0 +1,34 @@
+<template>
+  <style>
+
+#root{position:absolute;inset:0;font-family:Inter,sans-serif;color:#0B1B33;background:#EEF3F1;overflow:hidden}
+.w{display:inline-block;opacity:0;margin-right:.22em}
+.big{position:absolute;font-weight:900;letter-spacing:-.045em;line-height:.98}
+.em{color:#00975F}.bad{color:#D92D20}
+.ph{position:absolute;width:418px;height:872px}
+.bez{position:absolute;inset:0;border-radius:62px;background:#0B1B33;box-shadow:0 40px 80px rgba(11,27,51,.30)}
+.vp{position:absolute;left:14px;top:14px;width:390px;height:844px;border-radius:48px;overflow:hidden;background:#F3F6F9}
+.scr{position:absolute;left:0;top:0;width:390px}.scr img{display:block;width:390px}
+.ring{opacity:0;position:absolute;border:6px solid #00B67A;border-radius:22px;background:rgba(0,182,122,.08)}
+.ring.r{border-color:#EF4444;background:rgba(239,68,68,.07)}
+.blob{position:absolute;border-radius:50%;background:#D9F3E7}
+
+#p10-lk{position:absolute;left:0;right:0;top:600px;display:flex;justify-content:center;align-items:center;gap:26px;font-size:76px;font-weight:900;letter-spacing:-.03em;opacity:0}
+#p10-mk{width:110px;height:110px;border-radius:34px;background:linear-gradient(140deg,#14D392,#00A66E 55%,#007A4D);display:grid;place-items:center}
+#p10-mk svg{width:70px;height:70px}
+#p10-ft{position:absolute;left:0;right:0;top:780px;text-align:center;font-size:36px;font-weight:600;color:#47566E;opacity:0}
+  </style>
+  <div id="root" data-composition-id="p10" data-width="1920" data-height="1080">
+  <div class="big" style="left:0;right:0;top:300px;font-size:190px;text-align:center"><span class="w" id="p10-t0">Borrow</span><span class="w em" id="p10-t1">safely.</span></div>
+  <div id="p10-lk"><span id="p10-mk"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6.5A8 8 0 1 0 18 17.5"/><path d="m9 12 2.5 2.5L16 10"/></svg></span>CrediTrack</div>
+  <div id="p10-ft">Final Year Project · Supervisor: Mr. Raheel Sarwar</div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#p10-t0", {opacity:0, y:70, rotation:3}, {opacity:1, y:0, rotation:0, duration:0.32, ease:"power4.out"}, 0.0);
+    tl.fromTo("#p10-t1", {opacity:0, y:70, rotation:3}, {opacity:1, y:0, rotation:0, duration:0.32, ease:"power4.out"}, 0.5);
+    tl.fromTo("#p10-lk", {opacity:0, y:30}, {opacity:1, y:0, duration:0.45, ease:"power3.out"}, 1.5);
+    tl.fromTo("#p10-ft", {opacity:0}, {opacity:1, duration:0.4}, 2.0);
+    window.__timelines["p10"] = tl;
+  </script>
+</template>

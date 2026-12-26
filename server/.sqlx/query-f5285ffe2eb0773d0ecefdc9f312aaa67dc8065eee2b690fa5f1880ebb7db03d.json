@@ -1,0 +1,17 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "INSERT INTO lenders (app, company, category, status, updated) VALUES ($1, $2, $3, 'approved', $4)\n             ON CONFLICT (lower(regexp_replace(app, '[^A-Za-z0-9]', '', 'g'))) DO UPDATE SET app = EXCLUDED.app, company = EXCLUDED.company, category = EXCLUDED.category, status = 'approved', demo = FALSE, updated = EXCLUDED.updated",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Text",
+        "Text",
+        "Text",
+        "Date"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "f5285ffe2eb0773d0ecefdc9f312aaa67dc8065eee2b690fa5f1880ebb7db03d"
+}

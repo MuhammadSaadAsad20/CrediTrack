@@ -1,0 +1,164 @@
+[
+  {
+    "id": "w0",
+    "text": "It's",
+    "start": 0,
+    "end": 0.24
+  },
+  {
+    "id": "w1",
+    "text": "built",
+    "start": 0.24,
+    "end": 0.48
+  },
+  {
+    "id": "w2",
+    "text": "with",
+    "start": 0.48,
+    "end": 0.64
+  },
+  {
+    "id": "w3",
+    "text": "React",
+    "start": 0.64,
+    "end": 1.12
+  },
+  {
+    "id": "w4",
+    "text": "Native,",
+    "start": 1.2,
+    "end": 1.76
+  },
+  {
+    "id": "w5",
+    "text": "a",
+    "start": 1.76,
+    "end": 1.84
+  },
+  {
+    "id": "w6",
+    "text": "Rust",
+    "start": 1.84,
+    "end": 2.24
+  },
+  {
+    "id": "w7",
+    "text": "backhand",
+    "start": 2.32,
+    "end": 2.8
+  },
+  {
+    "id": "w8",
+    "text": "in",
+    "start": 2.96,
+    "end": 3.12
+  },
+  {
+    "id": "w9",
+    "text": "Postgres.",
+    "start": 3.12,
+    "end": 4.16
+  },
+  {
+    "id": "w10",
+    "text": "Twilio",
+    "start": 4.16,
+    "end": 4.8
+  },
+  {
+    "id": "w11",
+    "text": "sends",
+    "start": 5.04,
+    "end": 5.36
+  },
+  {
+    "id": "w12",
+    "text": "the",
+    "start": 5.36,
+    "end": 5.44
+  },
+  {
+    "id": "w13",
+    "text": "codes,",
+    "start": 5.44,
+    "end": 6
+  },
+  {
+    "id": "w14",
+    "text": "Expo",
+    "start": 6,
+    "end": 6.56
+  },
+  {
+    "id": "w15",
+    "text": "sends",
+    "start": 6.72,
+    "end": 7.04
+  },
+  {
+    "id": "w16",
+    "text": "the",
+    "start": 7.04,
+    "end": 7.2
+  },
+  {
+    "id": "w17",
+    "text": "reminders,",
+    "start": 7.2,
+    "end": 8.08
+  },
+  {
+    "id": "w18",
+    "text": "and",
+    "start": 8.08,
+    "end": 8.24
+  },
+  {
+    "id": "w19",
+    "text": "a",
+    "start": 8.24,
+    "end": 8.48
+  },
+  {
+    "id": "w20",
+    "text": "model",
+    "start": 8.48,
+    "end": 8.8
+  },
+  {
+    "id": "w21",
+    "text": "trained",
+    "start": 8.88,
+    "end": 9.28
+  },
+  {
+    "id": "w22",
+    "text": "in",
+    "start": 9.28,
+    "end": 9.44
+  },
+  {
+    "id": "w23",
+    "text": "Python",
+    "start": 9.44,
+    "end": 10.08
+  },
+  {
+    "id": "w24",
+    "text": "runs",
+    "start": 10.08,
+    "end": 10.48
+  },
+  {
+    "id": "w25",
+    "text": "inside",
+    "start": 10.48,
+    "end": 10.88
+  },
+  {
+    "id": "w26",
+    "text": "Rust.",
+    "start": 10.88,
+    "end": 11.6
+  }
+]

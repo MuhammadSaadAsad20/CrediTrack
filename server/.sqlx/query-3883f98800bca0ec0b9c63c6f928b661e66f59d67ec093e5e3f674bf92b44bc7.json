@@ -1,0 +1,53 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "UPDATE otp_codes SET tries = tries + 1 WHERE phone = $1 AND tries < $2 AND expires_at > now() RETURNING cnic_mac, code_mac, tries",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "cnic_mac",
+        "type_info": "Bytea",
+        "origin": {
+          "Table": {
+            "table": "otp_codes",
+            "name": "cnic_mac"
+          }
+        }
+      },
+      {
+        "ordinal": 1,
+        "name": "code_mac",
+        "type_info": "Bytea",
+        "origin": {
+          "Table": {
+            "table": "otp_codes",
+            "name": "code_mac"
+          }
+        }
+      },
+      {
+        "ordinal": 2,
+        "name": "tries",
+        "type_info": "Int4",
+        "origin": {
+          "Table": {
+            "table": "otp_codes",
+            "name": "tries"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Text",
+        "Int4"
+      ]
+    },
+    "nullable": [
+      false,
+      false,
+      false
+    ]
+  },
+  "hash": "3883f98800bca0ec0b9c63c6f928b661e66f59d67ec093e5e3f674bf92b44bc7"
+}

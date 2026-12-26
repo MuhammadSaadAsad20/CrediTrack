@@ -1,0 +1,248 @@
+[
+  {
+    "id": "w0",
+    "text": "Ali",
+    "start": 0,
+    "end": 0.24
+  },
+  {
+    "id": "w1",
+    "text": "is",
+    "start": 0.64,
+    "end": 0.8
+  },
+  {
+    "id": "w2",
+    "text": "not",
+    "start": 0.8,
+    "end": 1.04
+  },
+  {
+    "id": "w3",
+    "text": "alone.",
+    "start": 1.04,
+    "end": 1.84
+  },
+  {
+    "id": "w4",
+    "text": "Some",
+    "start": 1.84,
+    "end": 2.16
+  },
+  {
+    "id": "w5",
+    "text": "loan",
+    "start": 2.16,
+    "end": 2.56
+  },
+  {
+    "id": "w6",
+    "text": "apps",
+    "start": 2.56,
+    "end": 2.96
+  },
+  {
+    "id": "w7",
+    "text": "have",
+    "start": 2.96,
+    "end": 3.2
+  },
+  {
+    "id": "w8",
+    "text": "charged",
+    "start": 3.2,
+    "end": 3.68
+  },
+  {
+    "id": "w9",
+    "text": "up",
+    "start": 3.68,
+    "end": 3.84
+  },
+  {
+    "id": "w10",
+    "text": "to",
+    "start": 3.84,
+    "end": 4.08
+  },
+  {
+    "id": "w11",
+    "text": "eighteen",
+    "start": 4.08,
+    "end": 4.4
+  },
+  {
+    "id": "w12",
+    "text": "hundred",
+    "start": 4.48,
+    "end": 4.88
+  },
+  {
+    "id": "w13",
+    "text": "percent",
+    "start": 4.88,
+    "end": 5.2
+  },
+  {
+    "id": "w14",
+    "text": "interest.",
+    "start": 5.36,
+    "end": 6.24
+  },
+  {
+    "id": "w15",
+    "text": "More",
+    "start": 6.24,
+    "end": 6.56
+  },
+  {
+    "id": "w16",
+    "text": "than",
+    "start": 6.56,
+    "end": 6.8
+  },
+  {
+    "id": "w17",
+    "text": "two",
+    "start": 6.8,
+    "end": 7.04
+  },
+  {
+    "id": "w18",
+    "text": "hundred",
+    "start": 7.12,
+    "end": 7.36
+  },
+  {
+    "id": "w19",
+    "text": "and",
+    "start": 7.36,
+    "end": 7.44
+  },
+  {
+    "id": "w20",
+    "text": "sixty",
+    "start": 7.52,
+    "end": 8
+  },
+  {
+    "id": "w21",
+    "text": "illegal",
+    "start": 8,
+    "end": 8.56
+  },
+  {
+    "id": "w22",
+    "text": "apps",
+    "start": 8.56,
+    "end": 8.96
+  },
+  {
+    "id": "w23",
+    "text": "have",
+    "start": 8.96,
+    "end": 9.12
+  },
+  {
+    "id": "w24",
+    "text": "been",
+    "start": 9.12,
+    "end": 9.28
+  },
+  {
+    "id": "w25",
+    "text": "flagged",
+    "start": 9.28,
+    "end": 10
+  },
+  {
+    "id": "w26",
+    "text": "or",
+    "start": 10,
+    "end": 10.24
+  },
+  {
+    "id": "w27",
+    "text": "removed,",
+    "start": 10.24,
+    "end": 11.2
+  },
+  {
+    "id": "w28",
+    "text": "and",
+    "start": 11.2,
+    "end": 11.44
+  },
+  {
+    "id": "w29",
+    "text": "only",
+    "start": 11.44,
+    "end": 11.68
+  },
+  {
+    "id": "w30",
+    "text": "twelve",
+    "start": 11.68,
+    "end": 12.16
+  },
+  {
+    "id": "w31",
+    "text": "percent",
+    "start": 12.16,
+    "end": 12.4
+  },
+  {
+    "id": "w32",
+    "text": "of",
+    "start": 12.48,
+    "end": 12.56
+  },
+  {
+    "id": "w33",
+    "text": "adults",
+    "start": 12.56,
+    "end": 13.12
+  },
+  {
+    "id": "w34",
+    "text": "appear",
+    "start": 13.12,
+    "end": 13.44
+  },
+  {
+    "id": "w35",
+    "text": "in",
+    "start": 13.44,
+    "end": 13.52
+  },
+  {
+    "id": "w36",
+    "text": "the",
+    "start": 13.52,
+    "end": 13.68
+  },
+  {
+    "id": "w37",
+    "text": "state",
+    "start": 13.68,
+    "end": 13.92
+  },
+  {
+    "id": "w38",
+    "text": "bank's",
+    "start": 13.92,
+    "end": 14.4
+  },
+  {
+    "id": "w39",
+    "text": "credit",
+    "start": 14.4,
+    "end": 14.8
+  },
+  {
+    "id": "w40",
+    "text": "records.",
+    "start": 14.8,
+    "end": 15.2
+  }
+]

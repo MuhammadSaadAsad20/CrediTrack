@@ -1,0 +1,40 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT DISTINCT ON (borrower_id) health, risk FROM snapshots WHERE day > $1::date - 7 ORDER BY borrower_id, day DESC",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "health",
+        "type_info": "Int4",
+        "origin": {
+          "Table": {
+            "table": "snapshots",
+            "name": "health"
+          }
+        }
+      },
+      {
+        "ordinal": 1,
+        "name": "risk",
+        "type_info": "Int4",
+        "origin": {
+          "Table": {
+            "table": "snapshots",
+            "name": "risk"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Date"
+      ]
+    },
+    "nullable": [
+      false,
+      true
+    ]
+  },
+  "hash": "01353c830f3719fc20762ac4140b8929dc165e5041cab8659dc423335573c11e"
+}

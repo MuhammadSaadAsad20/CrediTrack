@@ -1,0 +1,15 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "UPDATE lenders SET status = 'removed', updated = $1 WHERE status = 'approved' AND NOT demo AND NOT (lower(regexp_replace(app, '[^A-Za-z0-9]', '', 'g')) = ANY($2))",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Date",
+        "TextArray"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "e8d8e5484142b3639ae4f044c0a0a6cb20d4ac74d5a80b90584be20daabf28f4"
+}

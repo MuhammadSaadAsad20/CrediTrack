@@ -1,0 +1,59 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT b.id, b.push_token, b.lang, (SELECT health FROM snapshots s WHERE s.borrower_id = b.id AND s.day < $1 ORDER BY s.day DESC LIMIT 1) AS before FROM borrowers b\n         WHERE NOT b.blocked AND EXISTS (SELECT 1 FROM loans l WHERE l.borrower_id = b.id) AND NOT EXISTS (SELECT 1 FROM snapshots s WHERE s.borrower_id = b.id AND s.day = $1) LIMIT 2000",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "id",
+        "type_info": "Int8",
+        "origin": {
+          "Table": {
+            "table": "borrowers",
+            "name": "id"
+          }
+        }
+      },
+      {
+        "ordinal": 1,
+        "name": "push_token",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "borrowers",
+            "name": "push_token"
+          }
+        }
+      },
+      {
+        "ordinal": 2,
+        "name": "lang",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "borrowers",
+            "name": "lang"
+          }
+        }
+      },
+      {
+        "ordinal": 3,
+        "name": "before",
+        "type_info": "Int4",
+        "origin": "Expression"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Date"
+      ]
+    },
+    "nullable": [
+      false,
+      true,
+      false,
+      null
+    ]
+  },
+  "hash": "0229baeabfa86aacc80fe7ef25a4e00e22df432a8aadc1c35e4438270c1139aa"
+}

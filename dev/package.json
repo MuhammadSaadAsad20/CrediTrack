@@ -1,0 +1,12 @@
+{
+  "name": "creditrack-dev",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node dev.mjs",
+    "db": "node dev.mjs db"
+  },
+  "dependencies": {
+    "embedded-postgres": "18.7.0-beta.19"
+  }
+}

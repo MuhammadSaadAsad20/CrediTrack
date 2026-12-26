@@ -1,0 +1,69 @@
+<template>
+  <style>
+
+#root{position:absolute;inset:0;font-family:Inter,sans-serif;color:#0B1B33;background:#EEF3F1;overflow:hidden}
+.panel{position:absolute;left:1088px;top:40px;width:752px;height:860px;border-radius:56px;background:#D9F3E7}
+.panel i{position:absolute;right:-120px;bottom:-160px;width:520px;height:520px;border-radius:50%;background:#C3EBD8}
+.txt{position:absolute;left:150px;top:340px;width:880px}
+.hd{position:absolute;left:0;top:0;width:880px}
+.hd .h{font-size:84px;line-height:1.04;font-weight:900;letter-spacing:-.03em}
+.hd .h em{font-style:normal;color:#00975F}
+.hd .h b{color:#D92D20;font-weight:900}
+.hd .sub{font-size:36px;line-height:1.32;font-weight:500;color:#47566E;margin-top:28px;max-width:820px}
+.ph{position:absolute;left:1255px;top:47px;width:393px;height:819px}
+.bez{position:absolute;inset:0;border-radius:58px;background:#0B1B33;box-shadow:0 30px 60px rgba(11,27,51,.28)}
+.vp{position:absolute;left:13px;top:13px;width:367px;height:793px;border-radius:46px;overflow:hidden;background:#F3F6F9}
+.scr{position:absolute;left:0;top:0;width:367px}
+.scr img{display:block;width:367px}
+.scr{opacity:0}
+.scr.first{opacity:1}
+.hd{opacity:0}
+.hd.first{opacity:1}
+.ring{opacity:0;position:absolute;border:5px solid #00B67A;border-radius:22px;background:rgba(0,182,122,.07)}
+.ring.bad{border-color:#EF4444;background:rgba(239,68,68,.06)}
+
+
+  </style>
+  <div id="root" data-composition-id="s07" data-width="1920" data-height="1080">
+  <div class="panel" data-layout-ignore><i></i></div>
+  <div class="ph" id="s07-ph" data-layout-allow-overflow><div class="bez"></div><div class="vp">
+    <div class="scr first" id="s07-scr-report"><img src="assets/screens/02d-add-credit-report.png" alt="report">
+      <div class="ring" id="s07-r-report-upload" style="left:13px;top:145px;width:340px;height:217px"></div>
+    </div>
+    <div class="scr" id="s07-scr-addloan"><img src="assets/screens/05-add-loan.png" alt="addloan">
+      <div class="ring bad" id="s07-r-addloan-lender" style="left:13px;top:187px;width:340px;height:167px"></div>
+    </div>
+  </div></div>
+  <div class="txt">
+    <div class="hd" id="s07-hd0"><div class="h" id="s07-h0">Upload your <em>own report.</em></div><div class="sub" id="s07-sb0">CrediTrack reads your loans and official score from it.</div></div>
+    <div class="hd" id="s07-hd1"><div class="h" id="s07-h1">Add what it <em>misses.</em></div><div class="sub" id="s07-sb1">App loans, buy-now-pay-later.</div></div>
+    <div class="hd" id="s07-hd2"><div class="h" id="s07-h2">Every lender <em>checked.</em></div><div class="sub" id="s07-sb2">Against SECP's approved list, as you type.</div></div>
+  </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.to("#s07-scr-report", {y:0, duration:0.7, ease:"power2.inOut"}, 0);
+    tl.to("#s07-scr-report", {y:0, duration:0.7, ease:"power2.inOut"}, 2.7);
+    tl.fromTo("#s07-r-report-upload", {opacity:0, scale:1.06}, {opacity:1, scale:1, duration:0.35, ease:"power3.out"}, 3.1500000000000004);
+    tl.fromTo("#s07-scr-addloan", {opacity:1, xPercent:100}, {xPercent:0, duration:0.45, ease:"power3.inOut"}, 5.83);
+    tl.to("#s07-scr-report", {xPercent:-30, duration:0.45, ease:"power3.inOut"}, 5.83);
+    tl.set("#s07-scr-report", {opacity:0}, 6.29);
+    tl.to("#s07-r-report-upload", {opacity:0, duration:0.2}, 5.78);
+    tl.to("#s07-scr-addloan", {y:0, duration:0.7, ease:"power2.inOut"}, 5.58);
+    tl.to("#s07-scr-addloan", {y:0, duration:0.7, ease:"power2.inOut"}, 9.42);
+    tl.fromTo("#s07-r-addloan-lender", {opacity:0, scale:1.06}, {opacity:1, scale:1, duration:0.35, ease:"power3.out"}, 9.87);
+    tl.to("#s07-ph", {scale:1.22, transformOrigin:"196px 284px", duration:0.6, ease:"power3.inOut"}, 9.82);
+    tl.fromTo("#s07-h0", {clipPath:"inset(0 100% 0 0)"}, {clipPath:"inset(0 0% 0 0)", duration:0.5, ease:"power3.out"}, 0.2);
+    tl.set("#s07-hd0", {opacity:1}, 0.2);
+    tl.fromTo("#s07-sb0", {opacity:0}, {opacity:1, duration:0.35, ease:"power2.out"}, 0.55);
+    tl.to("#s07-hd0", {opacity:0, duration:0.18, ease:"power2.in"}, 5.63);
+    tl.fromTo("#s07-h1", {clipPath:"inset(0 100% 0 0)"}, {clipPath:"inset(0 0% 0 0)", duration:0.5, ease:"power3.out"}, 5.83);
+    tl.set("#s07-hd1", {opacity:1}, 5.83);
+    tl.fromTo("#s07-sb1", {opacity:0}, {opacity:1, duration:0.35, ease:"power2.out"}, 6.18);
+    tl.to("#s07-hd1", {opacity:0, duration:0.18, ease:"power2.in"}, 9.47);
+    tl.fromTo("#s07-h2", {clipPath:"inset(0 100% 0 0)"}, {clipPath:"inset(0 0% 0 0)", duration:0.5, ease:"power3.out"}, 9.67);
+    tl.set("#s07-hd2", {opacity:1}, 9.67);
+    tl.fromTo("#s07-sb2", {opacity:0}, {opacity:1, duration:0.35, ease:"power2.out"}, 10.02);
+    window.__timelines["s07"] = tl;
+  </script>
+</template>

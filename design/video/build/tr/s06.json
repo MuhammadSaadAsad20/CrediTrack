@@ -1,0 +1,128 @@
+[
+  {
+    "id": "w0",
+    "text": "Tap",
+    "start": 0.08,
+    "end": 0.4
+  },
+  {
+    "id": "w1",
+    "text": "it",
+    "start": 0.4,
+    "end": 0.56
+  },
+  {
+    "id": "w2",
+    "text": "and",
+    "start": 0.64,
+    "end": 0.72
+  },
+  {
+    "id": "w3",
+    "text": "he",
+    "start": 0.72,
+    "end": 0.88
+  },
+  {
+    "id": "w4",
+    "text": "sees",
+    "start": 0.88,
+    "end": 1.2
+  },
+  {
+    "id": "w5",
+    "text": "why.",
+    "start": 1.2,
+    "end": 1.84
+  },
+  {
+    "id": "w6",
+    "text": "A",
+    "start": 1.84,
+    "end": 2
+  },
+  {
+    "id": "w7",
+    "text": "late",
+    "start": 2,
+    "end": 2.4
+  },
+  {
+    "id": "w8",
+    "text": "payment,",
+    "start": 2.4,
+    "end": 3.04
+  },
+  {
+    "id": "w9",
+    "text": "borrowing",
+    "start": 3.04,
+    "end": 3.68
+  },
+  {
+    "id": "w10",
+    "text": "to",
+    "start": 3.68,
+    "end": 3.84
+  },
+  {
+    "id": "w11",
+    "text": "repay",
+    "start": 3.84,
+    "end": 4.32
+  },
+  {
+    "id": "w12",
+    "text": "too",
+    "start": 4.4,
+    "end": 4.64
+  },
+  {
+    "id": "w13",
+    "text": "many",
+    "start": 4.64,
+    "end": 4.88
+  },
+  {
+    "id": "w14",
+    "text": "lenders,",
+    "start": 4.88,
+    "end": 5.44
+  },
+  {
+    "id": "w15",
+    "text": "and",
+    "start": 5.44,
+    "end": 5.6
+  },
+  {
+    "id": "w16",
+    "text": "the",
+    "start": 5.6,
+    "end": 5.76
+  },
+  {
+    "id": "w17",
+    "text": "single",
+    "start": 5.76,
+    "end": 6.08
+  },
+  {
+    "id": "w18",
+    "text": "best",
+    "start": 6.08,
+    "end": 6.24
+  },
+  {
+    "id": "w19",
+    "text": "next",
+    "start": 6.4,
+    "end": 6.72
+  },
+  {
+    "id": "w20",
+    "text": "step.",
+    "start": 6.72,
+    "end": 7.04
+  }
+]
