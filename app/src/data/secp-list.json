@@ -1,0 +1,156 @@
+{
+ "source": "https://www.secp.gov.pk/document/digital-lending-apps-being-run-and-administered-by-duly-licensed-lending-nbfcs/",
+ "updated": "2026-09-29",
+ "lenders": [
+  {
+   "app": "Paisayaar",
+   "company": "JingleCred Digital Financial Services Limited",
+   "category": "Nano loans"
+  },
+  {
+   "app": "Aitemaad",
+   "company": "4Sight Finance Services (Private) Limited",
+   "category": "Nano loans"
+  },
+  {
+   "app": "Hakeem",
+   "company": "Walee Financial Services (Private) Limited",
+   "category": "Nano loans"
+  },
+  {
+   "app": "Fauri Cash",
+   "company": "Pakisnova Microfinance Company (Private) Limited",
+   "category": "Nano loans"
+  },
+  {
+   "app": "SmartQarza",
+   "company": "Goldlion Financial (Private) Limited",
+   "category": "Nano loans"
+  },
+  {
+   "app": "JazzCash",
+   "company": "JazzCash (Private) Limited",
+   "category": "Nano loans"
+  },
+  {
+   "app": "Money Tap",
+   "company": "Zanda Financials (Private) Limited",
+   "category": "Nano loans"
+  },
+  {
+   "app": "Pakcredit",
+   "company": "VisionCred Financial Services (Private) Limited",
+   "category": "Nano loans"
+  },
+  {
+   "app": "Daira",
+   "company": "Finleap Financial Services (Private) Limited",
+   "category": "Nano loans"
+  },
+  {
+   "app": "Loan Lado",
+   "company": "Easy Finance (Private) Limited",
+   "category": "Nano loans"
+  },
+  {
+   "app": "CashBazar",
+   "company": "Bluesky Financial Services (Private) Limited",
+   "category": "Nano loans"
+  },
+  {
+   "app": "Sahara",
+   "company": "Awami Financials (Private) Limited",
+   "category": "Nano loans"
+  },
+  {
+   "app": "PaisaGhur",
+   "company": "Quark Financials Pakistan (Private) Limited",
+   "category": "Nano loans"
+  },
+  {
+   "app": "QarzMitra",
+   "company": "Fintech Gharana Financial (Private) Limited",
+   "category": "Nano loans"
+  },
+  {
+   "app": "ForiQarz",
+   "company": "Foremost Financials Services Limited",
+   "category": "Nano loans"
+  },
+  {
+   "app": "Ishtirak",
+   "company": "Ishtirak Microfinance (Private) Limited",
+   "category": "Nano loans"
+  },
+  {
+   "app": "Fori Raqam",
+   "company": "Original Khaata Financial Services (Private) Limited",
+   "category": "Nano loans"
+  },
+  {
+   "app": "ZoodPay",
+   "company": "Tez Financial Services Limited",
+   "category": "Buy now, pay later (recovering old loans only)"
+  },
+  {
+   "app": "QistBazaar",
+   "company": "QistBazaar (Private) Limited",
+   "category": "Buy now, pay later"
+  },
+  {
+   "app": "Tijara",
+   "company": "CreditBook Financial Services Limited",
+   "category": "Business finance"
+  },
+  {
+   "app": "Edufi",
+   "company": "Edufi Financial Services (Private) Limited",
+   "category": "Study now, pay later"
+  },
+  {
+   "app": "Taleem Connect",
+   "company": "Taleem Finance Company Limited",
+   "category": "Education finance"
+  },
+  {
+   "app": "NeemPaymenow",
+   "company": "Neem Exponential Financial Services (Private) Limited",
+   "category": "Earned wage access"
+  },
+  {
+   "app": "Nova Finance",
+   "company": "Viva Finance (Private) Limited",
+   "category": "Earned wage access"
+  },
+  {
+   "app": "Baadmay",
+   "company": "MG Financial Services Limited",
+   "category": "Buy now, pay later"
+  },
+  {
+   "app": "Alif Shop",
+   "company": "Alif Finance (Private) Limited",
+   "category": "Buy now, pay later"
+  },
+  {
+   "app": "Palmpay",
+   "company": "PalmPay (Private) Limited",
+   "category": "Buy now, pay later"
+  },
+  {
+   "app": "Digi Khata",
+   "company": "Digi Khata Financial Services (Private) Limited",
+   "category": "Business finance"
+  },
+  {
+   "app": "Shaamilkar Tajir",
+   "company": "Shaamilkar Financial Services (Private) Limited",
+   "category": "Business finance"
+  },
+  {
+   "app": "Bunyaad Finance",
+   "company": "Credsys (Private) Limited",
+   "category": "Business finance"
+  }
+ ]
+}

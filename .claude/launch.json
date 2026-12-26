@@ -1,0 +1,19 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "creditrack-app",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": [
+        "run",
+        "web",
+        "--prefix",
+        "app",
+        "--",
+        "--port",
+        "8090"
+      ],
+      "port": 8090
+    }
+  ]
+}
