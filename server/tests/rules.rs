@@ -87,12 +87,12 @@ fn sorts_dues_and_finds_the_debt_cycle() {
 fn health_drops_with_the_late_loan_and_recovers_when_it_is_paid() {
     let (t, all) = (d(T), ali_all(d(T)));
     let (before, after) = (credit_health(&ali(t), t).unwrap(), credit_health(&all, t).unwrap());
-    assert_eq!((before.score, before.band, after.score, after.band), (86, "Strong", 58, "Fair"));
+    assert_eq!((before.score, before.band, after.score, after.band), (87, "Strong", 59, "Fair"));
     let step = next_step(&all, t).unwrap();
-    assert_eq!((step.lender.as_str(), step.score), ("Qarzilla", 81));
+    assert_eq!((step.lender.as_str(), step.score), ("Qarzilla", 82));
     assert!(credit_health(&[], t).is_none());
     let h = health_history(&all, t);
-    assert_eq!((h.len(), h[5].score, h[0].score), (6, Some(58), None));
+    assert_eq!((h.len(), h[5].score, h[0].score), (6, Some(59), None));
     assert_eq!(timeline(&all, t)[0].kind, "missed");
 }
 
@@ -115,7 +115,7 @@ fn a_late_payment_keeps_health_at_fair_however_good_the_record() {
 fn tells_the_same_story_on_every_day_of_the_year() {
     for i in 0..366 {
         let t = plus(d("2027-01-01"), i);
-        assert_eq!(credit_health(&ali_all(t), t).unwrap().score, 58, "{t}");
+        assert_eq!(credit_health(&ali_all(t), t).unwrap().score, 59, "{t}");
     }
 }
 
@@ -124,13 +124,42 @@ fn calculator_gives_the_true_cost_and_the_limits() {
     assert_eq!(yearly_rate(20_000, 3_600, 30).round(), 219.0);
     assert_eq!(yearly_rate(0, 100, 30), 0.0);
     let offer = |lender: &str, amount, fees| Offer { lender: lender.into(), amount, days: 30, fees };
-    let c = new_loan_check(&offer("rozi credit", 20_000, 3_600), &ali_all(d(T)), d(T), Some(true), Some("High"));
-    assert_eq!((c.total, c.level, c.safe_amount, c.per_app.after, c.per_app.ok, c.all_apps.after, c.all_apps.ok), (23_600, "High", 11_500, 33_500, false, 47_900, true));
-    let level = |o: Offer, licensed| new_loan_check(&o, &[], d(T), licensed, None).level;
-    assert_eq!(level(offer("Rozi Credit", 25_000, 0), Some(true)), "Low");
-    assert_eq!(level(offer("Rozi Credit", 25_001, 0), Some(true)), "High");
+    let c = new_loan_check(&offer("rozi credit", 20_000, 3_600), &ali_all(d(T)), d(T), Some(true), true, Some("High"));
+    assert_eq!((c.total, c.level, c.safe_amount, c.per_app.after, c.per_app.ok, c.all_apps.after, c.all_apps.ok), (23_600, "High", 36_500, 33_500, true, 47_900, true));
+    assert_eq!((c.fees.after, c.fees.max, c.fees.ok, c.rate_cap), (3_600, 1_479, false, 90));
+    assert_eq!(c.reasons.iter().map(|r| r.key).collect::<Vec<_>>(), ["have_late", "over_rate", "same_lender", "risk_raised", "many_lenders"]);
+    let level = |o: Offer, licensed| new_loan_check(&o, &[], d(T), licensed, true, None).level;
+    assert_eq!(level(offer("Rozi Credit", 50_000, 0), Some(true)), "Low");
+    assert_eq!(level(offer("Rozi Credit", 50_001, 0), Some(true)), "High");
+    assert_eq!((level(offer("Rozi Credit", 20_000, 1_479), Some(true)), level(offer("Rozi Credit", 20_000, 1_480), Some(true))), ("Low", "High"));
+    let long = |days| level(Offer { days, ..offer("Rozi Credit", 20_000, 0) }, Some(true));
+    assert_eq!((long(90), long(91)), ("Low", "High"));
+    // Buy now, pay later is not a nano loan, so none of SECP's nano-loan rules are applied to it.
+    let bnpl = new_loan_check(&Offer { days: 180, ..offer("Qistly", 60_000, 40_000) }, &[], d(T), Some(true), false, None);
+    assert_eq!((bnpl.nano, bnpl.level), (false, "Low"));
     assert_eq!(level(offer("Unknown", 1_000, 0), Some(false)), "High");
     assert_eq!(level(offer("", 1_000, 0), None), "Low");
+}
+
+#[test]
+fn a_repeat_borrower_gets_the_lower_cap_only_after_repaying_in_time() {
+    let t = d(T);
+    let loan = |taken: i64, due: i64, paid: Option<i64>| Loan {
+        id: 0,
+        lender: "Rozi Credit".into(),
+        source: "self".into(),
+        kind: "app".into(),
+        borrowed: 10_000,
+        taken: plus(t, taken),
+        repayments: vec![Repayment { id: 0, due: plus(t, due), amount: 11_000, paid_on: paid.map(|p| plus(t, p)) }],
+    };
+    let cap = |loans: &[Loan]| new_loan_check(&Offer { lender: "ROZI-CREDIT".into(), amount: 10_000, days: 30, fees: 0 }, loans, t, Some(true), true, None).rate_cap;
+    assert_eq!(cap(&[]), 90);
+    assert_eq!(cap(&[loan(-60, -30, Some(-30))]), 70);
+    assert_eq!(cap(&[loan(-60, -30, Some(-29))]), 90, "paid late");
+    assert_eq!(cap(&[loan(-60, -30, None)]), 90, "still open");
+    assert_eq!(cap(&[loan(-120, -90, Some(-90)), loan(-60, -30, Some(-20))]), 90, "only the latest loan counts");
+    assert_eq!(new_loan_check(&Offer { lender: "".into(), amount: 10_000, days: 30, fees: 0 }, &[loan(-60, -30, Some(-30))], t, None, true, None).rate_cap, 90, "no lender named");
 }
 
 #[test]
@@ -201,8 +230,8 @@ fn model_agrees_with_python() {
 fn risk_rises_with_the_late_loan_and_paying_never_raises_it() {
     let (model, t) = (Model::load().unwrap(), d(T));
     let level = |loans: &[Loan]| model.assess(loans, t).unwrap().unwrap();
-    let (low, high) = (level(&ali(t)), level(&ali_all(t)));
-    assert_eq!((low.level, high.level), ("Low", "High"));
+    let (before, high) = (level(&ali(t)), level(&ali_all(t)));
+    assert_eq!((before.level, high.level), ("Moderate", "High"));
     assert_eq!(high.reasons[0].key, "late_days");
     let paid = level(&mark_paid(&ali_all(t), dues(&ali_all(t))[0].1.id, t));
     assert!(paid.percent < high.percent, "{} {}", paid.percent, high.percent);

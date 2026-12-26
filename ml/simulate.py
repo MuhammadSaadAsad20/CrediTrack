@@ -28,9 +28,9 @@ def simulate(rng, end=date(2026, 9, 1)):
     def borrow(day, need=None):
         bnpl = need is None and rng.random() < 0.3
         amount = max(1_000, round((need * rng.uniform(1.0, 1.5) if need else spare * rng.lognormal(np.log(0.55), 0.6)) / 500) * 500)
-        amount = min(amount, 60_000 if bnpl else 25_000)  # SECP caps one app at Rs 25,000
-        n = int(rng.integers(3, 9)) if bnpl else (1 if need or rng.random() < 0.6 else int(rng.integers(2, 5)))
-        each = round(amount * (1 + rng.uniform(0, 0.08) if bnpl else 1 + rng.uniform(0.08, 0.3)) / n)
+        amount = min(amount, 60_000 if bnpl else 50_000)  # SECP's largest nano loan
+        n = int(rng.integers(3, 9)) if bnpl else (1 if need or rng.random() < 0.6 else int(rng.integers(2, 4)))  # an app loan ends within SECP's 90 days
+        each = round(amount * (1 + rng.uniform(0, 0.08) if bnpl else 1 + rng.uniform(0.02, 0.3)) / n)
         first = day + timedelta(days=int(rng.integers(14, 31)))
         loans.append({"lender": str(rng.choice(LENDERS)), "kind": "bnpl" if bnpl else "app", "borrowed": int(amount), "taken": day,
                       "repayments": [{"due": first + timedelta(days=30 * i), "amount": int(each), "settled": None} for i in range(n)]})

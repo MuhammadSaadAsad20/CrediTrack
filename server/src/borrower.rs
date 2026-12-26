@@ -291,7 +291,10 @@ pub async fn calculator(State(app): State<App>, b: Borrower, Json(o): Json<logic
     }
     let day = today();
     let loans = load_loans(&mut *app.db.acquire().await?, b.id).await?;
-    let licensed = if logic::name_key(&o.lender).is_empty() { None } else { Some(check(&lender_list(&app).await?, &o.lender).licensed) };
+    let list = lender_list(&app).await?;
+    let lender = check(&list, &o.lender);
+    let licensed = (!logic::name_key(&o.lender).is_empty()).then_some(lender.licensed);
+    let nano = lender.known.is_none_or(|l| l.category.to_lowercase().starts_with("nano"));
     let risk = assess(&app, &loans, day).await?;
-    Ok(Json(json!(logic::new_loan_check(&o, &loans, day, licensed, risk.map(|r| r.level)))))
+    Ok(Json(json!(logic::new_loan_check(&o, &loans, day, licensed, nano, risk.map(|r| r.level)))))
 }

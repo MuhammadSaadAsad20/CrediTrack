@@ -6,9 +6,14 @@ use serde::{Deserialize, Serialize};
 use serde_json::{Value, json};
 use std::collections::HashSet;
 
-/// SECP limits on digital nano loans, in rupees.
-pub const LIMIT_PER_APP: i64 = 25_000;
-pub const LIMIT_ALL_APPS: i64 = 75_000;
+/// SECP's rules for digital nano loans, as the press reported them in 2024 and November 2026 (ADR 0005).
+/// ml/features.py and ml/simulate.py use the same amounts, so train the model again after changing them.
+pub const LIMIT_PER_APP: i64 = 50_000;
+pub const LIMIT_ALL_APPS: i64 = 100_000;
+pub const MAX_DAYS: i64 = 90;
+/// Highest yearly charge in percent, all fees included. The lower one is for a Borrower who repaid this Lender's last loan in time.
+pub const RATE_CAP: i64 = 90;
+pub const RATE_CAP_REPEAT: i64 = 70;
 
 #[derive(Clone, Debug, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase")]
@@ -268,8 +273,13 @@ pub struct Limit {
 pub struct Check {
     pub total: i64,
     pub rate: f64,
+    /// SECP's nano-loan rules cover this Lender. If not, the limits below say nothing.
+    pub nano: bool,
     pub per_app: Limit,
     pub all_apps: Limit,
+    /// The interest and fees asked for, against the most SECP's yearly cap allows.
+    pub fees: Limit,
+    pub rate_cap: i64,
     /// The most this Lender could still lend within both limits.
     pub safe_amount: i64,
     pub level: &'static str,
@@ -277,14 +287,25 @@ pub struct Check {
     pub pay_first: Option<String>,
 }
 
+/// Every Repayment was made by the day the last one was due, so SECP counts the Borrower as a repeat borrower.
+fn repaid_in_time(l: &Loan) -> bool {
+    let end = l.repayments.iter().map(|r| r.due).max();
+    !l.repayments.is_empty() && l.repayments.iter().all(|r| r.paid_on.is_some_and(|p| Some(p) <= end))
+}
+
 /// New-loan Check: the true cost, the SECP limits, and how safe one more Loan is.
-/// `licensed` is None when no Lender was named; `risk` is today's Missed-payment Risk level.
-pub fn new_loan_check(o: &Offer, loans: &[Loan], today: Day, licensed: Option<bool>, risk: Option<&str>) -> Check {
+/// `licensed` is None when no Lender was named; `nano` is false for a Lender of another kind, such as buy now, pay later;
+/// `risk` is today's Missed-payment Risk level.
+pub fn new_loan_check(o: &Offer, loans: &[Loan], today: Day, licensed: Option<bool>, nano: bool, risk: Option<&str>) -> Check {
     let key = name_key(&o.lender);
     let all = app_owed(loans);
     let here: i64 = loans.iter().filter(|l| l.kind == "app" && name_key(&l.lender) == key).map(Loan::left).sum();
-    let limit = |before: i64, max: i64| Limit { after: before + o.amount, max, ok: before + o.amount <= max };
+    let limit = |before: i64, max: i64| Limit { after: before + o.amount, max, ok: !nano || before + o.amount <= max };
     let (per_app, all_apps) = (limit(here, LIMIT_PER_APP), limit(all, LIMIT_ALL_APPS));
+    let last_here = loans.iter().filter(|l| !key.is_empty() && name_key(&l.lender) == key).max_by_key(|l| l.taken);
+    let rate_cap = if last_here.is_some_and(repaid_in_time) { RATE_CAP_REPEAT } else { RATE_CAP };
+    let max_fees = o.amount * rate_cap * o.days / 36_500;
+    let fees = Limit { after: o.fees, max: max_fees, ok: !nano || o.fees <= max_fees };
     let late = dues(loans).first().filter(|(_, r)| r.due < today).map(|(l, _)| l.lender.clone());
 
     let mut high = vec![];
@@ -299,8 +320,17 @@ pub fn new_loan_check(o: &Offer, loans: &[Loan], today: Day, licensed: Option<bo
     if !all_apps.ok {
         high.push(why("over_all", json!({ "limit": rs(LIMIT_ALL_APPS) })));
     }
+    if !fees.ok {
+        high.push(why("over_rate", json!({ "cap": format!("{rate_cap}%"), "fees": rs(max_fees) })));
+    }
+    if nano && o.days > MAX_DAYS {
+        high.push(why("too_long", json!({ "days": MAX_DAYS })));
+    }
     if licensed == Some(false) {
         high.push(why("not_listed", json!({ "lender": o.lender.trim() })));
+    }
+    if nano && last_here.is_some_and(Loan::is_open) {
+        moderate.push(why("same_lender", json!({ "lender": o.lender.trim() })));
     }
     if risk.is_some_and(|r| r != "Low") {
         moderate.push(why("risk_raised", json!({})));
@@ -316,5 +346,5 @@ pub fn new_loan_check(o: &Offer, loans: &[Loan], today: Day, licensed: Option<bo
         "Low"
     };
     high.append(&mut moderate);
-    Check { total: o.amount + o.fees, rate: yearly_rate(o.amount, o.fees, o.days), safe_amount: (LIMIT_PER_APP - here).min(LIMIT_ALL_APPS - all).max(0), per_app, all_apps, level, reasons: high, pay_first: late }
+    Check { total: o.amount + o.fees, rate: yearly_rate(o.amount, o.fees, o.days), safe_amount: (LIMIT_PER_APP - here).min(LIMIT_ALL_APPS - all).max(0), nano, per_app, all_apps, fees, rate_cap, level, reasons: high, pay_first: late }
 }

@@ -78,21 +78,24 @@ async fn the_demo_story(db: PgPool) {
     assert_eq!((s.as_u16(), found["name"].as_str()), (200, Some("Ali Raza")), "{found}");
     assert_eq!(c.send("GET", "/me", &t, Body::empty()).await.1["loans"], json!([]));
     let (_, v) = c.send("POST", "/reports?sample=true&save=true", &t, Body::empty()).await;
-    assert_eq!((v["health"]["score"].as_i64(), v["risk"]["level"].as_str(), v["borrower"]["name"].as_str()), (Some(86), Some("Low"), Some("Ali Raza")));
+    assert_eq!((v["health"]["score"].as_i64(), v["risk"]["level"].as_str(), v["borrower"]["name"].as_str()), (Some(87), Some("Moderate"), Some("Ali Raza")));
+    assert!(v["risk"]["reasons"].as_array().unwrap().iter().any(|r| r["key"] == "thin_record"), "{}", v["risk"]);
 
     let (s, v) = c.json("POST", "/loans", &t, qarzilla()).await;
-    assert_eq!((s.as_u16(), v["health"]["score"].as_i64(), v["nextStep"]["score"].as_i64(), v["risk"]["level"].as_str()), (200, Some(58), Some(81), Some("High")));
+    assert_eq!((s.as_u16(), v["health"]["score"].as_i64(), v["nextStep"]["score"].as_i64(), v["risk"]["level"].as_str()), (200, Some(59), Some(82), Some("High")));
     assert_eq!(v["cycle"]["newer"], "Qarzilla");
-    assert!(v["risk"]["reasons"].as_array().unwrap().iter().any(|r| r["key"] == "thin_record"), "{}", v["risk"]);
     let loan = v["loans"].as_array().unwrap().iter().find(|l| l["lender"] == "Qarzilla").unwrap().clone();
     assert_eq!((loan["licensed"].as_bool(), loan["source"].as_str()), (Some(false), Some("self")));
 
     let (_, calc) = c.json("POST", "/calculator", &t, json!({ "lender": "Rozi Credit", "amount": 20000, "days": 30, "fees": 3600 })).await;
-    assert_eq!((calc["total"].as_i64(), calc["level"].as_str(), calc["safeAmount"].as_i64()), (Some(23600), Some("High"), Some(11500)));
+    assert_eq!((calc["total"].as_i64(), calc["level"].as_str(), calc["safeAmount"].as_i64()), (Some(23600), Some("High"), Some(36500)));
+    assert_eq!((calc["fees"]["max"].as_i64(), calc["fees"]["ok"].as_bool(), calc["nano"].as_bool()), (Some(1479), Some(false), Some(true)));
+    let (_, other) = c.json("POST", "/calculator", &t, json!({ "lender": "Qistly", "amount": 60000, "days": 180, "fees": 5000 })).await;
+    assert_eq!((other["nano"].as_bool(), other["perApp"]["ok"].as_bool()), (Some(false), Some(true)));
 
     let pay = format!("/repayments/{}/pay", loan["repayments"][0]["id"]);
     let (_, v) = c.send("POST", &pay, &t, Body::empty()).await;
-    assert_eq!(v["health"]["score"].as_i64(), Some(81));
+    assert_eq!(v["health"]["score"].as_i64(), Some(82));
 
     // A new report replaces the report's loans only.
     let (_, v) = c.send("POST", "/reports?sample=true&save=true", &t, Body::empty()).await;

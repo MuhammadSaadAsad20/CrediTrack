@@ -39,7 +39,7 @@ The first start compiles the server and takes several minutes. Then open:
 | Works | Not yet |
 | --- | --- |
 | Accounts, sign-in codes, PIN lock at 2 minutes, sign-out at 5 | Demo mode shows the code on screen. Real SMS needs a Twilio account (below) |
-| Credit Health, loan costs, SECP limits, debt cycles, new-loan check | Credit Health weights are our own judgement |
+| Credit Health, loan costs, SECP limits, debt cycles, new-loan check | Credit Health weights are our own judgement. The [SECP limits](docs/adr/0005-secp-nano-loan-rules.md) come from press reports, not from the circulars |
 | Missed-payment Risk from a trained XGBoost model, with reasons | Trained on **simulated** borrowers only, so its accuracy on real people is unknown. Home Credit data is not used yet |
 | Reading the CrediTrack sample report (`app/sample/`) | Each real bureau layout needs its own reader |
 | Lender Check against SECP's list of 29 Sep 2026 (30 apps); admins import newer lists | SECP's separate register of lending companies is not loaded |

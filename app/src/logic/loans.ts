@@ -24,7 +24,7 @@ export type Overview = {
 export type Report = { date: Day; name: string; bureau: string; score: number; scoreMax: number; loans: Loan[] };
 export type Verdict = { licensed: boolean; known: { app: string; company: string; category: string; status: string; permissions: ('contacts' | 'photos' | 'sms')[]; demo: boolean } | null; similar: string | null; suggestions: string[] };
 type Limit = { after: number; max: number; ok: boolean };
-export type Check = { total: number; rate: number; perApp: Limit; allApps: Limit; safeAmount: number; level: Level; reasons: Reason[]; payFirst: string | null };
+export type Check = { total: number; rate: number; nano: boolean; perApp: Limit; allApps: Limit; fees: Limit; rateCap: number; safeAmount: number; level: Level; reasons: Reason[]; payFirst: string | null };
 export type Due = { loan: Loan; repayment: Repayment; days: number };
 
 const sum = (xs: number[]) => xs.reduce((a, b) => a + b, 0);

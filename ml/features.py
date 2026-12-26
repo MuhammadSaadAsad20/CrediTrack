@@ -4,7 +4,7 @@ from datetime import date
 NAMES = ["late_days", "lenders_open", "app_owed_share", "due_30_share", "on_time_share", "payments_made", "debt_cycle", "new_loans_60", "history_months"]
 # +1: more of it can only raise the risk. -1: can only lower it. Paying a loan can then never look bad.
 MONOTONE = [1, 1, 1, 1, -1, -1, 1, 1, -1]
-LIMIT_ALL_APPS = 75_000
+LIMIT_ALL_APPS = 100_000  # the same as in server/src/logic.rs
 CYCLE_WINDOW = 5
 HORIZON = 30
 
