@@ -12,7 +12,7 @@ Final Year Project, BS(CS), Iqra University. Muhammad Saad Asad, Muhammad Mustaf
 | `ml/` | Simulated borrowers, model training and the [evaluation report](ml/report.md) (Python) |
 | `dev/` | One command that starts everything on a laptop |
 | `design/` | Screen designs and the two videos |
-| `docs/` | [Decisions](docs/adr), and the [usability test](docs/usability-test) |
+| `docs/` | The six project [documents](docs/documents) (Word), [decisions](docs/adr), and the [usability test](docs/usability-test) |
 
 Words such as Credit Health and Missed-payment Risk are defined in [GLOSSARY.md](GLOSSARY.md).
 
