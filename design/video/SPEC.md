@@ -1,6 +1,6 @@
 # CrediTrack explainer: spec
 
-- **Format:** 1920×1080, 30 fps, 169.6 s, H.264 + AAC.
+- **Format:** 1920×1080, 30 fps, 170.9 s, H.264 + AAC.
 - **Voice:** Kokoro `am_michael` at speed 1.0, read from `build/sNN.txt`.
 - **Captions:** burned in, Inter 700 44 px, navy on a white pill, centred, top edge at 918 px. Groups of 2–5 words, each hidden as soon as it ends.
 - **Ground:** #EEF3F1 (light), with an emerald-soft panel (#D9F3E7) behind the phone. No dark void, glow or gradients.

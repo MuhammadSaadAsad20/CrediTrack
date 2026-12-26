@@ -20,3 +20,11 @@
 - Paying Qarzilla lifts Credit Health to 81, the figure the prototype calculates. It said 66.
 - Captions sit on a white pill, so they stay readable over a zoomed-in phone.
 - New length: 169.6 s.
+
+## SECP's newer limits (26 Dec 2026)
+
+- Scenes 5, 6, 9 and 10 now use the current figures: Credit Health 59, rising to about 82; risk 97%; fees capped at 90% a year (Rs 1,479 on this offer). Before: 58, 81, 68% and the Rs 25,000 limit. See docs/adr/0005.
+- Voice lines 5, 9 and 10 were recorded again with the same voice.
+- Letters such as "g" and "p" were cut off at the bottom of the headlines; the reveal mask now leaves room for them.
+- Scene 1: the "borrowed to repay" arrow crossed the stamp and its label covered Qistly's amount. Both are moved.
+- check: 0 errors. New length: 170.9 s.

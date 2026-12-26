@@ -29,7 +29,7 @@
     const tl = gsap.timeline({ paused: true });
     tl.fromTo("#p03-g", {clipPath:"circle(0% at 50% 50%)"}, {clipPath:"circle(75% at 50% 50%)", duration:0.6, ease:"power3.inOut"}, 0);
     tl.fromTo("#p03-mk", {scale:0, rotation:-90}, {scale:1, rotation:0, duration:0.6, ease:"back.out(1.8)"}, 0.35);
-    tl.fromTo("#p03-wm", {clipPath:"inset(0 100% 0 0)"}, {clipPath:"inset(0 0% 0 0)", duration:0.5, ease:"power3.out"}, 0.75);
+    tl.fromTo("#p03-wm", {clipPath:"inset(0% 100% -20% 0%)"}, {clipPath:"inset(0% 0% -20% 0%)", duration:0.5, ease:"power3.out"}, 0.75);
     tl.fromTo("#p03-tg", {opacity:0, y:30}, {opacity:1, y:0, duration:0.4, ease:"power3.out"}, 1.5);
     window.__timelines["p03"] = tl;
   </script>

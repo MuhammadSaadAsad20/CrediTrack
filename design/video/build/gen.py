@@ -45,7 +45,7 @@ def cue(sid, word, n=1, off=-0.12):
 SCREEN = {  # id: (png, css height)
     "signin": ("01-welcome-sign-in", 844), "otp": ("02a-code-entry-otp", 844), "pinlock": ("02c-code-entry-pin-lock", 844), "report": ("02d-add-credit-report", 844),
     "home": ("03-home", 844), "health": ("04-credit-health", 1000), "addloan": ("05-add-loan", 930),
-    "calc": ("06-loan-calculator", 990), "analyse": ("07-analyse", 1000), "loan": ("08-loan-details", 1000),
+    "calc": ("06-loan-calculator", 1075), "analyse": ("07-analyse", 1000), "loan": ("08-loan-details", 1000),
     "lender": ("09-lender-check", 900), "home-ur": ("03u-home-urdu", 910),
 }
 K = 0.94                      # phone screen scale (390 css px -> 367 px)
@@ -116,7 +116,7 @@ def heads_js(sid, heads):
         if t0 == 0:
             if t1 is not None: js.append(f'    tl.to("#{sid}-hd{i}", {{opacity:0, duration:0.18, ease:"power2.in"}}, {t1 - 0.2});')
             continue
-        js.append(f'    tl.fromTo("#{sid}-h{i}", {{clipPath:"inset(0 100% 0 0)"}}, {{clipPath:"inset(0 0% 0 0)", duration:0.5, ease:"power3.out"}}, {t0});')
+        js.append(f'    tl.fromTo("#{sid}-h{i}", {{clipPath:"inset(0% 100% -20% 0%)"}}, {{clipPath:"inset(0% 0% -20% 0%)", duration:0.5, ease:"power3.out"}}, {t0});')
         js.append(f'    tl.set("#{sid}-hd{i}", {{opacity:1}}, {t0});')
         js.append(f'    tl.fromTo("#{sid}-sb{i}", {{opacity:0}}, {{opacity:1, duration:0.35, ease:"power2.out"}}, {t0 + 0.35});')
         if t1 is not None:
@@ -181,11 +181,11 @@ S = {}
 # 1 · Ali ---------------------------------------------------------------
 S["s01"] = scene_file("s01", "\n".join([PANEL, f"""  <div id="s01-cards" data-layout-allow-overflow>
     <div class="lc" id="s01-c1" style="left:1190px;top:150px"><div class="nm">Rozi Credit</div><div class="am">Rs 13,500</div><div class="tg ok">Licensed app</div></div>
-    <div class="lc" id="s01-c2" style="left:1330px;top:380px"><div class="nm">Qistly</div><div class="am">Rs 26,000</div><div class="tg ok">Buy now, pay later</div></div>
+    <div class="lc" id="s01-c2" style="left:1200px;top:380px"><div class="nm">Qistly</div><div class="am">Rs 26,000</div><div class="tg ok">Buy now, pay later</div></div>
     <div class="lc bad" id="s01-c3" style="left:1180px;top:610px"><div class="nm">Qarzilla</div><div class="am">Rs 14,400</div><div class="tg bad">Unlicensed</div></div>
     <div class="stamp" id="s01-stamp" style="left:1520px;top:640px">NOT ON SECP LIST</div>
-    <svg id="s01-loop" class="loop" width="200" height="560" viewBox="0 0 200 560" style="left:1580px;top:190px"><path id="s01-loop-p" d="M20 500 C 180 470, 190 120, 40 40" fill="none" stroke="#F5A000" stroke-width="7" stroke-linecap="round" stroke-dasharray="6 0"/><path d="M40 40 l30 -6 M40 40 l10 28" stroke="#F5A000" stroke-width="7" stroke-linecap="round" fill="none" id="s01-loop-h"/></svg>
-    <div class="lbl2" id="s01-loopl" style="left:1610px;top:470px">Borrowed<br>to repay</div>
+    <svg id="s01-loop" class="loop" width="260" height="560" viewBox="0 0 260 560" style="left:1580px;top:190px"><path id="s01-loop-p" d="M200 420 C 250 290, 200 110, 50 40" fill="none" stroke="#F5A000" stroke-width="7" stroke-linecap="round" stroke-dasharray="6 0"/><path d="M50 40 l31 -5 M50 40 l14 27" stroke="#F5A000" stroke-width="7" stroke-linecap="round" fill="none" id="s01-loop-h"/></svg>
+    <div class="lbl2" id="s01-loopl" style="left:1642px;top:400px">Borrowed<br>to repay</div>
   </div>""", heads_html("s01", [(0, 'Meet <em>Ali.</em>', 'A delivery rider. Three lenders. One of them unlicensed.'),
                                   (c("s01", "took"), 'A new loan to repay an old one.', 'The start of a debt cycle.')])]),
     f"""    tl.fromTo("#s01-c1", {{opacity:0, x:120, rotation:4}}, {{opacity:1, x:0, rotation:-3, duration:0.5, ease:"power3.out"}}, {c("s01","three")});
@@ -194,6 +194,7 @@ S["s01"] = scene_file("s01", "\n".join([PANEL, f"""  <div id="s01-cards" data-la
     tl.fromTo("#s01-stamp", {{opacity:0, scale:1.6, rotation:-14}}, {{opacity:1, scale:1, rotation:-8, duration:0.22, ease:"power4.in"}}, {c("s01","unlicensed")});
     tl.set("#s01-loop", {{opacity:1}}, {c("s01","repay")});
     tl.fromTo("#s01-loop-p", {{strokeDasharray:"0 900"}}, {{strokeDasharray:"900 0", duration:0.9, ease:"power2.inOut"}}, {c("s01","repay")});
+    tl.fromTo("#s01-loop-h", {{opacity:0}}, {{opacity:1, duration:0.15}}, {c("s01","repay") + 0.75});
     tl.fromTo("#s01-loopl", {{opacity:0}}, {{opacity:1, duration:0.3}}, {c("s01","repay") + 0.6});
 """ + heads_js("s01", [(0,0,0),(c("s01","took"),0,0)]),
     """.lc,.stamp,.loop,.lbl2,.st{opacity:0}
@@ -246,11 +247,11 @@ S["s04"] = phone_scene("s04",
      (c("s04", "one"), "otp", "otp", False), (c("s04", "leaves"), "pinlock", "pins", False), (c("s04", "five"), "pinlock", "session", False)])
 S["s05"] = phone_scene("s05",
     [(0.25, 'Dues <em>first.</em>', 'Rs 24,100 due this week. The late one shows in red.'),
-     (c("s05", "then"), 'One number: <em>Credit Health.</em>', '58 out of 100, Fair. The official bureau score stays separate.')],
+     (c("s05", "then"), 'One number: <em>Credit Health.</em>', '59 out of 100, Fair. The official bureau score stays separate.')],
     [(0, "home", None, False), (c("s05", "owes"), "home", "dues", False), (c("s05", "credit"), "home", "gauge", True), (c("s05", "official"), "home", "official", False)])
 S["s06"] = phone_scene("s06",
-    [(0.2, 'Why it\'s <em>58.</em>', 'What is helping, and what is hurting.'),
-     (c("s06", "single"), 'The best <em>next step.</em>', 'Pay Qarzilla\'s Rs 14,400 now, and it could rise to about 81.')],
+    [(0.2, 'Why it\'s <em>59.</em>', 'What is helping, and what is hurting.'),
+     (c("s06", "single"), 'The best <em>next step.</em>', 'Pay Qarzilla\'s Rs 14,400 now, and it could rise to about 82.')],
     [(0, "health", None, False), (c("s06", "late"), "health", "factors", False), (c("s06", "single"), "health", "tip", True)])
 S["s07"] = phone_scene("s07",
     [(0.2, 'Upload your <em>own report.</em>', 'CrediTrack reads your loans and official score from it.'),
@@ -262,12 +263,12 @@ S["s08"] = phone_scene("s08",
     [(0, "lender", None, False), (c("s08", "not"), "lender", "result", False), (c("s08", "contacts"), "lender", "perms", True)], ring_bad=("result", "perms"))
 S["s09"] = phone_scene("s09",
     [(0.2, 'The <em>true cost.</em>', 'Borrow Rs 20,000, pay back Rs 23,600: about 219% a year.'),
-     (c("s09", "flags"), 'SECP limits, <em>checked.</em>', 'Over the Rs 25,000 limit for one app.'),
+     (c("s09", "flags"), 'SECP limits, <em>checked.</em>', 'SECP allows 90% a year. That is Rs 1,479 here, not Rs 3,600.'),
      (c("s09", "high"), 'New-loan Check: <b>High risk.</b>', 'Pay the late loan first.')],
     [(0, "calc", None, False), (c("s09", "true"), "calc", "payback", False), (c("s09", "flags"), "calc", "limits", False), (c("s09", "high"), "calc", "check", False)],
     ring_bad=("check",))
 S["s10"] = phone_scene("s10",
-    [(0.2, 'AI that warns <em>early.</em>', '68% chance of a missed payment in the next 30 days.'),
+    [(0.2, 'AI that warns <em>early.</em>', '97% chance of a missed payment in the next 30 days.'),
      (c("s10", "explains"), 'Every reason, in <em>plain words.</em>', 'In English or Urdu.'),
      (c("s10", "debt"), 'Debt cycle <em>caught.</em>', 'A loan on 14 Nov paid one due 16 Nov.')],
     [(0, "analyse", None, False), (c("s10", "predicts"), "analyse", "risk", False), (c("s10", "explains"), "analyse", "why", False), (c("s10", "debt"), "analyse", "cycle", True)],

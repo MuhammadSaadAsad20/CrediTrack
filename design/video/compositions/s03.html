@@ -40,7 +40,7 @@
     const tl = gsap.timeline({ paused: true });
     tl.fromTo("#s03-ph", {y:1000}, {y:0, duration:0.8, ease:"power3.out"}, 0.15);
     tl.to("#s03-scr-signin", {y:0, duration:0.7, ease:"power2.inOut"}, 0);
-    tl.fromTo("#s03-h0", {clipPath:"inset(0 100% 0 0)"}, {clipPath:"inset(0 0% 0 0)", duration:0.5, ease:"power3.out"}, 0.25);
+    tl.fromTo("#s03-h0", {clipPath:"inset(0% 100% -20% 0%)"}, {clipPath:"inset(0% 0% -20% 0%)", duration:0.5, ease:"power3.out"}, 0.25);
     tl.set("#s03-hd0", {opacity:1}, 0.25);
     tl.fromTo("#s03-sb0", {opacity:0}, {opacity:1, duration:0.35, ease:"power2.out"}, 0.6);
     window.__timelines["s03"] = tl;

@@ -21,8 +21,8 @@
  },
  {
   "id": "s05",
-  "text": "The home screen shows what matters first. What Ali owes this week. Then one number, his Credit Health: fifty-eight out of a hundred. His official bureau score sits separately, underneath.",
-  "say": "The home screen shows what matters first. What Ahlee owes this week. Then one number, his Credit Health: fifty-eight out of a hundred. His official bureau score sits separately, underneath."
+  "text": "The home screen shows what matters first. What Ali owes this week. Then one number, his Credit Health: fifty-nine out of a hundred. His official bureau score sits separately, underneath.",
+  "say": "The home screen shows what matters first. What Ahlee owes this week. Then one number, his Credit Health: fifty-nine out of a hundred. His official bureau score sits separately, underneath."
  },
  {
   "id": "s06",
@@ -41,13 +41,13 @@
  },
  {
   "id": "s09",
-  "text": "Before borrowing again, the calculator shows the true cost: a yearly rate of two hundred and nineteen percent. It flags SECP's twenty-five thousand rupee limit, and rates the new loan as high risk.",
-  "say": "Before borrowing again, the calculator shows the true cost: a yearly rate of two hundred and nineteen percent. It flags S-E-C-P's twenty-five thousand rupee limit, and rates the new loan as high risk."
+  "text": "Before borrowing again, the calculator shows the true cost: a yearly rate of two hundred and nineteen percent. It flags the fees, because SECP allows ninety percent at most, and rates the new loan as high risk.",
+  "say": "Before borrowing again, the calculator shows the true cost: a yearly rate of two hundred and nineteen percent. It flags the fees, because S-E-C-P allows ninety percent at most, and rates the new loan as high risk."
  },
  {
   "id": "s10",
-  "text": "Our AI model predicts the chance of a missed payment, sixty-eight percent for Ali, and explains every reason in plain words. It also catches the debt cycle.",
-  "say": "Our AI model predicts the chance of a missed payment, sixty-eight percent for Ahlee, and explains every reason in plain words. It also catches the debt cycle."
+  "text": "Our AI model predicts the chance of a missed payment, ninety-seven percent for Ali, and explains every reason in plain words. It also catches the debt cycle.",
+  "say": "Our AI model predicts the chance of a missed payment, ninety-seven percent for Ahlee, and explains every reason in plain words. It also catches the debt cycle."
  },
  {
   "id": "s11",

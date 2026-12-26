@@ -15,12 +15,12 @@
     "id": "w2",
     "text": "screen",
     "start": 0.48,
-    "end": 0.96
+    "end": 0.88
   },
   {
     "id": "w3",
     "text": "shows",
-    "start": 0.96,
+    "start": 0.88,
     "end": 1.28
   },
   {
@@ -45,13 +45,13 @@
     "id": "w7",
     "text": "what",
     "start": 2.56,
-    "end": 2.72
+    "end": 2.8
   },
   {
     "id": "w8",
     "text": "Oli",
-    "start": 2.88,
-    "end": 3.36
+    "start": 2.8,
+    "end": 3.52
   },
   {
     "id": "w9",
@@ -67,33 +67,33 @@
   },
   {
     "id": "w11",
-    "text": "week.",
+    "text": "week,",
     "start": 4.16,
     "end": 4.72
   },
   {
     "id": "w12",
-    "text": "Then",
+    "text": "then",
     "start": 4.72,
-    "end": 4.96
+    "end": 4.88
   },
   {
     "id": "w13",
     "text": "one",
-    "start": 4.96,
+    "start": 5.04,
     "end": 5.28
   },
   {
     "id": "w14",
     "text": "number,",
     "start": 5.28,
-    "end": 5.68
+    "end": 5.76
   },
   {
     "id": "w15",
     "text": "his",
-    "start": 5.68,
-    "end": 5.84
+    "start": 5.76,
+    "end": 5.92
   },
   {
     "id": "w16",
@@ -109,74 +109,80 @@
   },
   {
     "id": "w18",
-    "text": "fifty-eight",
+    "text": "fifty",
     "start": 7.04,
-    "end": 7.68
+    "end": 7.44
   },
   {
     "id": "w19",
-    "text": "out",
-    "start": 7.68,
-    "end": 7.84
+    "text": "nine",
+    "start": 7.44,
+    "end": 7.76
   },
   {
     "id": "w20",
-    "text": "of",
-    "start": 7.84,
-    "end": 8
+    "text": "out",
+    "start": 7.76,
+    "end": 7.92
   },
   {
     "id": "w21",
-    "text": "a",
-    "start": 8,
+    "text": "of",
+    "start": 7.92,
     "end": 8.08
   },
   {
     "id": "w22",
-    "text": "hundred.",
+    "text": "a",
     "start": 8.08,
-    "end": 8.8
+    "end": 8.24
   },
   {
     "id": "w23",
-    "text": "His",
-    "start": 8.8,
-    "end": 9.04
+    "text": "hundred.",
+    "start": 8.24,
+    "end": 8.88
   },
   {
     "id": "w24",
-    "text": "official",
-    "start": 9.04,
-    "end": 9.52
+    "text": "His",
+    "start": 8.88,
+    "end": 9.2
   },
   {
     "id": "w25",
-    "text": "bureau",
-    "start": 9.52,
-    "end": 10
+    "text": "official",
+    "start": 9.2,
+    "end": 9.68
   },
   {
     "id": "w26",
-    "text": "score",
-    "start": 10,
-    "end": 10.4
+    "text": "bureau",
+    "start": 9.68,
+    "end": 10.16
   },
   {
     "id": "w27",
-    "text": "sits",
-    "start": 10.4,
-    "end": 10.72
+    "text": "score",
+    "start": 10.16,
+    "end": 10.56
   },
   {
     "id": "w28",
-    "text": "separately",
-    "start": 10.72,
-    "end": 11.28
+    "text": "sits",
+    "start": 10.56,
+    "end": 10.88
   },
   {
     "id": "w29",
+    "text": "separately",
+    "start": 10.88,
+    "end": 11.44
+  },
+  {
+    "id": "w30",
     "text": "underneath.",
-    "start": 11.28,
-    "end": 11.84
+    "start": 11.44,
+    "end": 12
   }
 ]

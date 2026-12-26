@@ -20,3 +20,8 @@
 ## Corrections (26 Dec 2026)
 
 - Screens updated: the unlicensed demo lender is now "Qarzilla", and the Official Score is labelled "your report".
+
+## SECP's newer limits (26 Dec 2026)
+
+- The screens show Credit Health 59 and the new calculator limits. The AI scene says 97% (it said 68%). See docs/adr/0005.
+- check: 0 errors.

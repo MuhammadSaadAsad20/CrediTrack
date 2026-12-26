@@ -9,7 +9,7 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 RECTS = json.load(open(ROOT.parent / "video" / "build" / "rects.json"))
 BEAT = 0.5
 
-SCREEN = {"home": ("03-home", 844), "lender": ("09-lender-check", 900), "calc": ("06-loan-calculator", 990),
+SCREEN = {"home": ("03-home", 844), "lender": ("09-lender-check", 900), "calc": ("06-loan-calculator", 1075),
           "analyse": ("07-analyse", 1000), "loan": ("08-loan-details", 1000), "home-ur": ("03u-home-urdu", 910)}
 K = 1.0
 VW, VH, BZ = 390, 844, 14
@@ -119,7 +119,7 @@ S["p03"] = comp("p03", """  <div id="p03-g"></div>
   <div id="p03-tg">Know your credit. Borrow safely.</div>""",
     """    tl.fromTo("#p03-g", {clipPath:"circle(0% at 50% 50%)"}, {clipPath:"circle(75% at 50% 50%)", duration:0.6, ease:"power3.inOut"}, 0);
     tl.fromTo("#p03-mk", {scale:0, rotation:-90}, {scale:1, rotation:0, duration:0.6, ease:"back.out(1.8)"}, 0.35);
-    tl.fromTo("#p03-wm", {clipPath:"inset(0 100% 0 0)"}, {clipPath:"inset(0 0% 0 0)", duration:0.5, ease:"power3.out"}, 0.75);
+    tl.fromTo("#p03-wm", {clipPath:"inset(0% 100% -20% 0%)"}, {clipPath:"inset(0% 0% -20% 0%)", duration:0.5, ease:"power3.out"}, 0.75);
     tl.fromTo("#p03-tg", {opacity:0, y:30}, {opacity:1, y:0, duration:0.4, ease:"power3.out"}, 1.5);""",
     """#p03-g{position:absolute;inset:0;background:#00975F}
 #p03-lk{position:absolute;left:0;right:0;top:380px;display:flex;justify-content:center;align-items:center;gap:40px}
@@ -148,7 +148,7 @@ def feature(cid, line, sub, scr, hl, side, punch=None, bad=False, tilt=0):
 S["p04"] = feature("p04", "See your +Credit +Health", "One number, 0 to 100, kept separate from bureau scores.", "home", "gauge", "right", punch=1.35)
 S["p05"] = feature("p05", "Check any +lender", "Not on SECP's list? You'll know before you borrow.", "lender", "result", "left", bad=True, tilt=-3)
 S["p06"] = feature("p06", "Know the +true +cost", "Rs 20,000 for 30 days costs about 219% a year.", "calc", "payback", "right", punch=1.3, tilt=3)
-S["p07"] = feature("p07", "AI that warns you +early", "68% chance of a missed payment, and every reason why.", "analyse", "risk", "left", bad=True, tilt=-3)
+S["p07"] = feature("p07", "AI that warns you +early", "97% chance of a missed payment, and every reason why.", "analyse", "risk", "left", bad=True, tilt=-3)
 S["p08"] = feature("p08", "Reminders before every +due +date", "3, 2 and 1 days before, on the day, and when late.", "loan", "rem", "right", tilt=3)
 for k in ("p04", "p05", "p06", "p07", "p08"): LEN[k] = 6
 
