@@ -14,6 +14,8 @@ Final Year Project, BS(CS), Iqra University. Muhammad Saad Asad, Muhammad Mustaf
 | `design/` | Pictures of every screen, taken from the running app, and the two videos |
 | `docs/` | The six project [documents](docs/documents) (Word), [decisions](docs/adr), and the [usability test](docs/usability-test) |
 
+See it: the [narrated video](design/deliverables/CrediTrack-explainer.mp4) (2:52), the [promo](design/deliverables/CrediTrack-promo-60s.mp4) (1:00), and the [board of every screen](design/gui/CrediTrack-GUI-overview-board.png).
+
 Words such as Credit Health and Missed-payment Risk are defined in [GLOSSARY.md](GLOSSARY.md).
 
 ## Show the demo
@@ -91,6 +93,12 @@ npm run typecheck           # in app/
 ```
 
 After changing an SQL query, run `cargo sqlx prepare` in `server/`. To retrain the model, install `ml/requirements.txt` in Python 3.12 and run `python train.py` in `ml/`. It rewrites the model files in `server/model/` and the evaluation report.
+
+## Rebuild the documents, pictures and videos
+
+- **Word documents:** in `docs/documents/source/`, run `npm install`, then `npm run build`. The files appear in `out/`; `topdf.ps1 -Dir <full path of out>` fills in their contents pages with Word. `node shoot.js` retakes the screenshots from a clean demo.
+- **Screen pictures:** start the demo, then run `npm install` and `python build_all.py` in `design/gui/`.
+- **Videos:** see [design/video/SPEC.md](design/video/SPEC.md).
 
 ## New SECP list
 

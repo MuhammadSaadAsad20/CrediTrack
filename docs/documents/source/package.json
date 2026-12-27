@@ -1,0 +1,6 @@
+{
+  "name": "creditrack-documents",
+  "private": true,
+  "scripts": { "build": "node research && node srs && node design && node model && node testreport && node manual" },
+  "dependencies": { "docx": "^9.21.0", "mermaid": "^13.0.0", "puppeteer-core": "^26.3.0" }
+}
