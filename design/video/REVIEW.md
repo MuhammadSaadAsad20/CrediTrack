@@ -28,3 +28,13 @@
 - Letters such as "g" and "p" were cut off at the bottom of the headlines; the reveal mask now leaves room for them.
 - Scene 1: the "borrowed to repay" arrow crossed the stamp and its label covered Qistly's amount. Both are moved.
 - check: 0 errors. New length: 170.9 s.
+
+## The app's new look (27 Dec 2026)
+
+- Every screen is now a photograph of the working app and admin panel (`../gui/capture.mjs`), not a drawing. The phone's status bar is added in the video; everything under it is the app.
+- Ground, phone, cards and logo now match the app: white page, cover-green block, ruled lines, no shadows or gradients.
+- Scene 1 shows the three loans as one account page with a total.
+- Text that no longer matched the app is corrected: the debt-cycle dates, and the admin scene, which quoted an 81% figure that the admin panel does not show.
+- The voice is unchanged. Scenes 1 and 10 hold slightly longer so their last line can be read.
+- **Fixed during review:** rings touched the text they circled; zoomed phones ran into the captions; names in the credits broke across lines.
+- check: 0 errors, one accepted warning (`captions.html` is long). New length: 171.8 s.

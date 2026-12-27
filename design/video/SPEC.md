@@ -1,17 +1,17 @@
 # CrediTrack explainer: spec
 
-- **Format:** 1920×1080, 30 fps, 170.9 s, H.264 + AAC.
+- **Format:** 1920×1080, 30 fps, 171.8 s, H.264 + AAC.
 - **Voice:** Kokoro `am_michael` at speed 1.0, read from `build/sNN.txt`.
 - **Captions:** burned in, Inter 700 44 px, navy on a white pill, centred, top edge at 918 px. Groups of 2–5 words, each hidden as soon as it ends.
-- **Ground:** #EEF3F1 (light), with an emerald-soft panel (#D9F3E7) behind the phone. No dark void, glow or gradients.
+- **Ground:** white, with a flat cover-green block (#00492F) behind the phone, like the app’s Home. No glow, gradients or shadows.
 - **Type:**
-  - Headline: Inter 900, 84 px, −0.03 em, left-aligned at x = 150. The key word is set in emerald #00975F, or red #D92D20 for a warning.
+  - Headline: Inter 800, 84 px, −0.03 em, left-aligned at x = 150. The key word is set in green #007A4D, or red #B42318 for a warning.
   - Sub line: Inter 500, 36 px, #47566E.
 - **Phone:** the GUI PNGs scaled to 0.94 (367×793 px viewport), navy bezel of 13 px, top-left corner at (1255, 47).
 - **Motion:**
   - Headlines reveal left to right over 0.5 s (power3.out) and land on the anchor word from the transcript, 0.12 s early.
   - Screen changes push in from the right over 0.45 s.
-  - Rings: a 5 px emerald or red outline at the `data-hl` rectangle from `../gui/screens.html`.
+  - Rings: a 5 px green or red outline at the rectangle that `../gui/capture.mjs` measured on the real screen.
   - Punch-ins scale to 1.22 over 0.6 s.
   - Scenes change with hard cuts.
 - **Scenes:**
@@ -39,4 +39,4 @@
 3. Run `python build/gen.py`.
 4. Run `npx hyperframes check`, then render.
 
-If a GUI screen changes, run `python build_all.py` in `design/gui/`. It re-renders the PNGs and board, copies them into both videos and rewrites `build/rects.json`.
+If a GUI screen changes, run `python build_all.py` in `design/gui/`. It photographs the running demo, redraws the board, copies them into both videos and rewrites `build/rects.json`.

@@ -1,26 +1,3 @@
-[hyperframes] check: the report is saved to C:\Users\saada\OneDrive\Desktop\CrediTrack\design\promo\.hyperframes\artifacts\checks\3310184b-bc06-4238-82e3-f8ef8b20e03b.json when the check ends, unless a warning says it could not be saved
-[hyperframes] check: starting Chrome
-[hyperframes] check: loading the page
-[hyperframes] check: waiting for the page to be ready
-[hyperframes] check: checking samples
-[hyperframes] check: samples 3/10
-[hyperframes] check: samples 6/10
-[hyperframes] check: samples 9/10
-[hyperframes] check: samples 10/10
-[hyperframes] check: running the overlap pass
-[hyperframes] check: craft 120/480
-[hyperframes] check: craft 240/480
-[hyperframes] check: craft 360/480
-[hyperframes] check: craft 480/480
-[hyperframes] check: overlap 6/23
-[hyperframes] check: overlap 12/23
-[hyperframes] check: overlap 18/23
-[hyperframes] check: overlap 23/23
-[hyperframes] check: checking samples
-[hyperframes] check: analyze 0/3
-[hyperframes] check: analyzing the samples
-[hyperframes] check: analyze 1/3
-[hyperframes] check: analyze 2/3
 {
   "ok": true,
   "strict": false,
@@ -55,9 +32,9 @@
         "rect": {
           "left": 150,
           "top": 117.34,
-          "right": 1788.32,
+          "right": 1744.38,
           "bottom": 672.66,
-          "width": 1638.32,
+          "width": 1594.38,
           "height": 555.32
         },
         "containerSelector": "#p02-n1 > div:nth-of-type(2)",
@@ -68,7 +45,7 @@
         "bbox": {
           "x": 150,
           "y": 117.34,
-          "width": 1638.32,
+          "width": 1594.38,
           "height": 555.32
         },
         "firstSeen": 8.045,
@@ -158,17 +135,17 @@
     "findingFiles": []
   },
   "saved": {
-    "id": "3310184b-bc06-4238-82e3-f8ef8b20e03b",
-    "revision": "541d0395-aa1c-4576-a147-5fa6865080d8",
-    "report": "C:\\Users\\saada\\OneDrive\\Desktop\\CrediTrack\\design\\promo\\.hyperframes\\artifacts\\checks\\3310184b-bc06-4238-82e3-f8ef8b20e03b.json",
+    "id": "f6749253-b2e8-4d26-ae42-b11ae50b5e34",
+    "revision": "d33ad48c-be21-4c5c-95a3-84aa37fc745c",
+    "report": "C:\\Users\\saada\\OneDrive\\Desktop\\CrediTrack\\design\\promo\\.hyperframes\\artifacts\\checks\\f6749253-b2e8-4d26-ae42-b11ae50b5e34.json",
     "attribution": "recorded-revision"
   },
   "_meta": {
-    "version": "0.10.43",
-    "latestVersion": "0.10.74",
-    "updateAvailable": true,
-    "checkedAt": "2026-12-26T11:29:50.239Z",
-    "updateNotice": "For the user: HyperFrames CLI 0.10.74 is available (this run is 0.10.43). To update, run: powershell.exe -NoProfile -Command \"Set-Location ~ -ErrorAction Stop; npx.cmd hyperframes@latest update\""
+    "version": "0.10.78",
+    "latestVersion": "0.10.78",
+    "updateAvailable": false,
+    "checkedAt": "2026-12-27T13:40:33.730Z",
+    "skillsOutdated": 9,
+    "skillsMissing": 0
   }
 }
-[hyperframes] check: report saved to C:\Users\saada\OneDrive\Desktop\CrediTrack\design\promo\.hyperframes\artifacts\checks\3310184b-bc06-4238-82e3-f8ef8b20e03b.json

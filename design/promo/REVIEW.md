@@ -25,3 +25,9 @@
 
 - The screens show Credit Health 59 and the new calculator limits. The AI scene says 97% (it said 68%). See docs/adr/0005.
 - check: 0 errors.
+
+## The app's new look (27 Dec 2026)
+
+- Every screen is now a photograph of the working app (`../gui/capture.mjs`). Colours, logo and phone match it: white page, cover-green blocks, no shadows, gradients or tilted phones.
+- The comma in "1,800%" touched the line below; there is more room now.
+- Music, length and structure are unchanged. check: 0 errors.

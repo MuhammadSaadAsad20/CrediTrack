@@ -11,7 +11,7 @@ Final Year Project, BS(CS), Iqra University. Muhammad Saad Asad, Muhammad Mustaf
 | `server/` | The backend (Rust, Axum, SQLx) that owns every calculation, runs the AI model and sends reminders |
 | `ml/` | Simulated borrowers, model training and the [evaluation report](ml/report.md) (Python) |
 | `dev/` | Starts everything on a laptop, for the demo or for development |
-| `design/` | Screen designs and the two videos |
+| `design/` | Pictures of every screen, taken from the running app, and the two videos |
 | `docs/` | The six project [documents](docs/documents) (Word), [decisions](docs/adr), and the [usability test](docs/usability-test) |
 
 Words such as Credit Health and Missed-payment Risk are defined in [GLOSSARY.md](GLOSSARY.md).

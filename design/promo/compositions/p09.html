@@ -1,31 +1,32 @@
 <template>
   <style>
 
-#root{position:absolute;inset:0;font-family:Inter,sans-serif;color:#0B1B33;background:#EEF3F1;overflow:hidden}
+#root{position:absolute;inset:0;font-family:Inter,sans-serif;color:#0B1B33;background:#fff;overflow:hidden}
 .w{display:inline-block;opacity:0;margin-right:.22em}
-.big{position:absolute;font-weight:900;letter-spacing:-.045em;line-height:.98}
-.em{color:#00975F}.bad{color:#D92D20}
+.big{position:absolute;font-weight:800;letter-spacing:-.045em;line-height:.98}
+.em{color:#007A4D}.bad{color:#B42318}
 .ph{position:absolute;width:418px;height:872px}
-.bez{position:absolute;inset:0;border-radius:62px;background:#0B1B33;box-shadow:0 40px 80px rgba(11,27,51,.30)}
-.vp{position:absolute;left:14px;top:14px;width:390px;height:844px;border-radius:48px;overflow:hidden;background:#F3F6F9}
+.bez{position:absolute;inset:0;border-radius:62px;background:#0B1B33;border:2px solid #47566E}
+.vp{position:absolute;left:14px;top:14px;width:390px;height:844px;border-radius:48px;overflow:hidden;background:#fff}
 .scr{position:absolute;left:0;top:0;width:390px}.scr img{display:block;width:390px}
-.ring{opacity:0;position:absolute;border:6px solid #00B67A;border-radius:22px;background:rgba(0,182,122,.08)}
-.ring.r{border-color:#EF4444;background:rgba(239,68,68,.07)}
-.blob{position:absolute;border-radius:50%;background:#D9F3E7}
+.ring{opacity:0;position:absolute;border:6px solid #00B67A;border-radius:14px}
+.ring.r{border-color:#EF4444}
+.cover{position:absolute;top:0;height:1080px;background:#00492F}
 
 
   </style>
   <div id="root" data-composition-id="p09" data-width="1920" data-height="1080">
+  <div class="cover" style="left:960px;width:960px" data-layout-ignore></div>
   <div class="ph" id="p09-ph" style="left:1010px;top:104px" data-layout-allow-overflow><div class="bez"></div><div class="vp">
-    <div class="scr" id="p09-scr"><img src="assets/screens/03-home.png" alt="home"></div></div></div>
+    <div class="scr" id="p09-scr"><img src="assets/screens/03-home.png" alt="home"></div><div data-layout-ignore style="position:absolute;left:0;top:0;width:390.0px;height:34.0px;background:#00492F"><svg width="390.0" height="34.0" viewBox="0 0 390 34"><text x="26" y="23" font-family="Inter" font-size="14" font-weight="600" fill="#fff">9:41</text><circle cx="195" cy="17" r="6" fill="#0B1B33"/><rect x="338" y="12" width="22" height="11" rx="3" fill="none" stroke="#fff" stroke-width="1.3"/><rect x="340" y="14" width="15" height="7" rx="1.5" fill="#fff"/><rect x="361.5" y="15.5" width="1.8" height="4" fill="#fff"/></svg></div><div data-layout-ignore style="position:absolute;left:0;top:775.0px;width:390.0px;height:69.0px;background:url(assets/screens/03-home.png) left bottom/390.0px auto no-repeat"></div></div></div>
   <div class="ph" id="p09u-ph" style="left:1460px;top:104px" data-layout-allow-overflow><div class="bez"></div><div class="vp">
-    <div class="scr" id="p09u-scr"><img src="assets/screens/03u-home-urdu.png" alt="home-ur"></div></div></div>
+    <div class="scr" id="p09u-scr"><img src="assets/screens/03u-home-urdu.png" alt="home-ur"></div><div data-layout-ignore style="position:absolute;left:0;top:0;width:390.0px;height:34.0px;background:#00492F"><svg width="390.0" height="34.0" viewBox="0 0 390 34"><text x="26" y="23" font-family="Inter" font-size="14" font-weight="600" fill="#fff">9:41</text><circle cx="195" cy="17" r="6" fill="#0B1B33"/><rect x="338" y="12" width="22" height="11" rx="3" fill="none" stroke="#fff" stroke-width="1.3"/><rect x="340" y="14" width="15" height="7" rx="1.5" fill="#fff"/><rect x="361.5" y="15.5" width="1.8" height="4" fill="#fff"/></svg></div><div data-layout-ignore style="position:absolute;left:0;top:771.0px;width:390.0px;height:73.0px;background:url(assets/screens/03u-home-urdu.png) left bottom/390.0px auto no-repeat"></div></div></div>
   <div class="big" style="left:150px;top:380px;font-size:128px;width:800px"><span class="w" id="p09-t0">English</span><span class="w em" id="p09-t1">and</span><span class="w em" id="p09-t2">Urdu</span></div>
   </div>
   <script>
     const tl = gsap.timeline({ paused: true });
-    tl.fromTo("#p09-ph", {y:900, rotation:2}, {y:0, rotation:-4, duration:0.7, ease:"power4.out"}, 0.0);
-    tl.fromTo("#p09u-ph", {y:900, rotation:10}, {y:0, rotation:4, duration:0.7, ease:"power4.out"}, 0.5);
+    tl.fromTo("#p09-ph", {y:900}, {y:0, duration:0.7, ease:"power4.out"}, 0.0);
+    tl.fromTo("#p09u-ph", {y:900}, {y:0, duration:0.7, ease:"power4.out"}, 0.5);
     tl.fromTo("#p09-t0", {opacity:0, y:70, rotation:3}, {opacity:1, y:0, rotation:0, duration:0.32, ease:"power4.out"}, 0.5);
     tl.fromTo("#p09-t1", {opacity:0, y:70, rotation:3}, {opacity:1, y:0, rotation:0, duration:0.32, ease:"power4.out"}, 1.0);
     tl.fromTo("#p09-t2", {opacity:0, y:70, rotation:3}, {opacity:1, y:0, rotation:0, duration:0.32, ease:"power4.out"}, 1.5);
