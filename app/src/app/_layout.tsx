@@ -9,6 +9,7 @@ import { t } from '../i18n';
 import { StoreProvider, useStore } from '../state/store';
 import { Icon, Row, T } from '../ui/kit';
 import { LockScreen } from '../ui/LockScreen';
+import { ReminderBanner } from '../ui/ReminderBanner';
 import { C } from '../ui/theme';
 
 /** On a laptop or projector, show the app at phone size instead of stretching it. */
@@ -16,8 +17,8 @@ function PhoneFrame({ children }: { children: ReactNode }) {
   const { width, height } = useWindowDimensions();
   if (Platform.OS !== 'web' || width < 600) return <View style={{ flex: 1 }}>{children}</View>;
   return (
-    <View style={{ flex: 1, backgroundColor: '#D9F3E7', alignItems: 'center', justifyContent: 'center' }}>
-      <View style={{ width: 416, height: Math.min(height - 24, 870), borderRadius: 48, borderWidth: 13, borderColor: C.ink, overflow: 'hidden', backgroundColor: C.bg }}>{children}</View>
+    <View style={{ flex: 1, backgroundColor: '#DDE3EA', alignItems: 'center', justifyContent: 'center' }}>
+      <View style={{ width: 410, height: Math.min(height - 24, 870), borderRadius: 44, borderWidth: 10, borderColor: C.ink, overflow: 'hidden', backgroundColor: C.bg }}>{children}</View>
     </View>
   );
 }
@@ -38,10 +39,11 @@ function Pages() {
         </Stack>
       </View>
       {locked && <LockScreen />}
+      {Platform.OS === 'web' && data && <ReminderBanner data={data} locked={locked} />}
       {problem && (
         <View style={{ position: 'absolute', left: 16, right: 16, bottom: 24 }}>
           <Pressable role="button" aria-label={t('Close')} onPress={dismiss}>
-            <Row style={{ backgroundColor: C.ink, borderRadius: 18, padding: 16 }}><Icon n="alert" c="#FFC94D" /><T w={600} c="#fff" role="alert" style={{ flex: 1 }}>{problem}</T><Icon n="x" c="#C4CEDC" /></Row>
+            <Row style={{ backgroundColor: C.ink, borderRadius: 12, padding: 16 }}><Icon n="alert" c="#FFC94D" /><T w={600} c="#fff" role="alert" style={{ flex: 1 }}>{problem}</T><Icon n="x" c="#C4CEDC" /></Row>
           </Pressable>
         </View>
       )}

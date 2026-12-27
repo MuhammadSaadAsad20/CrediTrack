@@ -5,8 +5,8 @@ import { formatDay } from '../logic/dates';
 import type { Verdict } from '../logic/loans';
 import { api } from '../state/api';
 import { useData } from '../state/store';
-import { Card, Chip, Field, Icon, Row, T } from './kit';
-import { C, SHADOW } from './theme';
+import { Card, Field, Mark, T } from './kit';
+import { C } from './theme';
 
 /** Asks the server once typing pauses. 'failed' must never look like a clean result. */
 function useLenderCheck(name: string): { q: string; v: Verdict | 'failed' } | null {
@@ -27,20 +27,20 @@ export function LenderField({ value, onChange, label = t('Lender (app or company
   const v = res && res.v !== 'failed' ? res.v : null, settled = v && !v.suggestions.length ? v : null;
   return (
     <View style={{ gap: 10 }}>
-      <Field label={label} value={value} onChangeText={onChange} placeholder={t("Type the app's name")} autoCorrect={false} error={error} maxLength={60}
-        suffix={settled ? <Chip tone={settled.licensed ? 'ok' : 'bad'} icon={settled.licensed ? 'check' : 'x'}>{settled.licensed ? t('Licensed') : t('Not on list')}</Chip> : name.length >= 3 && !res ? <ActivityIndicator color={C.emBtn} /> : undefined} />
+      <Field label={label} value={value} onChangeText={onChange} placeholder={t('Type the app’s name')} autoCorrect={false} error={error} maxLength={60}
+        suffix={settled ? <Mark tone={settled.licensed ? 'ok' : 'bad'} icon={settled.licensed ? 'check' : 'x'}>{settled.licensed ? t('Licensed') : t('Not on list')}</Mark> : name.length >= 3 && !res ? <ActivityIndicator color={C.emBtn} /> : undefined} />
       {res?.v === 'failed' && <T s={14} w={600} c={C.coralInk} role="alert">{t('We could not check this lender. Check your internet.')}</T>}
       {v && v.suggestions.length > 0 && (
-        <View style={[{ backgroundColor: C.card, borderRadius: 16 }, SHADOW]}>
+        <View style={{ backgroundColor: C.sunk, borderRadius: 10 }}>
           {v.suggestions.map((o) => <Pressable key={o} role="button" onPress={() => onChange(o)} style={{ minHeight: 48, justifyContent: 'center', paddingHorizontal: 16 }}><T w={600}>{o}</T></Pressable>)}
         </View>
       )}
       {settled && children?.(settled, name)}
       {settled && !children && !settled.licensed && (
         <Card tone="bad" style={{ padding: 14 }}>
-          <Row style={{ alignItems: 'flex-start' }}><Icon n="alert" c={C.coralInk} /><T s={15} c={C.coralInk} style={{ flex: 1 }}>
-            {`${t("Not on SECP's list of {date}.", { date: formatDay(list.updated) })} ${settled.similar ? t('Did you mean {app}? Fake apps copy real names.', { app: settled.similar }) : t('You can still track this loan, but avoid borrowing from it again.')}`}
-          </T></Row>
+          <T c={C.coralInk}>
+            {`${t('Not on SECP’s list of {date}.', { date: formatDay(list.updated) })} ${settled.similar ? t('Did you mean {app}? Fake apps copy real names.', { app: settled.similar }) : t('You can still track this loan, but avoid borrowing from it again.')}`}
+          </T>
         </Card>
       )}
     </View>

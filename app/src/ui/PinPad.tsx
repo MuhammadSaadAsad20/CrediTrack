@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { Platform, Pressable, View } from 'react-native';
 import { Icon, Row, T } from './kit';
 import { t } from '../i18n';
-import { C, SHADOW } from './theme';
+import { C } from './theme';
 
 /** A keypad reads 1 2 3 from the left in Urdu too. */
 const LTR = { dir: 'ltr', style: { gap: 28, direction: 'ltr' } } as object;
@@ -28,13 +28,13 @@ export function PinPad({ onDone }: { onDone: (pin: string) => void }) {
   return (
     <View {...LTR}>
       <View aria-label={t('{n} of 4 digits entered', { n: count })} style={{ flexDirection: 'row', gap: 18, justifyContent: 'center' }}>
-        {[0, 1, 2, 3].map((i) => <View key={i} style={{ width: 20, height: 20, borderRadius: 10, borderWidth: 2, borderColor: C.em, backgroundColor: i < count ? C.em : 'transparent' }} />)}
+        {[0, 1, 2, 3].map((i) => <View key={i} style={{ width: 18, height: 18, borderRadius: 9, borderWidth: 2, borderColor: C.ink, backgroundColor: i < count ? C.ink : 'transparent' }} />)}
       </View>
       <View style={{ gap: 12 }}>
         {[['1', '2', '3'], ['4', '5', '6'], ['7', '8', '9'], ['', '0', 'back']].map((r, i) => (
           <Row key={i}>
             {r.map((k, j) => k === '' ? <View key={j} style={{ flex: 1 }} /> : (
-              <Pressable key={j} role="button" aria-label={k === 'back' ? t('Delete') : k} onPress={() => press(k)} style={({ pressed }) => [{ flex: 1, height: 64, borderRadius: 18, backgroundColor: pressed ? C.emSoft : C.card, alignItems: 'center', justifyContent: 'center' }, SHADOW]}>
+              <Pressable key={j} role="button" aria-label={k === 'back' ? t('Delete') : k} onPress={() => press(k)} style={({ pressed }) => ({ flex: 1, height: 64, borderRadius: 12, backgroundColor: pressed ? C.line : C.sunk, alignItems: 'center', justifyContent: 'center' })}>
                 {k === 'back' ? <Icon n="back" size={26} /> : <T s={26} w={600}>{k}</T>}
               </Pressable>
             ))}

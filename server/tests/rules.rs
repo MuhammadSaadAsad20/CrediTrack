@@ -224,6 +224,9 @@ fn model_agrees_with_python() {
             assert!((a - b).abs() < 1e-5, "case {i}: {phi:?}");
         }
         assert!((typical + phi.iter().sum::<f64>() - p).abs() < 1e-9);
+        // The app shows it as a sum in whole points, so the whole points must add up too.
+        let r = model.assess(&c.loans, c.today).unwrap().unwrap();
+        assert_eq!(r.typical + r.reasons.iter().map(|r| r.points as i64).sum::<i64>(), r.percent, "case {i}");
     }
 }
 #[test]

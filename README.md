@@ -10,13 +10,28 @@ Final Year Project, BS(CS), Iqra University. Muhammad Saad Asad, Muhammad Mustaf
 | `admin/` | The admin panel (React, Vite) |
 | `server/` | The backend (Rust, Axum, SQLx) that owns every calculation, runs the AI model and sends reminders |
 | `ml/` | Simulated borrowers, model training and the [evaluation report](ml/report.md) (Python) |
-| `dev/` | One command that starts everything on a laptop |
+| `dev/` | Starts everything on a laptop, for the demo or for development |
 | `design/` | Screen designs and the two videos |
 | `docs/` | The six project [documents](docs/documents) (Word), [decisions](docs/adr), and the [usability test](docs/usability-test) |
 
 Words such as Credit Health and Missed-payment Risk are defined in [GLOSSARY.md](GLOSSARY.md).
 
-## Run it
+## Show the demo
+
+Double-click **CrediTrack-demo.cmd**. It installs and builds what is missing (several minutes the first time, seconds after that), starts everything on a clean demo database, and opens the app and the admin panel. It needs no internet once built. Close the window to stop.
+
+A phone or second laptop on the same Wi-Fi can open the address the window prints. Windows may ask to let Node.js and the server through its firewall. Anyone on that network can reach the demo, so use made-up details only.
+
+The story to show:
+
+1. Sign in, create a PIN, press **Try Ali’s sample report**. Credit Health is 87.
+2. **Lender Check**: Qarzilla is not on SECP’s list.
+3. **Add Loan**: Qarzilla, Rs 12,000 taken 30 days ago, Rs 14,400 due 2 days ago. Credit Health falls to 59.
+4. **Analyse**: the risk is 97%, with the reasons and the debt cycle.
+5. Open the loan and press **Mark as paid**. Credit Health rises to 82.
+6. **Loan Calculator**: Rozi Credit, Rs 20,000 for 30 days with Rs 3,600 in fees costs 219% a year and breaks SECP’s cap.
+
+## Develop
 
 You need [Node.js](https://nodejs.org) 22 or newer and [Rust](https://rustup.rs). PostgreSQL comes with `dev/`. Install once, then start:
 
@@ -32,7 +47,7 @@ The first start compiles the server and takes several minutes. Then open:
 - App: http://localhost:3100. Use a made-up mobile number and CNIC. The sign-in code is shown on the screen.
 - Admin panel: http://localhost:5173. The email and password are in `.creditrack/dev.env` in your home folder.
 
-**On a phone:** install Expo Go, join the laptop's Wi-Fi, leave `dev.mjs` running, and run `npx expo start` in `app/`. Windows may ask to let ports 8080 and 8081 through its firewall.
+**As a phone app:** install Expo Go, join the laptop's Wi-Fi, leave `dev.mjs` running, and run `npx expo start` in `app/`. Windows may ask to let ports 8080 and 8081 through its firewall.
 
 ## What is real and what is not
 
@@ -43,9 +58,9 @@ The first start compiles the server and takes several minutes. Then open:
 | Missed-payment Risk from a trained XGBoost model, with reasons | Trained on **simulated** borrowers only, so its accuracy on real people is unknown. Home Credit data is not used yet |
 | Reading the CrediTrack sample report (`app/sample/`) | Each real bureau layout needs its own reader |
 | Lender Check against SECP's list of 29 Sep 2026 (30 apps); admins import newer lists | SECP's separate register of lending companies is not loaded |
-| Reminders 3, 2 and 1 days before, on the day, and daily while late, until paid | Not yet tried on a real phone. Push needs an Expo (EAS) project |
+| Reminders 3, 2 and 1 days before, on the day, and daily while late, until paid | In a browser they show inside the open app. Notifications are not yet tried on a real phone, and push needs an Expo (EAS) project |
 
-Rozi Credit, Qistly and Qarzilla are invented lenders, Ali Raza is fictional, and the admin panel marks its 60 simulated borrowers "Demo".
+Rozi Credit, Qistly and Qarzilla are invented lenders, Ali Raza is fictional, and the admin panel marks its simulated borrowers "demo".
 
 **Never put a real credit report in this repository.**
 

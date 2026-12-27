@@ -2,12 +2,12 @@ import * as DocumentPicker from 'expo-document-picker';
 import { router } from 'expo-router';
 import { useState } from 'react';
 import { ActivityIndicator, View } from 'react-native';
-import { errorText, t } from '../i18n';
+import { errorText, ltr, t } from '../i18n';
 import { formatDay } from '../logic/dates';
 import { left, Report, rs } from '../logic/loans';
 import { api, ApiError } from '../state/api';
 import { useData, useStore } from '../state/store';
-import { Btn, Card, Chip, Grow, Icon, IconBox, Row, Screen, T } from '../ui/kit';
+import { Btn, Card, Entry, Line, Screen, T } from '../ui/kit';
 import { C } from '../ui/theme';
 
 export default function Start() {
@@ -38,9 +38,15 @@ export default function Start() {
     const r = found.report;
     return (
       <Screen title={t('Check your report')} back={false}>
-        <Card tone="ok"><Row><Icon n="check" c={C.emInk} /><Grow><T w={700} c={C.emInk}>{t('We found {n} loans', { n: r.loans.length })}</T><T s={14} c={C.emInk}>{t('{name} · report of {date}', { name: r.name, date: formatDay(r.date) })}</T></Grow></Row></Card>
-        <Card><T s={14} c={C.ink2}>{t('Official score')}</T><T s={30} w={800}>{r.score}<T s={17} c={C.ink2}>{` / ${r.scoreMax}`}</T></T><T s={14} c={C.ink2}>{r.bureau}</T></Card>
-        {r.loans.map((l, i) => <Card key={i}><Row><IconBox n="bank" tone="mute" /><Grow><T w={700}>{l.lender}</T><T s={14} c={C.ink2}>{t('Taken {date}', { date: formatDay(l.taken) })}</T></Grow><View style={{ alignItems: 'flex-end' }}><T w={700}>{rs(left(l))}</T><T s={14} c={C.ink2}>{t('left to pay')}</T></View></Row></Card>)}
+        <T s={17} c={C.ink2}>{t('{name} · report of {date}', { name: r.name, date: formatDay(r.date) })}</T>
+        <Card>
+          <T s={20} w={700}>{t('We found {n} loans', { n: r.loans.length })}</T>
+          <View>
+            {r.loans.map((l, i) => <Entry key={i} title={l.lender} note={t('Taken {date}', { date: formatDay(l.taken) })} amount={rs(left(l))} />)}
+            <Entry sum title={t('Left to pay')} amount={rs(r.loans.reduce((a, l) => a + left(l), 0))} />
+          </View>
+        </Card>
+        <Card><Entry title={t('Official score')} note={r.bureau} amount={ltr(`${r.score} / ${r.scoreMax}`)} /></Card>
         {busy ? waiting : <Btn onPress={save}>{t('Looks right, continue')}</Btn>}
         <Btn kind="ghost" disabled={busy} onPress={() => setFound(null)}>{t('Use a different report')}</Btn>
       </Screen>
@@ -50,16 +56,13 @@ export default function Start() {
   return (
     <Screen title={loans.length ? t('Update your report') : t('Add your credit')} back={loans.length > 0}>
       <T s={17} c={C.ink2}>{t('Your credit report belongs to you. Get it from the bureau, then add it here.')}</T>
-      <Card>
-        <Row><IconBox n="upload" tone="ok" /><Grow><T s={18} w={700}>{t('Upload my credit report')}</T><Chip tone="ok">{t('Recommended')}</Chip></Grow></Row>
-        <T s={15} c={C.ink2}>{t('We read your loans and official score from the PDF. We do not keep the file.')}</T>
+      <Card style={{ gap: 14 }}>
+        <View style={{ gap: 4 }}><T s={20} w={700}>{t('Upload my credit report')}</T><T c={C.ink2}>{t('We read your loans and official score from the PDF. We do not keep the file.')}</T></View>
         {error && <T w={600} c={C.coralInk} role="alert">{error}</T>}
         {busy ? waiting : <Btn icon="file" onPress={pick}>{t('Choose PDF')}</Btn>}
-        {demo && <Btn kind="ghost" disabled={busy} onPress={() => read()}>{t("Try Ali's sample report")}</Btn>}
+        {demo && <Btn kind="secondary" disabled={busy} onPress={() => read()}>{t('Try Ali’s sample report')}</Btn>}
       </Card>
-      <Card onPress={() => router.push('/add')} label={t('Enter my loans myself')}>
-        <Row><IconBox n="plus" tone="info" /><Grow><T s={18} w={700}>{t('Enter my loans myself')}</T><T s={15} c={C.ink2}>{t('If you do not have your report yet.')}</T></Grow><Icon n="chevR" c={C.ink3} /></Row>
-      </Card>
+      <Line title={t('Enter my loans myself')} note={t('If you do not have your report yet.')} onPress={() => router.push('/add')} />
     </Screen>
   );
 }

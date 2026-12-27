@@ -1,6 +1,6 @@
 {
   "db_name": "PostgreSQL",
-  "query": "SELECT day, count(*) FILTER (WHERE status = 'sent') AS \"sent!\", count(*) FILTER (WHERE status = 'no_device') AS \"no_device!\", count(*) FILTER (WHERE status IN ('failed', 'sending')) AS \"failed!\" FROM reminders WHERE day > $1::date - 14 GROUP BY day ORDER BY day",
+  "query": "SELECT day, count(*) FILTER (WHERE status = 'sent') AS \"sent!\", count(*) FILTER (WHERE status = 'shown') AS \"shown!\", count(*) FILTER (WHERE status = 'no_device') AS \"no_device!\", count(*) FILTER (WHERE status IN ('failed', 'sending')) AS \"failed!\" FROM reminders WHERE day > $1::date - 14 GROUP BY day ORDER BY day",
   "describe": {
     "columns": [
       {
@@ -22,12 +22,18 @@
       },
       {
         "ordinal": 2,
-        "name": "no_device!",
+        "name": "shown!",
         "type_info": "Int8",
         "origin": "Expression"
       },
       {
         "ordinal": 3,
+        "name": "no_device!",
+        "type_info": "Int8",
+        "origin": "Expression"
+      },
+      {
+        "ordinal": 4,
         "name": "failed!",
         "type_info": "Int8",
         "origin": "Expression"
@@ -42,8 +48,9 @@
       false,
       null,
       null,
+      null,
       null
     ]
   },
-  "hash": "674bd582d749a424445355e2947ae08b0180da77a39d22ae712848cc6b6b2c26"
+  "hash": "1ee26199def92e0c838990470de53f5eab7d9faa3ee5df3628aed76fb1507a7a"
 }

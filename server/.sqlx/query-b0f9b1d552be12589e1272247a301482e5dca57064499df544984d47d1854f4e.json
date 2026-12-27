@@ -1,0 +1,41 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT l.lender, r.due FROM repayments r JOIN loans l ON l.id = r.loan_id WHERE r.id = $1 AND l.borrower_id = $2 AND r.paid_on IS NULL",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "lender",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "loans",
+            "name": "lender"
+          }
+        }
+      },
+      {
+        "ordinal": 1,
+        "name": "due",
+        "type_info": "Date",
+        "origin": {
+          "Table": {
+            "table": "repayments",
+            "name": "due"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Int8",
+        "Int8"
+      ]
+    },
+    "nullable": [
+      false,
+      false
+    ]
+  },
+  "hash": "b0f9b1d552be12589e1272247a301482e5dca57064499df544984d47d1854f4e"
+}

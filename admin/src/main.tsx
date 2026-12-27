@@ -8,7 +8,7 @@ import { Icon, IconName, Logo, useChange } from './ui';
 
 const PAGES: { id: string; label: string; icon: IconName; page: () => React.JSX.Element }[] = [
   { id: 'overview', label: 'Overview', icon: 'grid', page: OverviewPage }, { id: 'lenders', label: 'SECP lender list', icon: 'shield', page: LendersPage }, { id: 'borrowers', label: 'Borrowers', icon: 'users', page: BorrowersPage },
-  { id: 'reminders', label: 'Reminders', icon: 'bell', page: RemindersPage }, { id: 'model', label: 'AI model', icon: 'sparkle', page: ModelPage }, { id: 'settings', label: 'Settings', icon: 'gear', page: SettingsPage },
+  { id: 'reminders', label: 'Reminders', icon: 'bell', page: RemindersPage }, { id: 'model', label: 'Risk model', icon: 'chart', page: ModelPage }, { id: 'settings', label: 'Settings', icon: 'gear', page: SettingsPage },
 ];
 
 function SignIn({ notice, onDone }: { notice: string | null; onDone: () => void }) {
@@ -16,11 +16,11 @@ function SignIn({ notice, onDone }: { notice: string | null; onDone: () => void 
   const { busy, error, run } = useChange();
   const send = async (e: FormEvent) => { e.preventDefault(); if (await run(async () => token.set((await api<{ token: string }>('POST', '/login', { email, password })).token))) onDone(); };
   return (
-    <main className="signin"><form className="card" onSubmit={send}>
-      <div className="brand dark"><Logo />CrediTrack <small>ADMIN</small></div>
+    <main className="signin"><form onSubmit={send}>
+      <div className="brand"><Logo />CrediTrack admin</div>
       {notice && <p className="notice">{notice}</p>}
-      <label>Email<input type="email" required autoFocus autoComplete="username" value={email} onChange={(e) => setEmail(e.target.value)} /></label>
-      <label>Password<input type="password" required autoComplete="current-password" value={password} onChange={(e) => setPassword(e.target.value)} /></label>
+      <label>Email<input type="email" name="email" required autoFocus autoComplete="username" spellCheck={false} value={email} onChange={(e) => setEmail(e.target.value)} /></label>
+      <label>Password<input type="password" name="password" required autoComplete="current-password" value={password} onChange={(e) => setPassword(e.target.value)} /></label>
       {error && <p className="error" role="alert">{error}</p>}
       <button disabled={busy}>Sign in</button>
     </form></main>
@@ -40,7 +40,7 @@ function App() {
   const now = PAGES.find((p) => p.id === id) ?? PAGES[0];
   return (
     <div className="shell">
-      <nav><div className="brand"><Logo />CrediTrack <small>ADMIN</small></div>
+      <nav><div className="brand"><Logo />CrediTrack admin</div>
         {PAGES.map((p) => <a key={p.id} href={`#${p.id}`} aria-current={p === now ? 'page' : undefined}><Icon n={p.icon} size={20} />{p.label}</a>)}
         <button onClick={() => leave(null)}><Icon n="out" size={20} />Sign out</button></nav>
       <main><now.page key={now.id} /></main>

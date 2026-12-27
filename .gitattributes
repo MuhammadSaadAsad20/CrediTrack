@@ -1,0 +1,3 @@
+# A migration is recognised by its exact bytes, and cmd files need Windows line ends.
+*.sql text eol=lf
+*.cmd text eol=crlf

@@ -302,6 +302,15 @@ async fn a_dead_phone_is_forgotten(db: PgPool) {
     reminders::send_all(&c.app, today()).await.unwrap();
     let (_, v) = c.send("GET", "/me", &t, Body::empty()).await;
     assert_eq!((v["reminders"][0]["status"].as_str(), v["borrower"]["push"].as_bool()), (Some("failed"), Some(false)));
+    // An open browser shows that reminder instead, but not one for a payment that is not due yet or is someone else's.
+    let shown = async |t: &str, id: &Value| c.send("POST", &format!("/repayments/{id}/reminded"), t, Body::empty()).await;
+    let id = &v["loans"][0]["repayments"][0]["id"];
+    assert_eq!(shown(&t, id).await.1["reminders"][0]["status"], "shown");
+    assert_eq!(shown(&c.sign_in("3017654321").await, id).await.0, 404);
+    let mut later = qarzilla();
+    later["firstDue"] = json!(today() + Days::new(9));
+    let (_, v) = c.json("POST", "/loans", &t, later).await;
+    assert_eq!(shown(&t, &v["loans"][1]["repayments"][0]["id"]).await.0, 404);
 }
 
 #[sqlx::test]

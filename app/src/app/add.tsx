@@ -19,7 +19,7 @@ export default function AddLoan() {
   const once = plan === 'once', n = once ? 1 : +months, each = +digits(repay), borrowed = +digits(got), extra = each * n - borrowed;
   const monthsOk = once || (n >= 2 && n <= 60);
   const errors = {
-    lender: !lender.trim() ? t("Enter the lender's name.") : null,
+    lender: !lender.trim() ? t('Enter the lender’s name.') : null,
     got: !borrowed ? t('Enter the amount you received.') : null,
     taken: !taken ? t('Choose a date.') : taken > today ? t('This date is in the future.') : null,
     months: !monthsOk ? t('Enter 2 to 60 months.') : null,

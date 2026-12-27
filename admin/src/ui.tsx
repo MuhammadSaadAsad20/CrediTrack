@@ -3,16 +3,18 @@ import { api, Problem } from './api';
 
 const ICONS = {
   grid: 'M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z', shield: 'M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10zM9 12l2 2 4-4', users: 'M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75',
-  bell: 'M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9M10 21a2 2 0 0 0 4 0', sparkle: 'M12 3l1.8 4.9L19 9.700l-5.2 1.800L12 16.500l-1.8-5L5 9.700l5.2-1.800zM19 15l.8 2.200L22 18l-2.2.8L19 21l-.8-2.200L16 18l2.2-.8z', gear: 'M4 7h10M18 7h2M4 17h2M10 17h10M16 9a2 2 0 1 0 0-4 2 2 0 0 0 0 4zM8 19a2 2 0 1 0 0-4 2 2 0 0 0 0 4z',
+  bell: 'M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9M10 21a2 2 0 0 0 4 0', chart: 'M4 20V10M10 20V4M16 20v-7M22 20H2', gear: 'M4 7h10M18 7h2M4 17h2M10 17h10M16 9a2 2 0 1 0 0-4 2 2 0 0 0 0 4zM8 19a2 2 0 1 0 0-4 2 2 0 0 0 0 4z',
   search: 'M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14zM20 20l-3.5-3.5', plus: 'M12 5v14M5 12h14', upload: 'M12 21V9M7 14l5-5 5 5M5 3h14', check: 'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM8 12l3 3 5-6', x: 'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM15 9l-6 6M9 9l6 6', alert: 'M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.900a2 2 0 0 0-3.4 0zM12 9v4M12 17h.01', clock: 'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 7v5l3 2', out: 'M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9',
 };
 export type IconName = keyof typeof ICONS;
 export const Icon = ({ n, size = 18 }: { n: IconName; size?: number }) => <svg aria-hidden width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d={ICONS[n]} /></svg>;
-export const Logo = () => <span className="mark"><svg aria-hidden viewBox="0 0 24 24" width="24" fill="none" stroke="#fff" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round"><path d="M18 6.500A8 8 0 1 0 18 17.5" /><path d="m9 12 2.5 2.500L16 10" /></svg></span>;
+export const Logo = () => <span className="logo"><svg aria-hidden viewBox="0 0 24 24" width="24" fill="none" stroke="#fff" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round"><path d="M18 6.500A8 8 0 1 0 18 17.5" /><path d="m9 12 2.5 2.500L16 10" /></svg></span>;
 
 export type Tone = 'ok' | 'warn' | 'bad' | 'mute' | 'info';
-export const Chip = ({ tone, icon, children }: { tone: Tone; icon?: IconName; children: ReactNode }) => <span className={`chip ${tone}`}>{icon && <Icon n={icon} size={14} />}{children}</span>;
-export const Kpi = ({ label, value, note }: { label: string; value: ReactNode; note: ReactNode }) => <div className="card kpi"><span>{label}</span><strong>{value}</strong><small>{note}</small></div>;
+/** A short verdict in its colour. */
+export const Mark = ({ tone, icon, children }: { tone: Tone; icon?: IconName; children: ReactNode }) => <span className={`mark ${tone}`}>{icon && <Icon n={icon} size={16} />}{children}</span>;
+/** The page's main numbers in one line, each read as a phrase: the figure, then what it counts. */
+export const Figures = ({ rows }: { rows: { value: ReactNode; label: string; note?: ReactNode }[] }) => <dl className="figures">{rows.map((r) => <div key={r.label}><dt>{r.label}</dt><dd>{r.value}</dd>{r.note && <dd className="note">{r.note}</dd>}</div>)}</dl>;
 
 export const num = (n: number) => n.toLocaleString('en');
 export const pct = (n: number, digits = 0) => `${(n * 100).toFixed(digits)}%`;

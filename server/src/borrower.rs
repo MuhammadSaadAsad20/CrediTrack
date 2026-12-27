@@ -270,6 +270,26 @@ pub async fn pay(State(app): State<App>, b: Borrower, Path(id): Path<i64>) -> Ap
     overview(&app, b.id).await
 }
 
+/// A browser gets no push, so the app shows today's Due Reminder itself and says so here.
+pub async fn reminded(State(app): State<App>, b: Borrower, Path(id): Path<i64>) -> Api<Json<Value>> {
+    let day = today();
+    let r = sqlx::query!("SELECT l.lender, r.due FROM repayments r JOIN loans l ON l.id = r.loan_id WHERE r.id = $1 AND l.borrower_id = $2 AND r.paid_on IS NULL", id, b.id).fetch_optional(&app.db).await?;
+    let Some(r) = r.filter(|r| logic::remind_on(r.due, day)) else {
+        return Err(Fail(StatusCode::NOT_FOUND, "not_found", json!({})));
+    };
+    sqlx::query!(
+        "INSERT INTO reminders (borrower_id, kind, lender, due, day, status) VALUES ($1, 'due', $2, $3, $4, 'shown')
+         ON CONFLICT (borrower_id, kind, lender, due, day) DO UPDATE SET status = 'shown' WHERE reminders.status IN ('no_device', 'failed')",
+        b.id,
+        r.lender,
+        r.due,
+        day
+    )
+    .execute(&app.db)
+    .await?;
+    overview(&app, b.id).await
+}
+
 #[derive(Deserialize)]
 pub struct Name {
     name: String,

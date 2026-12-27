@@ -28,7 +28,7 @@ export type Check = { total: number; rate: number; nano: boolean; perApp: Limit;
 export type Due = { loan: Loan; repayment: Repayment; days: number };
 
 const sum = (xs: number[]) => xs.reduce((a, b) => a + b, 0);
-export const rs = (n: number) => `Rs ${Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ',')}`;
+export const rs = (n: number) => `Rs\u00a0${Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ',')}`;
 export const left = (l: Pick<Loan, 'repayments'>) => sum(l.repayments.filter((r) => !r.paidOn).map((r) => r.amount));
 
 /** Every unpaid Repayment, most urgent first. `days` is negative when overdue. */

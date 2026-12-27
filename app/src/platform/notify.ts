@@ -4,7 +4,8 @@ import { AndroidImportance } from 'expo-notifications';
 import { Platform } from 'react-native';
 import { t } from '../i18n';
 import { addDays, dayOf } from '../logic/dates';
-import { dues, Overview, reminderDays, rs } from '../logic/loans';
+import { dues, Overview, reminderDays } from '../logic/loans';
+import { reminderNote } from '../logic/reminders';
 
 const CHANNEL = 'reminders';
 Notifications.setNotificationHandler({ handleNotification: async () => ({ shouldShowBanner: true, shouldShowList: true, shouldPlaySound: true, shouldSetBadge: false }) });
@@ -31,8 +32,8 @@ export async function scheduleReminders(d: Overview): Promise<void> {
     const unpaid = dues(d.loans, d.today);
     if (!unpaid.length || !(await allowed())) return;
     const all = unpaid.flatMap(({ loan, repayment: r }) => [
-      ...reminderDays(r.due).map(({ on, before }) => ({ on, title: before ? t('{lender} is due in {n} days', { lender: loan.lender, n: before }) : t('{lender} is due today', { lender: loan.lender }), body: t('Pay {amount}, then mark it as paid.', { amount: rs(r.amount) }) })),
-      ...[1, 2, 3, 4, 5, 6, 7].map((n) => ({ on: addDays(r.due, n), title: t('{lender} is {n} days late', { lender: loan.lender, n }), body: t('Pay {amount}, then mark it as paid.', { amount: rs(r.amount) }) })),
+      ...reminderDays(r.due).map(({ on, before }) => ({ on, ...reminderNote(loan.lender, r.amount, before) })),
+      ...[1, 2, 3, 4, 5, 6, 7].map((n) => ({ on: addDays(r.due, n), ...reminderNote(loan.lender, r.amount, -n) })),
     ]);
     const nine = (day: string) => new Date(+day.slice(0, 4), +day.slice(5, 7) - 1, +day.slice(8, 10), 9);
     const today = dayOf(new Date());

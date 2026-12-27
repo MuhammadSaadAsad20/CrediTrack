@@ -1,29 +1,33 @@
 import { FormEvent, useState } from 'react';
 import { api, Borrower, Lender, Lenders, Level, Model, Overview, Permission, Reminders, Status } from './api';
 import { NewList, readList } from './list';
-import { Bars, Chip, day, Dialog, Icon, IconName, Kpi, num, OnTimeChart, Page, pct, rs, today, Tone, useChange, useLoad } from './ui';
+import { Bars, Mark, day, Dialog, Figures, Icon, IconName, num, OnTimeChart, Page, pct, rs, today, Tone, useChange, useLoad } from './ui';
 
 const LEVEL: Record<Level, Tone> = { Low: 'ok', Moderate: 'warn', High: 'bad' };
 const STATUS: Record<Status, [string, Tone, IconName]> = { approved: ['Approved', 'ok', 'check'], not_approved: ['Not approved', 'bad', 'x'], removed: ['Removed by SECP', 'bad', 'x'], under_review: ['Under review', 'warn', 'clock'] };
 const PERMISSION: Record<Permission, string> = { contacts: 'Contacts', photos: 'Photos', sms: 'SMS' };
-const Demo = () => <Chip tone="mute">Demo</Chip>;
+const Demo = () => <small>demo</small>;
+const id = (n: number) => `BR-${String(n).padStart(5, '0')}`;
 
 function BorrowerTable({ rows, onBlock, busy }: { rows: Borrower[]; onBlock?: (b: Borrower) => void; busy?: boolean }) {
   return (
-    <div className="card table"><table>
-      <thead><tr><th>Borrower</th><th>Loans</th><th>Credit Health</th><th>Missed-payment risk</th><th>Overdue</th><th>Debt cycle</th><th>Last active</th>{onBlock && <th />}</tr></thead>
+    <div className="table"><table>
+      <thead><tr><th>Borrower</th><th>Phone</th><th className="num">Loans</th><th className="num">Credit Health</th><th className="num">Missed-payment risk</th><th className="num">Overdue</th><th>Debt cycle</th><th>Last active</th>{onBlock && <th />}</tr></thead>
       <tbody>{rows.map((b) => (
         <tr key={b.id}>
-          <td><div className="name">BR-{String(b.id).padStart(5, '0')} {b.demo && <Demo />}{b.blocked && <Chip tone="bad">Blocked</Chip>}</div><small>{b.name} · {b.phone}</small></td>
-          <td>{b.loans}</td><td>{b.health === null ? '–' : `${b.health} · ${b.band}`}</td>
-          <td>{b.risk === null || !b.level ? '–' : <>{b.risk}% <Chip tone={LEVEL[b.level]}>{b.level}</Chip></>}</td>
-          <td>{b.overdue ? rs(b.overdue) : 'None'}</td><td>{b.cycle ? <Chip tone="warn">Found</Chip> : 'None'}</td><td>{day(b.lastSeen)}</td>
-          {onBlock && <td className="right"><button className={b.blocked ? 'link' : 'link danger'} disabled={busy} onClick={() => onBlock(b)}>{b.blocked ? 'Unblock' : 'Block'}</button></td>}
+          <td className="name">{id(b.id)} {b.demo && <Demo />}{b.blocked && <> <Mark tone="bad">Blocked</Mark></>}</td><td>{b.phone.slice(-7)}</td>
+          <td className="num">{b.loans}</td><td className="num">{b.health === null ? '–' : <>{b.band} <b>{b.health}</b></>}</td>
+          <td className="num">{b.risk === null || !b.level ? '–' : <><Mark tone={LEVEL[b.level]}>{b.level}</Mark> <b>{b.risk}%</b></>}</td>
+          <td className="num">{b.overdue ? rs(b.overdue) : '–'}</td><td>{b.cycle ? <Mark tone="warn">Yes</Mark> : '–'}</td><td>{day(b.lastSeen)}</td>
+          {onBlock && <td className="num"><button className={b.blocked ? 'link' : 'link danger'} disabled={busy} onClick={() => onBlock(b)}>{b.blocked ? 'Unblock' : 'Block'}</button></td>}
         </tr>
-      ))}{!rows.length && <tr><td colSpan={8} className="muted">Nobody matches.</td></tr>}</tbody>
+      ))}{!rows.length && <tr><td colSpan={9} className="muted">Nobody matches.</td></tr>}</tbody>
     </table></div>
   );
 }
+
+/** Said once on each page that shows them, never on every number. */
+const Simulated = ({ n, of }: { n: number; of: number }) => <p className="notice">{num(n)} of these {num(of)} borrowers are simulated for the demo and count in every figure here.</p>;
 
 export function OverviewPage() {
   const load = useLoad<Overview>('/overview'), people = useLoad<Borrower[]>('/borrowers');
@@ -33,19 +37,17 @@ export function OverviewPage() {
       const range = { Strong: '80–100', Good: '60–79', Fair: '40–59', Weak: '0–39' };
       return (
         <>
-          {o.demo > 0 && <p className="notice"><Icon n="alert" />{num(o.demo)} of these {num(o.borrowers)} borrowers are simulated for the demo. They are included in every figure on this page.</p>}
-          <div className="kpis">
-            <Kpi label="Borrowers" value={num(o.borrowers)} note={`${num(o.new)} joined in the last 30 days`} />
-            <Kpi label="High missed-payment risk" value={o.rated ? pct(o.highRisk / o.rated) : '–'} note={`${num(o.highRisk)} of ${num(o.rated)} rated this week`} />
-            <Kpi label="Reminders sent today" value={num(r.sent)} note={[r.noDevice && `${num(r.noDevice)} had no phone to send to`, r.failed && `${num(r.failed)} failed`].filter(Boolean).join(' · ') || 'None failed'} />
-            <Kpi label="Simulated borrowers" value={num(o.demo)} note="Made for the demo" />
-          </div>
+          {o.demo > 0 && <Simulated n={o.demo} of={o.borrowers} />}
+          <Figures rows={[
+            { value: num(o.borrowers), label: 'borrowers', note: `${num(o.new)} joined in the last 30 days` },
+            { value: num(o.highRisk), label: 'likely to miss a payment', note: `of ${num(o.rated)} with something due in the next 30 days` },
+            { value: num(r.sent + r.shown), label: 'reminders delivered today', note: [r.noDevice && `${num(r.noDevice)} not delivered: no phone or open browser`, r.failed && `${num(r.failed)} failed`].filter(Boolean).join(', ') },
+          ]} />
           <div className="two">
-            <section className="card"><h2>Repayments paid on time</h2><p className="muted">Share paid by the due date, by month due</p><OnTimeChart months={o.onTime} /></section>
-            <section className="card"><h2>Credit Health</h2><p className="muted">Borrowers in each band this week</p><Bars max={total} rows={bands.map((b) => ({ label: <>{b} <small>{range[b]}</small></>, value: o.bands[b], text: total ? `${num(o.bands[b])} · ${pct(o.bands[b] / total)}` : '0' }))} /></section>
+            <section><h2>Repayments paid on time</h2><p className="muted">Share paid by the due date, by the month they were due</p><OnTimeChart months={o.onTime} /></section>
+            <section><h2>Credit Health</h2><p className="muted">Borrowers in each band this week</p><Bars max={total} rows={bands.map((b) => ({ label: <>{b} <small>{range[b]}</small></>, value: o.bands[b], text: num(o.bands[b]) }))} /></section>
           </div>
-          <h2>Highest risk</h2>
-          {people.data && <BorrowerTable rows={people.data.slice(0, 6)} />}
+          <section><h2>Highest risk now</h2>{people.data && <BorrowerTable rows={people.data.slice(0, 6)} />}</section>
         </>
       );
     }}</Page>
@@ -89,7 +91,7 @@ function ImportForm({ now, onDone, onClose }: { now: Lender[]; onDone: (note: st
       <p>Choose a CSV file with the columns <code>app, company, category</code>. Apps missing from the new list are kept and shown as removed by SECP.</p>
       <label>File<input type="file" accept=".csv,.json,text/csv,application/json" onChange={(e) => pick(e.target.files?.[0])} /></label>
       <label>Date SECP published it<input type="date" required max={today()} value={date} onChange={(e) => setDate(e.target.value)} /></label>
-      {list && <div className="card plain"><strong>{list.lenders.length} apps in the file</strong><p>New: {added.length ? added.map((l) => l.app).join(', ') : 'none'}</p><p className={dropped.length ? 'error' : ''}>No longer listed: {dropped.length ? dropped.map((l) => l.app).join(', ') : 'none'}</p></div>}
+      {list && <div className="plain"><strong>{list.lenders.length} apps in the file</strong><p>New: {added.length ? added.map((l) => l.app).join(', ') : 'none'}</p><p className={dropped.length ? 'error' : ''}>No longer listed: {dropped.length ? dropped.map((l) => l.app).join(', ') : 'none'}</p></div>}
       {error && <p className="error" role="alert">{error}</p>}
       <div className="actions"><span className="grow" /><button className="secondary" onClick={onClose}>Cancel</button><button disabled={!list || !date || busy} onClick={save}>Import list</button></div>
     </Dialog>
@@ -101,26 +103,25 @@ export function LendersPage() {
   const [q, setQ] = useState(''), [open, setOpen] = useState<Lender | typeof EMPTY | 'import' | null>(null), [note, setNote] = useState<string | null>(null);
   const done = (n: string | null = null) => { setOpen(null); setNote(n); load.reload(); };
   return (
-    <Page title="SECP lender list" load={load} note={<>The list every Lender Check is matched against.{load.data && <> SECP published it on <b>{day(load.data.updated)}</b>.</>}</>}
+    <Page title="SECP lender list" load={load} note={<>The list every Lender Check is matched against.{load.data && <> SECP published it on {day(load.data.updated)}.</>}</>}
       actions={<><button className="secondary" onClick={() => setOpen(EMPTY)}><Icon n="plus" />Add lender</button><button onClick={() => setOpen('import')}><Icon n="upload" />Import new SECP list</button></>}>{(d) => {
         const shown = d.lenders.filter((l) => `${l.app} ${l.company}`.toLowerCase().includes(q.toLowerCase()));
         return (
           <>
-            {note && <p className="notice ok" role="status"><Icon n="check" />{note}</p>}
-            <div className="kpis">
-              <Kpi label="Approved apps" value={d.lenders.filter((l) => l.status === 'approved' && !l.demo).length} note="From SECP's whitelist" />
-              <Kpi label="Not approved" value={d.lenders.filter((l) => l.status !== 'approved').length} note="Known, and borrowers are warned" />
-              <Kpi label="Checked but unknown" value={d.unknown.length} note="Names borrowers typed in the app" />
-              <Kpi label="Lender Checks" value={num(d.checksWeek)} note="Last 7 days" />
-            </div>
+            {note && <p className="notice ok" role="status">{note}</p>}
+            <Figures rows={[
+              { value: d.lenders.filter((l) => l.status === 'approved' && !l.demo).length, label: 'apps approved by SECP' },
+              { value: d.lenders.filter((l) => l.status !== 'approved').length, label: 'known and not approved', note: 'Borrowers are warned about these' },
+              { value: num(d.checksWeek), label: 'Lender Checks in 7 days' },
+            ]} />
             <label className="search"><Icon n="search" /><input aria-label="Search lenders" placeholder="Search lenders" value={q} onChange={(e) => setQ(e.target.value)} /></label>
-            <div className="card table"><table>
-              <thead><tr><th>Lender</th><th>Type</th><th>SECP status</th><th>Risky permissions</th><th>Checks, 7 days</th><th>Updated</th><th /></tr></thead>
+            <div className="table"><table>
+              <thead><tr><th>Lender</th><th>Type</th><th>SECP status</th><th>Risky permissions</th><th className="num">Checks, 7 days</th><th /></tr></thead>
               <tbody>{shown.map((l) => { const [label, tone, icon] = STATUS[l.status]; return (
-                <tr key={l.id}><td><div className="name">{l.app} {l.demo && <Demo />}</div><small>{l.company}</small></td><td>{l.category}</td><td><Chip tone={tone} icon={icon}>{label}</Chip></td><td>{l.permissions.length ? l.permissions.map((p) => PERMISSION[p]).join(', ') : 'None recorded'}</td><td>{num(l.checks)}</td><td>{day(l.updated)}</td><td className="right"><button className="link" aria-label={`Edit ${l.app}`} onClick={() => setOpen(l)}>Edit</button></td></tr>
-              ); })}{!shown.length && <tr><td colSpan={7} className="muted">No lender matches.</td></tr>}</tbody>
+                <tr key={l.id}><td className="wide"><div className="name">{l.app} {l.demo && <Demo />}</div><small>{l.company}</small></td><td>{l.category}</td><td><Mark tone={tone} icon={icon}>{label}</Mark></td><td>{l.permissions.length ? l.permissions.map((p) => PERMISSION[p]).join(', ') : '–'}</td><td className="num">{l.checks ? num(l.checks) : '–'}</td><td className="num"><button className="link" aria-label={`Edit ${l.app}`} onClick={() => setOpen(l)}>Edit</button></td></tr>
+              ); })}{!shown.length && <tr><td colSpan={6} className="muted">No lender matches.</td></tr>}</tbody>
             </table></div>
-            {d.unknown.length > 0 && <><h2>Checked by borrowers, not on any list</h2><div className="card table"><table><thead><tr><th>Name typed</th><th>Checks</th><th /></tr></thead><tbody>{d.unknown.map((u) => <tr key={u.name}><td className="name">{u.name}</td><td>{num(u.checks)}</td><td className="right"><button className="link" onClick={() => setOpen({ ...EMPTY, app: u.name })}>Add to list</button></td></tr>)}</tbody></table></div></>}
+            {d.unknown.length > 0 && <section><h2>Borrowers asked about these, and no list has them</h2><div className="table"><table><thead><tr><th>Name typed</th><th className="num">Checks</th><th /></tr></thead><tbody>{d.unknown.map((u) => <tr key={u.name}><td className="name">{u.name}</td><td className="num">{num(u.checks)}</td><td className="num"><button className="link" onClick={() => setOpen({ ...EMPTY, app: u.name })}>Add to list</button></td></tr>)}</tbody></table></div></section>}
             {open === 'import' ? <ImportForm now={d.lenders} onClose={() => setOpen(null)} onDone={done} /> : open && <LenderForm start={open} onClose={() => setOpen(null)} onDone={() => done('Saved. The app uses it from now on.')} />}
           </>
         );
@@ -134,30 +135,34 @@ export function BorrowersPage() {
   const { busy, error, run } = useChange();
   const block = async (b: Borrower) => { if (await run(() => api('POST', `/borrowers/${b.id}/block`, { blocked: !b.blocked }))) { setAsking(null); load.reload(); } };
   return (
-    <Page title="Borrowers" note="Names and numbers are masked. Loan details stay private to each borrower." load={load}>{(d) => (
+    <Page title="Borrowers" note="Only the last three digits of a phone number are shown. What each person borrowed, and from whom, stays private to them." load={load}>{(d) => (
       <>
         <div className="filters"><label className="search"><Icon n="search" /><input aria-label="Search by ID or last digits" placeholder="Search by ID or last 3 digits" value={q} onChange={(e) => setQ(e.target.value)} /></label>
           <select aria-label="Risk level" value={level} onChange={(e) => setLevel(e.target.value)}><option value="">All risk levels</option><option>High</option><option>Moderate</option><option>Low</option></select></div>
         {error && !asking && <p className="error" role="alert">{error}</p>}
-        <BorrowerTable busy={busy} onBlock={(b) => (b.blocked ? block(b) : setAsking(b))} rows={d.filter((b) => (!level || b.level === level) && `br-${String(b.id).padStart(5, '0')} ${b.phone.slice(-3)}`.includes(q.trim().toLowerCase()))} />
-        {asking && <Dialog title={`Block BR-${String(asking.id).padStart(5, '0')}?`} onClose={() => setAsking(null)}><p>They are signed out at once and cannot sign in until you unblock them. Their data is kept.</p>{error && <p className="error" role="alert">{error}</p>}<div className="actions"><span className="grow" /><button className="secondary" onClick={() => setAsking(null)}>Cancel</button><button className="danger solid" disabled={busy} onClick={() => block(asking)}>Block</button></div></Dialog>}
+        <BorrowerTable busy={busy} onBlock={(b) => (b.blocked ? block(b) : setAsking(b))} rows={d.filter((b) => (!level || b.level === level) && `${id(b.id).toLowerCase()} ${b.phone.slice(-3)}`.includes(q.trim().toLowerCase()))} />
+        {asking && <Dialog title={`Block ${id(asking.id)}?`} onClose={() => setAsking(null)}><p>They are signed out at once and cannot sign in until you unblock them. Their data is kept.</p>{error && <p className="error" role="alert">{error}</p>}<div className="actions"><span className="grow" /><button className="secondary" onClick={() => setAsking(null)}>Cancel</button><button className="danger solid" disabled={busy} onClick={() => block(asking)}>Block</button></div></Dialog>}
       </>
     )}</Page>
   );
 }
 
-const SENT: Record<string, [string, Tone]> = { sent: ['Sent', 'ok'], no_device: ['No phone', 'mute'], failed: ['Failed', 'bad'], sending: ['Sending', 'info'] };
+const SENT: Record<string, [string, Tone]> = { sent: ['Sent to phone', 'ok'], shown: ['Shown in browser', 'ok'], no_device: ['Not delivered', 'mute'], failed: ['Failed', 'bad'], sending: ['Sending', 'info'] };
 const KIND = { due: 'Repayment due', report: 'Report over a month old', health: 'Credit Health dropped' };
 export function RemindersPage() {
   const load = useLoad<Reminders>('/reminders');
   return (
     <Page title="Reminders" note="Sent 3, 2 and 1 days before, on the day, and daily while late, until paid. They go out between 9 am and 9 pm." load={load}>{(d) => {
-      const sum = (k: 'sent' | 'noDevice' | 'failed') => d.days.reduce((a, x) => a + x[k], 0);
+      const sum = (k: 'sent' | 'shown' | 'noDevice' | 'failed') => d.days.reduce((a, x) => a + x[k], 0);
       return (
         <>
-          <div className="kpis three"><Kpi label="Sent" value={num(sum('sent'))} note="Accepted for delivery, last 14 days" /><Kpi label="No phone" value={num(sum('noDevice'))} note="The app is not set up for push there" /><Kpi label="Failed" value={num(sum('failed'))} note="Last 14 days" /></div>
-          <div className="card table"><table><thead><tr><th>Day</th><th>Borrower</th><th>Reminder</th><th>Lender</th><th>Due</th><th>Result</th></tr></thead>
-            <tbody>{d.last.map((r) => <tr key={r.id}><td>{day(r.day)}</td><td>BR-{String(r.borrower).padStart(5, '0')}</td><td>{KIND[r.kind]}</td><td>{r.lender || '–'}</td><td>{r.kind === 'due' ? day(r.due) : '–'}</td><td><Chip tone={SENT[r.status]?.[1] ?? 'mute'}>{SENT[r.status]?.[0] ?? r.status}</Chip></td></tr>)}{!d.last.length && <tr><td colSpan={6} className="muted">No reminders yet.</td></tr>}</tbody></table></div>
+          <Figures rows={[
+            { value: num(sum('sent') + sum('shown')), label: 'delivered in 14 days', note: `${num(sum('sent'))} to phones, ${num(sum('shown'))} in an open browser` },
+            { value: num(sum('noDevice')), label: 'not delivered', note: 'No phone set up and no browser open' },
+            { value: num(sum('failed')), label: 'failed' },
+          ]} />
+          <div className="table"><table><thead><tr><th>Day</th><th>Borrower</th><th>Reminder</th><th>Lender</th><th>Due</th><th>Result</th></tr></thead>
+            <tbody>{d.last.map((r) => <tr key={r.id}><td>{day(r.day)}</td><td className="name">{id(r.borrower)}</td><td>{KIND[r.kind]}</td><td>{r.lender || '–'}</td><td>{r.kind === 'due' ? day(r.due) : '–'}</td><td><Mark tone={SENT[r.status]?.[1] ?? 'mute'}>{SENT[r.status]?.[0] ?? r.status}</Mark></td></tr>)}{!d.last.length && <tr><td colSpan={6} className="muted">No reminders yet.</td></tr>}</tbody></table></div>
         </>
       );
     }}</Page>
@@ -168,18 +173,21 @@ const FEATURE: Record<string, string> = { late_days: 'Days late right now', lend
 export function ModelPage() {
   const load = useLoad<Model>('/model');
   return (
-    <Page title="AI model" note="How well the missed-payment model does on borrowers it never saw in training." load={load}>{(m) => {
+    <Page title="Risk model" note="How well the missed-payment model does on borrowers it never saw in training." load={load}>{(m) => {
       const imp = Object.entries(m.importance).sort((a, b) => b[1] - a[1]);
       return (
         <>
-          {m.trained_on === 'simulated' && <p className="notice"><Icon n="alert" />Trained and tested on simulated borrowers only. These scores do not show how it would do on real people.</p>}
-          <div className="kpis"><Kpi label="AUC" value={m.metrics.auc.toFixed(2)} note="0.5 is guessing, 1 is perfect" /><Kpi label="Recall" value={pct(m.metrics.recall)} note="Of missed payments, how many it caught" /><Kpi label="Precision" value={pct(m.metrics.precision)} note="Of its warnings, how many were right" /><Kpi label="Accuracy" value={pct(m.metrics.accuracy)} note={`${pct(1 - m.miss_rate)} comes from always saying "paid"`} /></div>
+          {m.trained_on === 'simulated' && <p className="notice">Trained and tested on simulated borrowers only. These scores do not show how it would do on real people.</p>}
+          <Figures rows={[
+            { value: pct(m.metrics.recall), label: 'of missed payments caught', note: 'Recall' },
+            { value: pct(m.metrics.precision), label: 'of its warnings were right', note: 'Precision' },
+            { value: pct(m.metrics.accuracy), label: 'of all answers right', note: `Accuracy. Always saying “paid” would get ${pct(1 - m.miss_rate)}` },
+          ]} />
           <div className="two">
-            <section className="card"><h2>What moves the answer</h2><p className="muted">Average push on the risk, in percentage points</p><Bars max={imp[0][1]} rows={imp.map(([k, v]) => ({ label: FEATURE[k] ?? k, value: v, text: (v * 100).toFixed(1) }))} /></section>
-            <section className="card"><h2>Does the percentage mean what it says?</h2><p className="muted">Test borrowers grouped by the level the app shows</p><table><thead><tr><th>Level</th><th>Borrowers</th><th>Predicted</th><th>Really missed</th></tr></thead><tbody>{m.calibration.map((c) => <tr key={c.level}><td><Chip tone={LEVEL[c.level]}>{c.level}</Chip></td><td>{num(c.borrowers)}</td><td>{pct(c.predicted)}</td><td>{pct(c.missed)}</td></tr>)}</tbody></table></section>
+            <section><h2>What moves the answer</h2><p className="muted">Average push on the risk, in percentage points</p><Bars max={imp[0][1]} rows={imp.map(([k, v]) => ({ label: FEATURE[k] ?? k, value: v, text: (v * 100).toFixed(1) }))} /></section>
+            <section><h2>Does the percentage mean what it says?</h2><p className="muted">Test borrowers grouped by the level the app shows</p><table><thead><tr><th>Level</th><th className="num">Borrowers</th><th className="num">Predicted</th><th className="num">Really missed</th></tr></thead><tbody>{m.calibration.map((c) => <tr key={c.level}><td><Mark tone={LEVEL[c.level]}>{c.level}</Mark></td><td className="num">{num(c.borrowers)}</td><td className="num">{pct(c.predicted)}</td><td className="num">{pct(c.missed)}</td></tr>)}</tbody></table></section>
           </div>
-          <h2>Models compared</h2>
-          <div className="card table"><table><thead><tr><th>Model</th><th>AUC</th><th>Recall</th><th>Precision</th><th>Accuracy</th></tr></thead><tbody>{Object.entries(m.comparison).map(([k, c]) => <tr key={k}><td><div className="name">{k} {m.name.startsWith(k) && <Chip tone="ok" icon="check">In use</Chip>}</div></td><td>{c.auc.toFixed(3)}</td><td>{pct(c.recall, 1)}</td><td>{pct(c.precision, 1)}</td><td>{pct(c.accuracy, 1)}</td></tr>)}</tbody></table></div>
+          <section><h2>Models compared</h2><p className="muted">AUC: 0.5 is guessing, 1 is perfect</p><div className="table"><table><thead><tr><th>Model</th><th className="num">AUC</th><th className="num">Recall</th><th className="num">Precision</th><th className="num">Accuracy</th></tr></thead><tbody>{Object.entries(m.comparison).map(([k, c]) => <tr key={k}><td><div className="name">{k} {m.name.startsWith(k) && <Mark tone="ok">in use</Mark>}</div></td><td className="num">{c.auc.toFixed(3)}</td><td className="num">{pct(c.recall, 1)}</td><td className="num">{pct(c.precision, 1)}</td><td className="num">{pct(c.accuracy, 1)}</td></tr>)}</tbody></table></div></section>
           <p className="muted">{num(m.train_rows)} borrowers to train on, {num(m.test_rows)} to test on. The details are in ml/report.md.</p>
         </>
       );
@@ -194,8 +202,8 @@ export function SettingsPage() {
   const box = (k: keyof typeof f, label: string, auto: string) => <label>{label}<input type="password" required autoComplete={auto} minLength={k === 'old' ? undefined : 12} value={f[k]} onChange={(e) => setF({ ...f, [k]: e.target.value })} /></label>;
   return (
     <Page title="Settings" note="Your admin account." load={{ data: true, error: null }}>{() => (
-      <form className="card narrow" onSubmit={save}><h2>Change password</h2>{box('old', 'Current password', 'current-password')}{box('new', 'New password, 12 characters or more', 'new-password')}{box('again', 'New password again', 'new-password')}
-        {error && <p className="error" role="alert">{error}</p>}{done && <p className="notice ok" role="status"><Icon n="check" />Your password is changed.</p>}<button disabled={busy}>Change password</button></form>
+      <form className="narrow" onSubmit={save}><h2>Change password</h2>{box('old', 'Current password', 'current-password')}{box('new', 'New password, 12 characters or more', 'new-password')}{box('again', 'New password again', 'new-password')}
+        {error && <p className="error" role="alert">{error}</p>}{done && <p className="notice ok" role="status">Your password is changed.</p>}<button disabled={busy}>Change password</button></form>
     )}</Page>
   );
 }

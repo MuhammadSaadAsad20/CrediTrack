@@ -42,10 +42,9 @@ export default function SignIn() {
   // Keys stop React reusing one step's text box for the next, which would lose autofocus.
   if (step === 'code') return (
     <Screen key="code">
-      <Logo size={52} />
       <T s={30} w={800} role="heading">{t('Enter the 6-digit code')}</T>
       <T s={17} c={C.ink2}>{t('Sent to {phone}', { phone: `+92 ${national.slice(0, 3)} ${national.slice(3)}` })}</T>
-      {demoCode && <Card tone="info"><Row style={{ alignItems: 'flex-start' }}><Icon n="sms" c={C.blueInk} /><View style={{ flex: 1 }}><T w={700} c={C.blueInk}>{t('Demo code: {code}', { code: demoCode })}</T><T s={14} c={C.blueInk}>{t('Demo mode shows the code here instead of sending an SMS.')}</T></View></Row></Card>}
+      {demoCode && <Card fill={C.sunk} style={{ gap: 2 }}><T s={18} w={700} num>{t('Demo code: {code}', { code: demoCode })}</T><T s={15} c={C.ink2}>{t('Demo mode shows the code here instead of sending an SMS.')}</T></Card>}
       {alert}
       <Field label={t('Code')} value={code} autoFocus keyboardType="number-pad" autoComplete="one-time-code" maxLength={6} placeholder={t('6 digits')}
         onChangeText={(v) => { const d = digits(v); setCode(d); if (d.length === 6) check(d); }} />
@@ -57,8 +56,7 @@ export default function SignIn() {
   if (step === 'pin' || step === 'pin2') return (
     <Screen key="pin">
       <View style={{ alignItems: 'center', gap: 10, paddingTop: 20, paddingBottom: 10 }}>
-        <Logo size={60} />
-        <T s={26} w={800} role="heading">{step === 'pin' ? t('Create a 4-digit PIN') : t('Enter it once more')}</T>
+        <T s={28} w={800} role="heading">{step === 'pin' ? t('Create a 4-digit PIN') : t('Enter it once more')}</T>
         <T c={C.ink2} style={{ textAlign: 'center' }}>{t('You will use it when the app locks.')}</T>
         {mismatch && step === 'pin' && <T w={600} c={C.coralInk} role="alert">{t('The two PINs were different. Try again.')}</T>}
       </View>
@@ -69,15 +67,15 @@ export default function SignIn() {
   return (
     <Screen key="details">
       <Row style={{ justifyContent: 'space-between' }}><Row><Logo /><T s={22} w={800}>CrediTrack</T></Row><View style={{ width: 164 }}><Segmented value={lang} onChange={setLang} options={[{ v: 'en', label: 'English' }, { v: 'ur', label: 'اردو' }]} /></View></Row>
-      <View style={{ gap: 6 }}>
-        <T s={32} w={800} role="heading">{t('Know your credit.')}{'\n'}{t('Borrow safely.')}</T>
+      <View style={{ gap: 8, paddingTop: 20, paddingBottom: 6 }}>
+        <T s={36} w={800} role="heading">{t('Know your credit.')}{'\n'}{t('Borrow safely.')}</T>
         <T s={17} c={C.ink2}>{t('We send a new code every time you sign in.')}</T>
       </View>
       {notice && <Card tone="warn"><T w={600} c={C.amberInk} role="alert">{t(notice)}</T></Card>}
       <Field label={t('Mobile number')} prefix={ltr('+92')} placeholder="300 1234567" keyboardType="phone-pad" value={phone} onChangeText={setPhone} maxLength={16} error={tried && !phoneOk ? errorText('phone') : null} />
       <Field label={t('CNIC number')} placeholder="35202-1234567-1" keyboardType="number-pad" value={cnic} onChangeText={(v) => setCnic(cnicFormat(v))} hint={t('We keep only a scrambled copy that cannot be read back.')} error={tried && !cnicOk ? errorText('cnic') : null} />
       <Pressable role="checkbox" aria-checked={agree} onPress={() => setAgree(!agree)} style={{ flexDirection: 'row', gap: 12, paddingVertical: 6 }}>
-        <View style={{ width: 28, height: 28, borderRadius: 9, borderWidth: 2, borderColor: agree ? C.emBtn : tried ? C.coral : C.ink3, backgroundColor: agree ? C.emBtn : C.card, alignItems: 'center', justifyContent: 'center' }}>{agree && <Icon n="tick" size={18} c="#fff" />}</View>
+        <View style={{ width: 28, height: 28, borderRadius: 6, borderWidth: 2, borderColor: agree ? C.emBtn : tried ? C.coral : C.ink3, backgroundColor: agree ? C.emBtn : C.bg, alignItems: 'center', justifyContent: 'center' }}>{agree && <Icon n="tick" size={18} c="#fff" />}</View>
         <View style={{ flex: 1 }}><T s={15} c={C.ink2}>{t('I allow CrediTrack to read the credit report and loans I add, to show me my credit health.')}</T>{tried && !agree && <T s={14} w={600} c={C.coralInk} role="alert">{errorText('consent')}</T>}</View>
       </Pressable>
       {alert}

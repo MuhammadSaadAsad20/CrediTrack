@@ -93,7 +93,7 @@ pub async fn overview(State(app): State<App>, _: Admin) -> Api<Json<Value>> {
     }
     let high = app.model.about["bands"]["high"].as_f64().unwrap_or(0.5) * 100.0;
     let rated = latest.iter().filter(|s| s.risk.is_some()).count();
-    let sent = sqlx::query!("SELECT count(*) FILTER (WHERE status = 'sent') AS \"sent!\", count(*) FILTER (WHERE status = 'no_device') AS \"no_device!\", count(*) FILTER (WHERE status = 'failed') AS \"failed!\" FROM reminders WHERE day = $1", day)
+    let sent = sqlx::query!("SELECT count(*) FILTER (WHERE status = 'sent') AS \"sent!\", count(*) FILTER (WHERE status = 'shown') AS \"shown!\", count(*) FILTER (WHERE status = 'no_device') AS \"no_device!\", count(*) FILTER (WHERE status = 'failed') AS \"failed!\" FROM reminders WHERE day = $1", day)
         .fetch_one(&app.db)
         .await?;
     let from = add_months(day, -5).format("%Y-%m-01").to_string().parse::<Day>()?;
@@ -102,7 +102,7 @@ pub async fn overview(State(app): State<App>, _: Admin) -> Api<Json<Value>> {
     Ok(Json(json!({
         "borrowers": b.all, "new": b.new, "demo": b.demo,
         "rated": rated, "highRisk": latest.iter().filter(|s| s.risk.is_some_and(|r| r as f64 >= high)).count(),
-        "remindersToday": { "sent": sent.sent, "noDevice": sent.no_device, "failed": sent.failed },
+        "remindersToday": { "sent": sent.sent, "shown": sent.shown, "noDevice": sent.no_device, "failed": sent.failed },
         "onTime": months.iter().map(|m| json!({ "month": m.month, "due": m.due, "onTime": m.on_time })).collect::<Vec<_>>(),
         "bands": bands,
     })))
@@ -269,10 +269,10 @@ pub async fn block(State(app): State<App>, _: Admin, Path(id): Path<i64>, Json(b
 }
 
 pub async fn reminders(State(app): State<App>, _: Admin) -> Api<Json<Value>> {
-    let days = sqlx::query!("SELECT day, count(*) FILTER (WHERE status = 'sent') AS \"sent!\", count(*) FILTER (WHERE status = 'no_device') AS \"no_device!\", count(*) FILTER (WHERE status IN ('failed', 'sending')) AS \"failed!\" FROM reminders WHERE day > $1::date - 14 GROUP BY day ORDER BY day", today()).fetch_all(&app.db).await?;
+    let days = sqlx::query!("SELECT day, count(*) FILTER (WHERE status = 'sent') AS \"sent!\", count(*) FILTER (WHERE status = 'shown') AS \"shown!\", count(*) FILTER (WHERE status = 'no_device') AS \"no_device!\", count(*) FILTER (WHERE status IN ('failed', 'sending')) AS \"failed!\" FROM reminders WHERE day > $1::date - 14 GROUP BY day ORDER BY day", today()).fetch_all(&app.db).await?;
     let last = sqlx::query!("SELECT id, borrower_id, kind, lender, due, day, status FROM reminders ORDER BY id DESC LIMIT 100").fetch_all(&app.db).await?;
     Ok(Json(json!({
-        "days": days.iter().map(|d| json!({ "day": d.day, "sent": d.sent, "noDevice": d.no_device, "failed": d.failed })).collect::<Vec<_>>(),
+        "days": days.iter().map(|d| json!({ "day": d.day, "sent": d.sent, "shown": d.shown, "noDevice": d.no_device, "failed": d.failed })).collect::<Vec<_>>(),
         "last": last.iter().map(|r| json!({ "id": r.id, "borrower": r.borrower_id, "kind": r.kind, "lender": r.lender, "due": r.due, "day": r.day, "status": r.status })).collect::<Vec<_>>(),
     })))
 }

@@ -23,7 +23,7 @@ export function HealthChart({ history }: { history: Overview['history'] }) {
           {[0, 50, 100].map((v) => <Line key={v} x1={0} x2={W} y1={y(v)} y2={y(v)} stroke={C.line} strokeWidth={1} />)}
           <Line x1={x(at)} x2={x(at)} y1={PAD} y2={H - PAD} stroke={C.ink3} strokeWidth={1} strokeDasharray="3 3" />
           <Path d={known.map((p, n) => `${n ? 'L' : 'M'}${x(p.i)} ${y(p.score)}`).join('')} stroke={C.emBtn} strokeWidth={2} fill="none" strokeLinejoin="round" />
-          {known.map((p) => <Circle key={p.i} cx={x(p.i)} cy={y(p.score)} r={p.i === at ? 6 : 4} fill={C.emBtn} stroke={C.card} strokeWidth={2} />)}
+          {known.map((p) => <Circle key={p.i} cx={x(p.i)} cy={y(p.score)} r={p.i === at ? 6 : 4} fill={C.emBtn} stroke={C.bg} strokeWidth={2} />)}
         </Svg>
         <View style={{ position: 'absolute', inset: 0, flexDirection: 'row' }}>
           {history.map((p, i) => <Pressable key={p.day} role="button" aria-label={`${formatDay(p.day)}: ${p.score ?? t('no loans yet')}`} onPress={() => setAt(i)} onHoverIn={() => setAt(i)} style={{ flex: 1 }} />)}

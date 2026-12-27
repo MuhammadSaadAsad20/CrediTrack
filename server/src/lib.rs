@@ -128,6 +128,7 @@ pub fn router(app: App) -> Router {
         .route("/loans", post(borrower::add_loan))
         .route("/loans/{id}", delete(borrower::delete_loan))
         .route("/repayments/{id}/pay", post(borrower::pay))
+        .route("/repayments/{id}/reminded", post(borrower::reminded))
         .route("/lenders/check", get(borrower::lender_check))
         .route("/calculator", post(borrower::calculator))
         .route("/admin/login", post(admin::login))

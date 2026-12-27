@@ -68,7 +68,8 @@ async fn seed_demo(app: &App) -> creditrack_server::Api<()> {
     }
     let cases: Vec<Case> = serde_json::from_str(include_str!("../model/golden.json"))?;
     let mut tx = app.db.begin().await?;
-    for (i, mut c) in cases.into_iter().enumerate() {
+    // A few simulated histories run to dozens of loans; the panel shows the ordinary ones.
+    for (i, mut c) in cases.into_iter().filter(|c| c.loans.len() <= 12).enumerate() {
         let shift = day - c.today;
         let id = sqlx::query_scalar!("INSERT INTO borrowers (phone, cnic_mac, name, demo) VALUES ($1, ''::bytea, 'Demo Borrower', TRUE) ON CONFLICT DO NOTHING RETURNING id", format!("300000{:04}", i)).fetch_optional(&mut *tx).await?;
         let Some(id) = id else { continue };
@@ -80,6 +81,11 @@ async fn seed_demo(app: &App) -> creditrack_server::Api<()> {
                 r.paid_on = r.paid_on.map(|p| p + shift);
             });
             borrower::save_loan(&mut tx, id, l).await?;
+        }
+        // They joined with their first loan and were last seen when they last borrowed or paid.
+        let days = || c.loans.iter().flat_map(|l| l.repayments.iter().filter_map(|r| r.paid_on).chain([l.taken]));
+        if let (Some(first), Some(last)) = (days().min(), days().max()) {
+            sqlx::query!("UPDATE borrowers SET created_at = $1::date, last_seen = $2::date WHERE id = $3", first, last, id).execute(&mut *tx).await?;
         }
     }
     tx.commit().await?;

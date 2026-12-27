@@ -61,6 +61,18 @@ pub fn facts(loans: &[Loan], today: Day) -> Option<Facts> {
     ])
 }
 
+/// Rounds the shares to whole points that still add up to `sum`: whoever rounding hurt most gets the spare point.
+fn whole_points(phi: &[f64; N], sum: i64) -> [i64; N] {
+    let mut points = phi.map(|x| (x * 100.0).round() as i64);
+    let step = (sum - points.iter().sum::<i64>()).signum();
+    while points.iter().sum::<i64>() != sum {
+        let lost = |i: usize| (phi[i] * 100.0 - points[i] as f64) * step as f64;
+        let i = (0..N).max_by(|a, b| lost(*a).total_cmp(&lost(*b))).unwrap_or(0);
+        points[i] += step;
+    }
+    points
+}
+
 pub struct Model {
     session: Mutex<Session>,
     card: Card,
@@ -138,9 +150,12 @@ impl Model {
                 _ => ("history", json!({ "n": x[8] as i64 })),
             }
         };
-        let mut reasons: Vec<Reason> = (0..N).map(|i| (words(i), (phi[i] * 100.0).round())).filter(|(_, pts)| *pts != 0.0).map(|((key, with), points)| Reason { key, points, with }).collect();
+        let percent = ((p * 100.0).round() as i64).clamp(1, 99);
+        let typical = (typical * 100.0).round() as i64;
+        let points = whole_points(&phi, percent - typical);
+        let mut reasons: Vec<Reason> = (0..N).map(|i| (words(i), points[i] as f64)).filter(|(_, pts)| *pts != 0.0).map(|((key, with), points)| Reason { key, points, with }).collect();
         reasons.sort_by(|a, b| b.points.abs().total_cmp(&a.points.abs()));
         // Never claim certainty: the model has only seen simulated borrowers.
-        Ok(Some(Risk { percent: ((p * 100.0).round() as i64).clamp(1, 99), level, reasons, typical: (typical * 100.0).round() as i64 }))
+        Ok(Some(Risk { percent, level, reasons, typical }))
     }
 }

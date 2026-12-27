@@ -53,7 +53,7 @@ describe('days and dues', () => {
     const loan = (id: number, due: string, paidOn: string | null = null): Loan => ({ id, lender: 'x', source: 'self', kind: 'app', borrowed: 1, taken: '2026-01-01', licensed: true, repayments: [{ id, due, amount: 14400, paidOn }] });
     const all = [loan(1, '2026-12-20'), loan(2, '2026-12-12'), loan(3, '2026-12-01', '2026-12-01')];
     expect(dues(all, '2026-12-14').map((d) => [d.loan.id, d.days])).toEqual([[2, -2], [1, 6]]);
-    expect([left(all[0]), left(all[2]), rs(1234567)]).toEqual([14400, 0, 'Rs 1,234,567']);
+    expect([left(all[0]), left(all[2]), rs(1234567)]).toEqual([14400, 0, 'Rs\u00a01,234,567']);
   });
 });
 
